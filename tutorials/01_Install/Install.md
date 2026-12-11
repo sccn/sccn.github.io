@@ -52,7 +52,7 @@ automatically add itself to the MATLAB path.
 The blue main EEGLAB window below should pop up, with its seven menu  
 headings: <span style="color:brown">File, Edit, Tools, Plot, Study, Datasets, Help</span> arranged in typical (left-to-right) order of use.
 
-![](/assets/images/Eeglab20191.png)
+![EEGLAB 2026.1.0 main window](/assets/images/Eeglab202610.png)
 
 Adding EEGLAB to the MATLAB path
 --------------------------------
