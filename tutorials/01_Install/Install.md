@@ -37,7 +37,7 @@ current folder address bar (above the *Current Folder* panel) and select the
 "eeglabxxxx" folder. You may also double-click on folders in the *Current Folder*
 panel to enter them.
 
-![](/assets/images/Matlab_main_screen.png)
+![MATLAB R2025b desktop in the EEGLAB folder](/assets/images/Matlab_R2025b_main_screen.png)
 
 Alternatively, from the command line, use *cd* (change directory) to get to the desired directory.
 
@@ -47,7 +47,7 @@ Start EEGLAB
 Type *eeglab* at the MATLAB command line and hit Enter. EEGLAB will  
 automatically add itself to the MATLAB path.
 
-![](/assets/images/Matlab_Command_Line.png)
+![eeglab typed at the MATLAB command line](/assets/images/Matlab_R2025b_Command_Line.png)
 
 The blue main EEGLAB window below should pop up, with its seven menu  
 headings: <span style="color:brown">File, Edit, Tools, Plot, Study, Datasets, Help</span> arranged in typical (left-to-right) order of use.
