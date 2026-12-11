@@ -15,10 +15,10 @@ which contains the tutorial dataset in the _sample_data_ subfolder of the EEGLAB
 When you decompress EEGLAB, you will obtain a folder named "eeglabxxxx"  
 (note: the current version number 'xxxx' will vary).
 
-Under Windows, MATLAB usually recommends but does not require that you place toolboxes  
-in the *Application/MATLABRxxxx/toolbox/* folder (note: this name should  
-vary with the MATLAB version 'xxxx'). In Linux, the MATLAB toolbox  
-folder is typically located at */usr/local/pkgs/MATLAB-rxxxx/toolbox/*. In **macOS**, it is in */Applications/MATLAB_Rxxxx/*. You may also place the folder anywhere else on your path.
+Place the "eeglabxxxx" folder in any folder you own, for example the
+*MATLAB* folder in your *Documents* folder. Do not place it inside the
+MATLAB installation folder (its *toolbox* subfolder, for instance): that
+folder needs administrator rights and is replaced when you upgrade MATLAB.
 
 Now, we will start MATLAB and EEGLAB.
 
@@ -32,12 +32,13 @@ Start MATLAB
 Switch to the EEGLAB directory
 ------------------------------
 
-You may browse for the directory by clicking on the button marked *"…"* in the upper right of the screen.
+In the MATLAB desktop, click the *Browse for folder* icon at the left of the
+current folder address bar (above the *Current Folder* panel) and select the
+"eeglabxxxx" folder. You may also double-click on folders in the *Current Folder*
+panel to enter them.
 
-![](/assets/images/MATLAB_main_screen.png)
+![](/assets/images/Matlab_main_screen.png)
 
-This opens the window below. Double-click on a directory to enter it.  
-Double-clicking on ".." in the folder list takes you up one level. Hit *OK* once you find the folder or directory you wish to be in.  
 Alternatively, from the command line, use *cd* (change directory) to get to the desired directory.
 
 Start EEGLAB
@@ -46,7 +47,7 @@ Start EEGLAB
 Type *eeglab* at the MATLAB command line and hit Enter. EEGLAB will  
 automatically add itself to the MATLAB path.
 
-![](/assets/images/MATLAB_Command_Line.png)
+![](/assets/images/Matlab_Command_Line.png)
 
 The blue main EEGLAB window below should pop up, with its seven menu  
 headings: <span style="color:brown">File, Edit, Tools, Plot, Study, Datasets, Help</span> arranged in typical (left-to-right) order of use.
@@ -59,8 +60,8 @@ Adding EEGLAB to the MATLAB path
 You may want to add the EEGLAB folder to the MATLAB search path so the  
 next time you start MATLAB, you will be able to directly open EEGLAB.
 
-If you started MATLAB through its graphical interface, go to the  
-<span style="color: brown">File</span> menu item and select <span style="color: brown">Set Path</span>. This will open the following window.
+If you started MATLAB through its graphical interface, on the
+<span style="color: brown">Home</span> tab, in the <span style="color: brown">Environment</span> section, click <span style="color: brown">Set Path</span>. This will open the following window.
 
 ![MATLAB set path gui](/assets/images/MATLAB_set_path_gui_2.png)
 
