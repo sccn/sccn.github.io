@@ -33,9 +33,9 @@ Switch to the EEGLAB directory
 ------------------------------
 
 In the MATLAB desktop, click the *Browse for folder* icon at the left of the
-current folder address bar (above the *Current Folder* panel) and select the
-"eeglabxxxx" folder. You may also double-click on folders in the *Current Folder*
-panel to enter them.
+current folder address bar (above the *Files* panel, called *Current Folder* in
+older MATLAB versions) and select the "eeglabxxxx" folder. You may also
+double-click on folders in the *Files* panel to enter them.
 
 ![MATLAB R2025b desktop in the EEGLAB folder](/assets/images/Matlab_R2025b_main_screen.png)
 
