@@ -1,11 +1,13 @@
 # copy_to_server
 
-Server-side file for the EEGLAB download flow. Not part of the Jekyll build
-(excluded in `_config.yml`); copy it manually to the `sccn.ucsd.edu` web root.
+Server-side files for the EEGLAB download flow and the newsletter redirect.
+Not part of the Jekyll build (excluded in `_config.yml`); copy them manually
+to the `sccn.ucsd.edu` web root.
 
 ```
 cd /home/arno/www/html/eeglab
-curl -O https://github.com/sccn/sccn.github.io/blob/master/copy_to_server/downloadeeglab.ph
+curl -O https://raw.githubusercontent.com/sccn/sccn.github.io/master/copy_to_server/downloadeeglab.php
+curl -O https://raw.githubusercontent.com/sccn/sccn.github.io/master/copy_to_server/EEGLAB_Newsletter.php
 ```
 
 ## Flow
@@ -21,6 +23,19 @@ curl -O https://github.com/sccn/sccn.github.io/blob/master/copy_to_server/downlo
 - Requires PHP with `mail()` configured (mailing-list subscriptions).
 - Ensure `/var/local/eeglab/` exists and is writable by the web user
   (log file `eeglablog.txt`, kept outside the web root).
+
+## Install `EEGLAB_Newsletter.php`
+
+The newsletter index is maintained at `https://eeglab.org/others/newsletter.html`.
+This file replaces the old copy at `https://sccn.ucsd.edu/eeglab/EEGLAB_Newsletter.php`
+with a permanent (301) redirect to it, so there is only one page to update.
+
+- Before copying, keep the old page outside the web root, for example
+  `cp EEGLAB_Newsletter.php ~/EEGLAB_Newsletter.php.bak`.
+- Leave the issue PDFs (`Issue1.pdf` to `Issue18.pdf`, `eeglab_news/*.pdf`) in
+  place: the eeglab.org page links to them.
+- Check with `curl -sI https://sccn.ucsd.edu/eeglab/EEGLAB_Newsletter.php`,
+  which should show `301` and `Location: https://eeglab.org/others/newsletter.html`.
 
 ## EEGLAB files that must exist on `sccn.ucsd.edu`
 
