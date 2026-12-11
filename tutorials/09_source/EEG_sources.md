@@ -18,12 +18,14 @@ Equivalent dipole source localization of EEG or ERP data
 {:toc}
 </details>
 
+The scripts on this page use the sample dataset *eeglab_data_epochs_ica.set*, which is distributed with EEGLAB in its *sample_data* folder, so no download is needed. They also require the *Fieldtrip-lite* extension. If it is not installed, install it using menu item <span style="color: brown">File → Manage EEGLAB extensions</span> (when run from a script, *pop_dipfit_settings* stops with an error asking you to install it).
+
 Using DIPFIT to fit one dipole to EEG or ERP scalp maps
 --------
 
-EEGLAB provides a command-line implementation of the [DIPFIT plugin](https://github.com/sccn/dipfit) to fit 
-dipoles to raw ERP or EEG scalp maps that has otherwise not been 
-expressly designed anywhere else. Fitting may only be
+EEGLAB provides a command-line function, *dipfit_erpeeg*, that uses the [DIPFIT plugin](https://github.com/sccn/dipfit) to fit
+dipoles to raw ERP or EEG scalp maps. DIPFIT itself was designed to fit
+the scalp maps of independent components (see the [DIPFIT tutorial](/tutorials/09_source/DIPFIT.html)). Fitting may only be
 performed at selected time points, not throughout a time window. First,
 you must specify the DIPFIT settings on the selected dataset. Then, to fit a
 time point at 100 ms in an average ERP waveform (for example) from the
@@ -55,7 +57,9 @@ pop_dipplot(TMPEEG, 1, 'normlen', 'on');
 figure; pop_topoplot(TMPEEG,0,1, [ 'ERP 100ms, fit with a single dipole (RV ' num2str(dipole(1).rv*100,2) '%)'], 0, 1);
 ```
 
-Click [here](http://sccn.ucsd.edu/eeglab/locatefile.php?file=dipfit_erpeegtest.m) to download the script above. When running the script, the two plots below are created.
+The script above is also distributed with EEGLAB as the live script *source_reconstruction_eeg.mlx* in its *tutorial_scripts* folder. Press the button below to get the command that opens it, or [download it from GitHub](https://github.com/sccn/eeglab_tutorial_scripts/blob/master/source_reconstruction_eeg.mlx). When running the script, the two plots below are created.
+
+<button onclick="showModal(this)" data-command="eeglabp = fileparts(which('eeglab.m')); open(fullfile(eeglabp, 'tutorial_scripts', 'source_reconstruction_eeg.mlx'));">Show MATLAB command</button>
 
 ![Image:scalp_topo_dipole.png](/assets/images/scalp_topo_dipole.png)
 
@@ -67,7 +71,7 @@ Its graphical output is the same as the script shown in the next section.
 Advanced source reconstruction using DIPFIT/FieldTrip
 --------
 
-Background: DIPFIT relies on FieldTrip, though in fact, DIPFIT was also an ancestor
+Background: [DIPFIT](/tutorials/09_source/DIPFIT.html) relies on FieldTrip, though in fact, DIPFIT was also an ancestor
 of FieldTrip: when Robert Oostenveld, the first FieldTrip developer,
 decided to release source imaging functions he had developed during his
 dissertation work, he first packaged them in EEGLAB as DIPFIT. A few
@@ -80,7 +84,9 @@ dataset.
 
 Implementation: First, use DIPFIT to align the electrode
 locations with a head model of choice (menu item <span style="color: brown">Tools → Locate
-dipoles using DIPFIT → Head model and settings</span>). The resulting DIPFIT
+dipoles using DIPFIT → Head model and settings</span>, described in the
+[head model settings](/tutorials/09_source/Model_Settings.html) tutorial; to use an individual MRI, see the
+[custom head model](/tutorials/09_source/Custom_head_model.html) tutorial). The resulting DIPFIT
 information may then be used to perform source localization in
 FieldTrip.
 
@@ -197,6 +203,8 @@ cfg.funparameter = 'mom';
 figure; ft_sourceplot(cfg, sourceProj);
 ```
 
+If *ft_sourceplot* prints the warning *functional data is complex, taking absolute value* and then stops with an error about the function *abs*, your Fieldtrip-lite extension is older than July 2023, when FieldTrip fixed this bug (see FieldTrip [issue 2274](https://github.com/fieldtrip/fieldtrip/issues/2274)). Update it using menu item <span style="color: brown">File → Manage EEGLAB extensions</span>.
+
 ![border\|500px](/assets/images/Dipfiteloreta3.png)
 
 Once latencies of interest have been chosen, they may be projected into
@@ -233,16 +241,17 @@ resolutions. Refer to
 [this FieldTrip
 tutorial](http://www.fieldtriptoolbox.org/template/sourcemodel/) for
 more information. Note that the code below assumes that you have run
-the code above.
+the code above. FieldTrip reads the mesh with the gifti toolbox and prints a
+warning when it adds that toolbox to the MATLAB path. This warning is harmless.
 
 ``` matlab
 %% Prepare leadfield surface
 [ftVer, ftPath] = ft_version;
 sourcemodel = ft_read_headshape(fullfile(ftPath, 'template', 'sourcemodel', 'cortex_8196.surf.gii'));
 
-cfg           = [];
-cfg.grid      = sourcemodel;    % source points
-cfg.headmodel = vol.vol;        % volume conduction model
+cfg             = [];
+cfg.sourcemodel = sourcemodel;    % source points
+cfg.headmodel   = vol.vol;        % volume conduction model
 leadfield = ft_prepare_leadfield(cfg, dataAvg);
 ```
 
@@ -255,7 +264,7 @@ series as input).
 %% Surface source analysis
 cfg               = [];
 cfg.method        = 'mne';
-cfg.grid          = leadfield;
+cfg.sourcemodel   = leadfield;
 cfg.headmodel     = vol.vol;
 cfg.mne.lambda    = 3;
 cfg.mne.scalesourcecov = 'yes';
@@ -292,7 +301,9 @@ hold on; ft_plot_mesh(vol.vol.bnd(1), 'facecolor', 'red', 'facealpha', 0.05, 'ed
 
 ![border\|500px](/assets/images/FieldTrip_surface_solution_with_bem2.png)
 
-Click [here](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eeglab_fieldtrip_script.m) to download the script above.
+The code of this section is also distributed with EEGLAB as the live script *source_reconstruction_advanced.mlx* in its *tutorial_scripts* folder. Press the button below to get the command that opens it, or [download it from GitHub](https://github.com/sccn/eeglab_tutorial_scripts/blob/master/source_reconstruction_advanced.mlx).
+
+<button onclick="showModal(this)" data-command="eeglabp = fileparts(which('eeglab.m')); open(fullfile(eeglabp, 'tutorial_scripts', 'source_reconstruction_advanced.mlx'));">Show MATLAB command</button>
 
 Relevant FieldTrip tutorials
 --------
