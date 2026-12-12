@@ -103,7 +103,7 @@ faster than Infomax. Thus for practical purposes its name for it should
 not be taken literally. Also, in our experience it may be less stable
 than Infomax for high-dimensional data sets.
 
-### How many data points do I need to run an ICA?  
+### How many data points do I need to run an ICA?
 As a general rule, finding
 *N* stable components (from N-channel data) typically requires *more
 than* *kN^2* data sample points (at each channel), where N^2 is the

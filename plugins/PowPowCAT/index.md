@@ -89,7 +89,7 @@ How to use it
     results in the main interactive plotting panels. You may show the
     raw correlation coefficients, those masked by p\<0.05 and by p\<0.01
     after false discovery rate (FDR) correction.
-    
+
 Batch process from command line
 ===============================
 The plugin package contains calc_PowPowCAT() which takes EEG and other 4

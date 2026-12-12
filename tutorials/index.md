@@ -10,7 +10,7 @@ nav_order: 3
 # Welcome to the EEGLAB tutorial
 
 This tutorial is an introduction to basic EEGLAB functions and processing. 
-You can also refer to the [Online Workshop](/workshops/Online_EEGLAB_Workshop.html) that includes a list of videos presenting EEGLAB.  
+You can also refer to the [Online Workshop](/workshops/Online_EEGLAB_Workshop.html) that includes a list of videos presenting EEGLAB.
 
 The EEGLAB Tutorial is split into four parts, the last of which is the
 Appendices. In the Appendices, the user is introduced to more advanced

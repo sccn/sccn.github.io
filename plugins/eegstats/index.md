@@ -88,10 +88,10 @@ res =
      condition      subjects    alpha_asymmetry
     ____________    ________    _______________
 
-    {'ignore'  }       1            -1.4385    
-    {'ignore'  }       2              1.882    
-    {'memorize'}       1            -1.1305    
-    {'memorize'}       2             1.9947    
+    {'ignore'  }       1            -1.4385
+    {'ignore'  }       2              1.882
+    {'memorize'}       1            -1.1305
+    {'memorize'}       2             1.9947
 ```
 
 
