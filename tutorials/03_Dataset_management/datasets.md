@@ -71,7 +71,7 @@ To delete a dataset file, simply delete the file(s) from disk outside of MATLAB.
 Dataset and file preferences
 ------
 
-Call menu item <span style="color: brown">File → Preferences</span>. Dataset and file preferences are the first three items shown below.
+Call menu item <span style="color: brown">File → Preferences</span>. Dataset and file preferences are the first items shown below, under "STUDY and file options".
 
 ![Image:preferences.png](/assets/images/preferences.png)
 
@@ -79,7 +79,7 @@ The first option determines if more than one dataset may be stored in memory. We
 
 ![Image:pop_newset_overwrite.png](/assets/images/pop_newset_overwrite.png)
 
-Going back to the list of options, by default, EEGLAB will save two files for each dataset. One file that contains metadata (with extension .set, and is a type of MATLAB file), and one file containing raw data (float32 with .fdt extension). The second option makes it possible to save a single file.
+Going back to the list of options, by default, EEGLAB saves each dataset as a single file with extension .set (a type of MATLAB file). The second option makes it possible to save two files instead: one file that contains metadata (with extension .set), and one file containing raw data (float32 with .fdt extension). Single-file saving has been the default since 2021.
 
-The third option allows you to save MATLAB files (the .set file) in different formats. It is best to write files in the MATLAB 6.5 format because it is faster and Octave compatible. When dealing with individual data files larger than 2Gb, one may choose to save in the MATLAB 7.3 format. Note that this last option is also relevant if you are concerned about files taking too much space on disk (as opposed to files in 6.5 format, files in 7.3 format are compressed).
+Another option allows you to save MATLAB files (the .set file) in different formats. It is an advanced option: to see it, check the option "If set, show advanced options" in the same window, press *Ok*, and reopen the window. It is best to write files in the MATLAB 6.5 format because it is faster and Octave compatible. When dealing with individual data files larger than 2Gb, one may choose to save in the MATLAB 7.3 format. Note that this last option is also relevant if you are concerned about files taking too much space on disk (as opposed to files in 6.5 format, files in 7.3 format are compressed).
 
