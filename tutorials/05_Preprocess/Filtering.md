@@ -80,20 +80,20 @@ to ensure that phase delays introduced by the filter are nullified.
 If the MATLAB Signal Processing toolbox is not present, the EEGLAB legacy filter may use a
 simple filtering method involving the inverse Fourier transform. To do this, call the <span style="color: brown">Tools → Filter the data → Basic FIR filter (legacy)</span> menu item and check the checkbox *Use (sharper) FFT linear filter instead of FIR filtering*.
 
-# Non-linear infinite impulse response filter and other filters
+# Infinite impulse response (IIR) filter and other filters
 
-A infinite impulse response (IIR) filter plugin is also distributed
+An infinite impulse response (IIR) filter is also distributed
 as a plugin to EEGLAB. Once the [iirfilt](https://github.com/sccn/iirfilt) plugin is installed, it can be
 accessed from the menu item <span style="color: brown">Tools → Filter the data → Short IIR filter </span>. This functionality uses the same
 graphical interface as the FIR filtering option described above.
 Although IIR filters usually introduce different phase delays at
 different frequencies, this is compensated for by applying
-filtering in reverse using MATLAB function *filtfilt.m*. Note that the order of infinite impulse response (IIR) filters cannot be directly compared to the order finite impulse response (FIR) filters due to recursive operation.
+filtering in reverse using MATLAB function *filtfilt.m*. Note that the order of infinite impulse response (IIR) filters cannot be directly compared to the order of finite impulse response (FIR) filters due to recursive operation.
 
 There is much more to be learned about filtering and more filtering options available in MATLAB itself. There is also no ideal filter for EEG data. For example, the impact of high-pass filters on ERP data is currently under discussion. In practice, we suggest you talk to your colleagues about the pros and cons of using different filter solutions. See also our [Q/A filtering page](/others/Firfilt_FAQ.html) including relevant references. For an introduction into definitions and concepts you may also check [Widmann et al., 2015](https://home.uni-leipzig.de/biocog/eprints/widmann_a2015jneuroscimeth250_34.pdf).
 
 # Alternative to filtering for line noise removal
 
-Another common use for bandpass filtering is to remove 50-Hz or 60-Hz line noise -- also known as notch filtering. However, to remove line noise, one may also use the [CleanLine](https://github.com/sccn/cleanline) EEGLAB plugin. This plugin adaptively estimates and removes sinusoidal (e.g., line) noise fusing multi-tapering and a Thompson F-statistic. Note that the version of CleanLine implemented in the PREP pipeline claims to have critical fixes [PREP](https://github.com/VisLab/EEG-Clean-Tools) although this claim has not been verified yet. As shown in the comparison figure below, when this method works (and it does not always work), the result can be spectacular.
+Another common use for bandpass filtering is to remove 50-Hz or 60-Hz line noise -- also known as notch filtering. However, to remove line noise, one may also use the [CleanLine](https://github.com/sccn/cleanline) EEGLAB plugin. This plugin adaptively estimates and removes sinusoidal (e.g., line) noise using multi-tapering and a Thomson F-statistic. Note that the version of CleanLine included in the [PREP pipeline](https://github.com/VisLab/EEG-Clean-Tools) claims to have critical fixes, although this claim has not been verified yet. As shown in the comparison figure below, when this method works (and it does not always work), the result can be spectacular.
 
 ![Image:cleanline.png](/assets/images/cleanline.png)
