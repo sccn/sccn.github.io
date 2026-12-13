@@ -98,7 +98,7 @@ different tabs). EEGLAB cannot guess the MATLAB file's internal format, so you n
 imported on the MATLAB command line
 
 ``` matlab
-mydata = load(‘-mat’, ‘your_file.mat’)
+mydata = load('-mat', 'your_file.mat');
 ```
 
 Then see where the data is in the “mydata” structure, for example 
@@ -138,7 +138,7 @@ names must be removed.
 
 Then you will need to concatenate data averages. For example, from a
 three-condition experiment, we may derive three ERP averages with a
-sampling rate of 1000 Hz, covering from -100 to 600 ms with respect to
+sampling rate of 1000 Hz, covering from -100 to 499 ms (600 data points) with respect to
 stimulus onsets (Note that we always process each subject individually
 and then compare the results across subjects at the end of the
 analysis).
@@ -147,15 +147,15 @@ For instance typing *>> whos* under MATLAB might return:
 
 ``` matlab
 Name                       Size               Bytes                 Class
-avgcond1                   31x600             14880                 double array
-avgcond2                   31x600             14880                 double array
-avgcond3                   31x600             14880                 double array
+avgcond1                   31x600             148800                double array
+avgcond2                   31x600             148800                double array
+avgcond3                   31x600             148800                double array
 
 Grand total is 55800 elements using 446400 bytes
 ```
 
 Note: If necessary, transpose the arrays (so rows=channels,
-colunmns=data samples, i.e. chan\*samp) like this (not required for
+columns=data samples, i.e. chan\*samp) like this (not required for
 this example). Then concatenate the arrays.
 
 ```matlab
