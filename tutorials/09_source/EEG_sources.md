@@ -38,7 +38,7 @@ EEG = pop_loadset(fullfile(eeglabp, 'sample_data', 'eeglab_data_epochs_ica.set')
 
 % Find the 100-ms latency data frame
 latency = 0.100;
-pt100 = round((latency-EEG.xmin)*EEG.srate);
+pt100 = round((latency-EEG.xmin)*EEG.srate)+1; % the first data frame is at EEG.xmin
 
 % Find the best-fitting dipole for the ERP scalp map at this timepoint
 erp = mean(EEG.data(:,:,:), 3);
