@@ -56,16 +56,16 @@ simply press *Ok*.
 
 
 
-We detail each entry of this GUI in detail below.
+We describe each entry of this window below. The checkbox *Reorder components by variance*, checked by default, sorts the components so that those accounting for the most data variance come first.
 
 ### Which ICA Algorithm?
 
 EEGLAB allows users to try
-different ICA decomposition algorithms.  Infomax ICA using [runica.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=runica.m), Jader algorithm using [jader.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=jader.m), and the SOBI algorithm using the [sobi.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=sobi.m) are all part of the default EEGLAB distribution. Other options available in the dropdown list of algorithms are a modified version of SOBI for data epochs ([acsobiro.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=acsobiro.m)), and [binica.m](https://github.com/sccn/binica) which is a compiled C-version of Infomax (as opposed to the MATLAB [runica.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=runica.m) version).
+different ICA decomposition algorithms.  Infomax ICA using [runica.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=runica.m), Jader algorithm using [jader.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=jader.m), and the SOBI algorithm using the [sobi.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=sobi.m) are all part of the default EEGLAB distribution. Other options available in the list of algorithms are a modified version of SOBI for data epochs ([acsobiro.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=acsobiro.m)), and [binica.m](https://github.com/sccn/binica) which is a compiled C-version of Infomax (as opposed to the MATLAB [runica.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=runica.m) version).
 
-To use the FastICA algorithm, one must install the [FastICA toolbox](http://www.cis.hut.fi/projects/ica/fastica/) and include it in the MATLAB path. You may also install the [ICALAB](http://web.archive.org/web/20191229160146/http://bsp.teithe.gr:80/members/downloads/ICALABSignal.html) distribution, which contains other algorithms, or install the [Picard](https://github.com/mind-inria/picard) EEGLAB plugin, a version of Infomax implementing Newton optimization. ICA algorithms installed with these tools will automatically appear in the dropdown list of available ICA algorithms  in the previous section's graphic interface.
+To use the FastICA algorithm, one must install the [FastICA toolbox](http://www.cis.hut.fi/projects/ica/fastica/) and include it in the MATLAB path. You may also install the [ICALAB](http://web.archive.org/web/20191229160146/http://bsp.teithe.gr:80/members/downloads/ICALABSignal.html) distribution, which contains other algorithms, or install the [Picard](https://github.com/mind-inria/picard) EEGLAB plugin, a version of Infomax implementing Newton optimization. ICA algorithms installed with these tools will automatically appear in the list of available ICA algorithms in the previous section's graphic interface.
 
-You may install the [Amica](https://github.com/sccn/amica) and [postAmicaUtility](https://github.com/sccn/postAmicaUtility) plugins to use Amica in EEGLAB. By contrast with other ICA algorithms, Amica does not use the standard ICA interface and creates its own sets of menus.
+You may install the [Amica](https://github.com/sccn/amica) and [postAmicaUtility](https://github.com/sccn/postAmicaUtility) plugins to use Amica in EEGLAB. Once the Amica plugin is installed, AMICA appears in the list of algorithms of the standard ICA interface. The plugin also creates its own set of menus.
 
 Refer to the [ICA concept guide](/tutorials/ConceptsGuide/ICA_background.html#note-on-ica-algorithms) for further information on 
 the different ICA algorithms.
