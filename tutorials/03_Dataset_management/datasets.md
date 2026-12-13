@@ -26,11 +26,11 @@ We need to modify the dataset for illustrative purposes, so we will only filter 
 
 Upon modifying a dataset, EEGLAB asks users what to do with the modified dataset, as shown below. The default settings are to store the new datasets in memory while keeping the first dataset. Users may also decide to overwrite the original dataset in memory by clicking the appropriate checkbox below. At this point, it can be quite useful to edit the dataset
 description -- to store the exact nature of the new dataset for future reference. Do this by pressing
-*Description*. When done, press *Ok*.
+*Edit description*. When done, press *Ok*.
 
 ![Image:pop_newset_new.png](/assets/images/pop_newset_new.png)
 
-Upon storing a new dataset (not overwriting it), you may use the EEGLAB menu item <span style="color: brown">Dataset</span> to visualize and navigate between datasets available in memory as shown below. It is possible to select any dataset in this menu.
+Upon storing a new dataset (not overwriting it), you may use the EEGLAB menu item <span style="color: brown">Datasets</span> to visualize and navigate between datasets available in memory as shown below. It is possible to select any dataset in this menu.
 
 ![Image:eeglab_dataset_menu.png](/assets/images/eeglab_dataset_menu.png)
 
@@ -39,11 +39,11 @@ Saving a dataset
 
 Note that storing the new dataset in MATLAB memory does not
 automatically store it permanently on disk.  To do this, select
-<span style="color: brown">File → Save current dataset(s)</span> to resave a modified dataset and overwrite the original file or <span style="color: brown">File → Save current dataset as</span> to save a new data file.
+<span style="color: brown">File → Resave current dataset(s)</span> to resave a modified dataset and overwrite the original file or <span style="color: brown">File → Save current dataset as</span> to save a new data file.
 
 When saving a new data file, a file-browser window appears. Entering a name for the dataset
 (which should end with the filename extension *.set*), and pressing
-*SAVE* (below) will save the dataset, including
+*Save* (below) will save the dataset, including
 all its ancillary information re events, channel locations, processing
 history, etc., plus any unique structure fields you may have added
 yourself.
@@ -55,7 +55,7 @@ Deleting a dataset
 
 To delete from the MATLAB memory the newly created second dataset, select
 <span style="color: brown">File → Clear dataset(s)</span> or
-<span style="color: brown">Edit → Delete dataset(s)</span> and enter the
+<span style="color: brown">Edit → Delete dataset(s) from memory</span> and enter the
 dataset index, "2" as shown below, and press *Ok*.
 
 ![Image:Delete.png](/assets/images/Delete.png)
