@@ -7,20 +7,20 @@ grand_parent: Tutorials
 has_toc: true
 ---
 
-Study Statistics and Visualization Options
+Advanced statistics with LIMO
 ============================================
 {: .no_toc }
 
 Advanced statistics are performed in LIMO (Linear Modeling of EEG data), an EEGLAB plugin, primarily developed by Cyril Pernet in collaboration with Arnaud Delorme. 
-The [LIMO toolbox](https://limo-eeg-toolbox.github.io/limo_meeg/) allows you to use general linear modeling approaches on an arbitrarilly large 
+The [LIMO toolbox](https://limo-eeg-toolbox.github.io/limo_meeg/) allows you to use general linear modeling approaches on an arbitrarily large 
 number of categorical and continuous variables. The EEGLAB team have recently developed a more user friendly interface for LIMO, that directly interfaces EEGLAB variables.
 The documentation about the old version of LIMO is available [here](https://github.com/LIMO-EEG-Toolbox/limo_meeg/wiki). You may also refer to the
 [LIMO tutorial video series](https://www.youtube.com/embed/videoseries?list=PLXc9qfVbMMN2Vrzte9ul3nrrG8AgB5OkU).
 
 Difference between optimization methods 
-- Ordinary Least Square (WLS): This is the simplest and fastest method. Same as using the MATLAB glmfit function.
-- Weighted Least Square (WLS): The default. This method attributes some weight to individual trials based their outlier likelihood.
-- Iterated Reweighted Least Square (IRLS): The default. This method attributes some weight to individual trials based their outlier likelihood.
+- Ordinary Least Square (OLS): This is the simplest and fastest method. Same as using the MATLAB glmfit function.
+- Weighted Least Square (WLS): The default. This method gives each trial a single weight, computed from its whole time course, based on its outlier likelihood.
+- Iterated Reweighted Least Square (IRLS): This method also weights trials based on their outlier likelihood, but recomputes the weights at each time point, which is much slower.
  
 LIMO Faq.
 ------
@@ -36,7 +36,7 @@ These questions were compiled by Arnaud Delorme. Most of the answers are from Cy
 
 * **Question: What is the limit in terms of the number of 1st-level variables?** There are no limits. You can have as many categorical and continuous variables as you want. 
 
-* **Question: What do I sometimes get errors when using Weighted Least Square (WLS) optimization at the 1st level?** WLS requires that you have more trials than samples. You can reduce the time window or frequency range to decrease the number of samples. This is not a problem with Ordinary Least Square. IRLS (Iterated Reweighted Least Square) is the best method but is likely not to be used in practice because it is too slow compared to WLS, and the gain is minimal.
+* **Question: Why do I sometimes get errors when using Weighted Least Square (WLS) optimization at the 1st level?** WLS requires that you have more trials than samples. You can reduce the time window or frequency range to decrease the number of samples. This is not a problem with Ordinary Least Square. IRLS (Iterated Reweighted Least Square) is the best method but is likely not to be used in practice because it is too slow compared to WLS, and the gain is minimal.
 
 * **Question: I have two sessions per subject and a continuous var (questionnaire) for each session. How do I calculate the interaction between sessions and the continuous var?** You would want to use repeated measure ANOVA with covariate, but this is not in LIMO right now (maybe check old_rep_ANOVA.m). An ANCOVA could be used, but you would lose the fact that the sessions are paired across subjects. For an ANCOVA, you would want to store a text file that contains an extra column with the product for the interaction. If you have two sessions and a continuous variable with x1 to x4, the last column could contain (-x1, -x2, x3, x4). In theory, you would have a text file with two categorical variables, one continuous variable, and one interaction. For example, if x1=1, x2=2, x3=3, and x4=4, the text file would contain
 ```
