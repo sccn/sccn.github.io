@@ -100,12 +100,12 @@ the supported formats. In the next pop-up window, simply press *Ok*.
 ![](/assets/images/Chanedit_fileformat_gui.jpg)
 
 In the window below, you may scroll through the channel field values
-1-by-1 using the *\<* and *→* buttons, or in steps of 10 using *\<\<*
+1-by-1 using the *\<* and *\>* buttons, or in steps of 10 using *\<\<*
 and *\>\>*.
 
 ![](/assets/images/Gui_pop_chanedit2.jpg)
 
-The *Set channel type* button allows you to enter a *channel type*
+The *Set channel types* button allows you to enter a *channel type*
 associated with the channel (for example, 'EEG', 'MEG', 'EMG', 'ECG',
 'Events', etc.). Other EEGLAB functions may use channel types to restrict plotting and computation to a desired subset of channel types, allowing easier analysis of multi-modal datasets. Therefore, it is well
 worth the effort to add channel types to your data. It is essential to
@@ -121,7 +121,7 @@ Reopen <span style="color: brown">Edit → Channel locations</span> if you close
 
 To visualize the 2-D locations of the channels, press *Plot
 2-D* above the *Read Locations* button. Else, during an EEGLAB session, you may refer to a plot showing the channel locations
-by selecting <span style="color: brown">Plot → Channel location → By
+by selecting <span style="color: brown">Plot → Channel locations → By
 name</span>. 
 Either command pops up a window like that below. We recommend using the default settings.
 
@@ -176,7 +176,6 @@ are bunched on the relatively narrow face surface. The combination of
 top-down and great-circle projections allows the full component
 projection (or raw data scalp map) to be seen clearly while allowing
 the viewer to estimate the actual 3-D locations of plot features.
-Importing continuous and epoched data
 
 ### Plot channel location in 3-D
 
@@ -190,7 +189,7 @@ Now the loaded channel labels and coordinates are displayed in
 the [pop_chanedit.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_chanedit.m) window. Note that the channel editor keeps polar to cartesian to spherical coordinate consistent. If you load a file containing polar coordinates for channel labels, they are automatically converted to cartesian and spherical coordinates. You may change channel locations manually using the edit box provided
 for each channel's coordinates. However, after each change, you must
 update the other coordinate formats. For instance, if you update the
-polar coordinates for one channel, then press the *polar → sph. & xyz*
+polar coordinates for one channel, then press the *polar -> sph. & xyz*
 button on the right of the [pop_chanedit.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_chanedit.m) window (see
 above) to convert these values to other coordinate formats.
 
@@ -331,7 +330,7 @@ This [readlocs.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=readlocs.m) fu
 </tbody>
 </table>
 
-Note using the *Save (other type)* button of the channel editing window also allows converting between channel location file formats.
+Note using the *Save (other types)* button of the channel editing window also allows converting between channel location file formats.
 
 ### Available channel location files
 
@@ -353,7 +352,7 @@ Adjusting scanned 3-D channel locations
 This section does not use the tutorial dataset. It intents to provide
 guidelines for importing channel locations measured in Cartesian
 coordinates using 3-D tracking devices (such as Polhemus). Use the
-EEGLAB menu <span style="color: brown">Edit → Channel location</span> or type
+EEGLAB menu <span style="color: brown">Edit → Channel locations</span> or type
 the following command on the MATLAB command line:
 
 ```matlab
