@@ -1,7 +1,7 @@
 ---
 layout: default
 title: c. STUDY designs
-work_title: c. How to work with STUDY designs
+long_title: c. How to work with STUDY designs
 parent: 10. Group analysis
 grand_parent: Tutorials 
 ---

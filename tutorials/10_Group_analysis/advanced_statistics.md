@@ -1,7 +1,7 @@
 ---
 layout: default
 title: g. Advanced statistics
-long_title: e. Advanced statistics
+long_title: g. Advanced statistics
 parent: 10. Group analysis
 grand_parent: Tutorials 
 has_toc: true
