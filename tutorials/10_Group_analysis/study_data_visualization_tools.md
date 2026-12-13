@@ -161,7 +161,7 @@ In addition to ERPs, below is the full list of measures you can compute:
 
 - You may also compute custom measures when calling the [pop_precomp.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_precomp.m) function from the line, as explained in the [group analysis scripting tutorial](/tutorials/11_Scripting/command_line_study_functions.html).
 
-Select the <span style="color: brown">Study → Precompute measures</span> menu item. Tick the box and complete the parameters for all measures. Also, for the *ERSP* parameters, change the parameters *nfreqs* to 30 and *ntimesout* to 60 to speed up calculation, as shown below. Press *Ok*.
+Select the <span style="color: brown">Study → Precompute channel measures</span> menu item. Tick the box and complete the parameters for all measures. Also, for the *ERSP* parameters, change the parameters *nfreqs* to 30 and *ntimesout* to 60 to speed up calculation, as shown below. Press *Ok*.
 
 ![](/assets/images/studyprecomp3.png)
 

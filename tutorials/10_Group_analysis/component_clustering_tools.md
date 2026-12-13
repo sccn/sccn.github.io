@@ -92,7 +92,7 @@ The *STUDY* above is ready for clustering, but the following steps are usually r
 locations may be edited for all datasets at the same time (simply use
 menu item <span style="color: brown">Edit → Channel locations</span>). 
 - You have run ICA on each dataset. Use menu item <span style="color: brown">Tools → Decompose data by ICA</span> to run ICA on all datasets if this is not the case.
-- You have fitted each ICA component with a dipole. If this is not the case, use menu item <span style="color: brown">Tools → Locate dipoles using DIPFIT -> Head model and settings</span>, and then <span style="color: brown">Tools → Locate dipoles using DIPFIT -> Autofit</span>.
+- You have fitted each ICA component with a dipole. If this is not the case, use menu item <span style="color: brown">Tools → Source localization using DIPFIT → Head model and settings</span>, and then <span style="color: brown">Tools → Source localization using DIPFIT → Component dipole autofit</span>.
 - You have regularly saved your changes using menu item <span style="color: brown">File → Save current study</span>. You can save the
 updated *STUDY* set to disk, either overwriting the current version - by
 leaving the default file name in the text box - or by entering a new
@@ -334,7 +334,7 @@ documentation for this plugin is available on
 Visualizing component clusters
 ----------------------------
 Call the cluster editing function [pop_clustedit.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_clustedit.m) using
-menu item <span style="color: brown">Study → Edit → plot clusters</span>. This will open the following window. 
+menu item <span style="color: brown">Study → Edit/plot component clusters</span>. This will open the following window. 
 
 Note that the clustering menu item <span style="color: brown">Study → PCA clustering (original) → Cluster components</span> we used in a previous section will also call automatically this window after clustering has finished.
 
@@ -413,7 +413,7 @@ To quickly recognize the nature of component clusters by their activity features
 Editing clusters
 -----------------
 The results of clustering can also be updated manually in the cluster viewing and
-editing window (called from the <span style="color: brown">Study → Edit/plot clusters</span> menu item). These editing options allow flexibility for
+editing window (called from the <span style="color: brown">Study → Edit/plot component clusters</span> menu item). These editing options allow flexibility for
 adjusting the clustering results. Components can be reassigned to different
 clusters, new clusters can be created, and
 *outlier* components can be rejected from a cluster. Note that if you make changes via the [pop_clustedit.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_clustedit.m) GUI, then wish to

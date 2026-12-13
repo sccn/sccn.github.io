@@ -76,9 +76,9 @@ You may now select any available menu item to process the selected datasets. A s
 1. Perform automated artifact rejection using the <span style="color: brown">Tools → Reject data using Clean Rawdata and ASR</span> menu item.
 1. Re-reference the data using the <span style="color: brown">Tools → Re-reference the data</span> menu item.
 1. Run independent component analysis using the <span style="color: brown">Tools → Decompose data by ICA</span> menu item.
-1. Label components using the <span style="color: brown">Tools → Classify components using IClabel → Label components</span> menu item.
-1. Classify components using the <span style="color: brown">Tools → Classify components using IClabel → Flag components as artifact</span> menu item.
-1. Locate component equivalent dipoles using the <span style="color: brown">Tools → Locate dipoles using DIPFIT -> Head model and settings</span> menu item, and then the <span style="color: brown">Tools → Locate dipoles using DIPFIT -> Autofit</span> menu item.
+1. Label components using the <span style="color: brown">Tools → Classify components using ICLabel → Label components</span> menu item.
+1. Classify components using the <span style="color: brown">Tools → Classify components using ICLabel → Flag components as artifacts</span> menu item.
+1. Locate component equivalent dipoles using the <span style="color: brown">Tools → Source localization using DIPFIT → Head model and settings</span> menu item, and then the <span style="color: brown">Tools → Source localization using DIPFIT → Component dipole autofit</span> menu item.
 1. Extract data epochs using the <span style="color: brown">Tools → Extract epochs</span> menu item.
 
 ### Filter the datasets
@@ -102,7 +102,7 @@ option, you do not have to concatenate the datasets yourself; EEGLAB
 will detect that these two datasets belong to the same subject, merge them, run ICA, and save the (same) decomposition in each of the subject's datasets.
 
 The graphic interface for running ICA is a bit more elaborate. Select
-menu item <span style="color: brown">Tools \"> Run ICA</span>. The following
+menu item <span style="color: brown">Tools → Decompose data by ICA</span>. The following
 window will appear.
 
 
