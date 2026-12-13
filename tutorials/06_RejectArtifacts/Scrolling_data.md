@@ -100,7 +100,7 @@ To zoom in on a particular area of a data window, select
 item <span style="color: brown">Settings → Zoom off/on → Zoom on</span>. Using your mouse, drag a rectangle around an area of the data to zoom
 in on it. The scrolling window may now look similar to the one below.
 Click the right button on the mouse to zoom out again. Use menu item
-<span style="color: brown">Setting → Zoom off/on → Zoom off</span> to turn
+<span style="color: brown">Settings → Zoom off/on → Zoom off</span> to turn
 off the zoom option.
 
 

@@ -225,7 +225,7 @@ artifact component.
 
 To study component properties and label components for rejection (i.e.,
 to identify components to subtract from the data), select
-<span style="color: brown"> Tools → Inspect/label components by maps</span>. 
+<span style="color: brown"> Tools → Inspect/label components by map</span>. 
 
 The difference between the resulting figure(s) and the
 previous 2-D scalp map plots is that one can here plot each component's properties by clicking on the rectangular button above each
@@ -480,7 +480,7 @@ ans =
     23     0     0     0    21     0    56
 ```
 
-Then you may select menu item <span style="color: brown">Tools → Classify components using ICLabel → Flag components as artifacts</span>. The default is to label those components which have more than 90% probability of being in the muscle or eye artifacts (eye blinks and eye movements) category. When components are flagged using this function, the button will appear red in the interface for rejecting components manually (<span style="color: brown">Tools → Reject using ICA → Reject components by map</span>), so may edit which components have been flagged as artifacts.
+Then you may select menu item <span style="color: brown">Tools → Classify components using ICLabel → Flag components as artifacts</span>. The default is to label those components which have more than 90% probability of being in the muscle or eye artifacts (eye blinks and eye movements) category. When components are flagged using this function, the button will appear red in the interface for rejecting components manually (<span style="color: brown">Tools → Inspect/label components by map</span>), so you may edit which components have been flagged as artifacts.
 
 ![](/assets/images/iclabel3.png)
 
@@ -492,13 +492,13 @@ component processes from our datasets because we study
 individual component (rather than summed scalp channel) activities. Also, even you are only interested in removing ICA components, at the STUDY level (group analysis level), components you have flagged as artifacts, either manually or using an automated method, may be automatically subtracted from the data. Therefore, there is no need to physically remove/subtract components from the EEG data.
 
 However, if we want to remove components, we use the 
-<span style="color: brown">Tools → Remove components</span> menu item, which calls the 
+<span style="color: brown">Tools → Remove components from data</span> menu item, which calls the 
 [pop_subcomp.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_subcomp.m)
  function. 
  
 The component numbers included by
 default in the resulting window (below) are those marked for rejection
-in the previous <span style="color: brown">Tools → Reject using ICA → Reject components by map</span> 
+in the previous <span style="color: brown">Tools → Inspect/label components by map</span> 
 component rejection window (using the *<span style="color: green">Accept</span> or <span style="color: red">Reject</span>*
 buttons). 
 
