@@ -24,14 +24,14 @@ Four steps to easily import continuous raw data files
 ------------------
 
 First, if you have a raw EEG data file, determine the file format (for files with extension .cnt might be Neuroscan or ANT raw files, which are two different formats). Then follow these four steps.
-1. Look if a menu item is available in <span style="color: brown">File → Using EEGLAB functions and plugins</span>. If it does, select the menu and import the file.
+1. Look if a menu item is available in <span style="color: brown">File → Import data → Using EEGLAB functions and plugins</span>. If it does, select the menu and import the file.
 
-2. Use menu item <span style="color: brown">File → Using the File-IO interface</span>. EEGLAB might install the File-IO plugin if you do not have it installed already. If the function does not return an error, your file will be imported. File-IO is a FieldTrip module that imports a variety of data formats. Refer to the [File-IO documentation](https://www.fieldtriptoolbox.org/development/module/fileio/) for more information. 
+2. Use menu item <span style="color: brown">File → Import data → Using the FILE-IO interface</span>. EEGLAB might install the File-IO plugin if you do not have it installed already. If the function does not return an error, your file will be imported. File-IO is a FieldTrip module that imports a variety of data formats. Refer to the [File-IO documentation](https://www.fieldtriptoolbox.org/development/module/fileio/) for more information. 
 
-3. Use menu item <span style="color: brown">File → Using the BIOSIG interface</span>. The Biosig toolbox ([biosig.sf.net](http://biosig.sf.net)) contains
+3. Use menu item <span style="color: brown">File → Import data → Using the BIOSIG interface</span>. The Biosig toolbox ([biosig.sf.net](http://biosig.sf.net)) contains
 links to functions to read other EEG data formats in MATLAB. EEGLAB might install the BIOSIG plugin if you do not have it installed already. If the function does not return an error, your file will be imported.
 
-4. Use menu item <span style="color: brown">File → Manage EEGLAB extensions</span> and search for plugins (use the magnifier on the top right corner). Use the name of the amplifier you are using, for example. Once the plugin is installed, call the newly created sub-menu item in <span style="color: brown">File → Using EEGLAB functions and plugins</span>.
+4. Use menu item <span style="color: brown">File → Manage EEGLAB extensions</span> and search for plugins (use the magnifier on the top right corner). Use the name of the amplifier you are using, for example. Once the plugin is installed, call the newly created sub-menu item in <span style="color: brown">File → Import data → Using EEGLAB functions and plugins</span>.
 
 In 90% of the cases, the solution above will import the EEG data file. If it does not work, then the rest of this page contains documentation on importing other file formats.
 
@@ -66,7 +66,7 @@ eegdata = rand(32, 256*100);
 
 
 To import these data, select the menu item <span style="color: brown">File →
-Import data → from ASCII/float file or MATLAB array</span>. Click on option MATLAB variable from the list and set the
+Import data → Using EEGLAB functions and plugins → From ASCII/float file or MATLAB array</span>. Click on option MATLAB variable from the list and set the
 name to *eegdata*. Set the sampling frequency to 256 Hz, press *Ok*. Other
 dataset parameters will be automatically adjusted.
 
@@ -110,7 +110,7 @@ myeeg = mydata.eeg; % This is an example, the name of the field "eeg" might diff
 ```
 
 Then select EEGLAB the <span style="color: brown">File → Import data →
-from ASCII/float file or MATLAB array</span> menu item and enter “myeeg” in the
+Using EEGLAB functions and plugins → From ASCII/float file or MATLAB array</span> menu item and enter “myeeg” in the
 first edit box (the previous section has more details on importing
 MATLAB arrays).
 
@@ -163,8 +163,8 @@ this example). Then concatenate the arrays.
 ```
 
 Finally, you will need to import concatenated data averages into EEGLAB as MATLAB arrays.
-Select menu item <span style="color: brown">File → Importing data → From
-ascii/float file or MATLAB array</span> as shown in one of the previous sections.
+Select menu item <span style="color: brown">File → Import data → Using EEGLAB functions and plugins → From
+ASCII/float file or MATLAB array</span> as shown in one of the previous sections.
 
 ### Other/unsupported data formats
 
