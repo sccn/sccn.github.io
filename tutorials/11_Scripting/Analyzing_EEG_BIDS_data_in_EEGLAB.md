@@ -98,9 +98,7 @@ If 'bidsevent' is 'on' then events will be imported from the BIDS .tsv event fil
     'studyName','Face_detection');
 
 ALLEEG = pop_select( ALLEEG, 'nochannel',{'EEG061','EEG062','EEG063','EEG064'}); % remove EKG and EOG
-for iSet = 1:length(ALLEEG) % center channels
-    ALLEEG(iSet) = pop_chanedit(ALLEEG(iSet), 'eval','chans = pop_chancenter( chans, [],[]);');
-end
+ALLEEG = pop_chanedit(ALLEEG, 'eval','chans = pop_chancenter( chans, [],[]);'); % center channels of all datasets
 
 CURRENTSTUDY = 1; EEG = ALLEEG; CURRENTSET = [1:length(EEG)];
 ```
