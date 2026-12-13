@@ -38,7 +38,7 @@ In 90% of the cases, the solution above will import the EEG data file. If it doe
 Acquiring EEG data from within EEGLAB
 --------------------
 
-EEGLAB and LabStreamingLayer (LSL) are tightly tied as they both originated at the SCCN laboratory at UCSD. By installing the [*lsl_app_MATLABViewer*](https://github.com/labstreaminglayer/App-MATLABViewer/) extension, a menu item <span style="color: brown">File → MATLAB LSL Viewer</span>, not only allows visualizing EEG LSL streams available on the network (Mac and Windows) but also to record them as EEGLAB .set data files. Note that this extension only allows recording one stream at a time. To fuse streams, record data as XDF using the LabRecorder python application, and import the XDF file in EEGLAB using the Mobilab plugin.
+EEGLAB and LabStreamingLayer (LSL) are tightly tied as they both originated at the SCCN laboratory at UCSD. By installing the [*lsl_app_MATLABViewer*](https://github.com/labstreaminglayer/App-MATLABViewer/) extension, a menu item <span style="color: brown">File → Matlab LSL viewer</span>, not only allows visualizing EEG LSL streams available on the network (Mac and Windows) but also to record them as EEGLAB .set data files. Note that this extension only allows recording one stream at a time. To fuse streams, record data as XDF using the LabRecorder application, and import the XDF file in EEGLAB using the [xdfimport](https://github.com/xdf-modules/xdf-EEGLAB) plugin (menu item <span style="color: brown">File → Import data → Using EEGLAB functions and plugins → From .XDF or .XDFZ file</span>).
 
 List of supported Data Formats
 --------------------
