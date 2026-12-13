@@ -66,7 +66,7 @@ optional operation, discussed in the next section.
 
 In this example, the stimulus-locked windows are 3 seconds long. It is
 often better to extract long data epochs, as here, to make
-time-frequency decomposition possible at lower (below 10 Hz)
+[time-frequency decomposition](/tutorials/08_Plot_data/Time-Frequency_decomposition.html) possible at lower (below 10 Hz)
 frequencies.
 
 Removing baseline values
@@ -76,10 +76,11 @@ Removing a mean baseline value from each epoch is useful when baseline
 differences between data epochs (e.g., those arising from low-frequency
 drifts or artifacts) are present. These are not meaningfully
 interpretable, but if left in the data, could skew the data analysis.
-However, high-pass filtering data is also a form of baseline correction,
+However, [high-pass filtering](/tutorials/05_Preprocess/Filtering.html) data is also a form of baseline correction,
 rendering the current step optional. It is also essential to remember that
 baseline correction introduces random offsets in each channel, something 
-ICA and source reconstruction algorithms cannot easily cope with.
+ICA and source reconstruction algorithms cannot easily cope with
+(see the [ICA tutorial](/tutorials/06_RejectArtifacts/RunICA.html)).
 Baseline correction should thus be used with caution and short baseline
 windows (on the order of 100 milliseconds) avoided when possible.
 
@@ -102,8 +103,8 @@ time-locking events.
 
 By default, baseline removal will be applied to all channels.
 However, you can also choose specific channels by type (can be
-specified while editing channel
-information), or manually
+specified while editing [channel
+information](/tutorials/04_Import/Channel_Locations.html)), or manually
 select them. Click on the '...' push buttons to see the list of
 available types/channels for selection.
 
@@ -126,7 +127,7 @@ Selecting data epochs
 
 It is usually not necessary to create a separate dataset for each subset of data epochs.
 Conditions are compared by creating contrasts
-at the STUDY level (the group analysis interface, which may also be used for single-subject analysis), which selects the relevant data epochs of each condition and ignores the others.
+at the [STUDY level](/tutorials/10_Group_analysis/working_with_study_designs.html) (the group analysis interface, which may also be used for single-subject analysis), which selects the relevant data epochs of each condition and ignores the others.
 
 Nevertheless, there may be cases in which you might want to remove
 specific artifactual or irrelevant data epochs. 
