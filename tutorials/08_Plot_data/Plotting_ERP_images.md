@@ -296,13 +296,13 @@ any finite number of randomly phase-distributed trials.
 Plotting Inter-Trial Coherence ERP images 
 ------------------------------------------
 
-Inter-Trial Coherence (ITC) is defined and described in detail in the [time-frequency decomposition section](/tutorials/08_Plot_data/Time-Frequency_decomposition.html) of the tutorial and in the online tutorial.
+Inter-Trial Coherence (ITC) is defined and described in detail in the [time-frequency decomposition section](/tutorials/08_Plot_data/Time-Frequency_decomposition.html) of the tutorial.
 
 To plot the ITC in our ERP-image figure, we choose to enter the
 following parameters in the [pop_erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_erpimage.m) window:
-- Omit the *Percent low-amp. of Trials to ignore* value (or enter 0)
+- Omit the *Percent low-amp. trials to ignore* value (or enter 0)
 - Under *Sort trials by phase → Frequency* enter *9 11*
-- Also enter *9 11* in the *Inter-TrialCoherence → Frequency* box
+- Also enter *9 11* in the *Inter-trial coherence options → Frequency* box
 - Enter *0.01* under *Signif. level*. This value is
 *NOT* corrected for multiple comparisons.
 
