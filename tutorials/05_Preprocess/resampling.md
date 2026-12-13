@@ -23,13 +23,14 @@ Change the sampling rate
 
 The most common use for <span style="color: brown">Tools → Change sampling
 rate</span> is to reduce the sampling rate to save memory and disk
-storage. A [pop_resample.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_resample.m) window pops up, asking for the new
+storage. A [pop_resample.m](https://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_resample.m) window pops up, asking for the new
 sampling rate. The function uses MATLAB *resample.m* (in the Signal
-Processing toolbox-- if you do not have this toolbox, it will use the
-slow MATLAB function *griddata*).
+Processing Toolbox). If you do not have this toolbox, it uses spline
+interpolation instead. In both cases, it needs the firfilt plugin, which is
+distributed with EEGLAB.
 
 ![Image:pop_resample.png](/assets/images/pop_resample.png)
 
 You do not need to change the sampling rate for processing the tutorial data since it is already at an acceptable sampling rate.
 
-Before resampling, a low-pass filter at half the resampling frequency (so 64 Hz if you resample at 128 Hz) is applied to the data to avoid aliasing effects.
+When resampling, an anti-aliasing low-pass filter (a Kaiser windowed sinc FIR filter) is applied to the data. By default, its cutoff is at 0.9 times the new Nyquist frequency (half the new sampling rate) and its transition band is 0.2 times the new Nyquist frequency. If you resample at 128 Hz, the cutoff is at 57.6 Hz, the passband ends at 51.2 Hz, and the stopband starts at 64 Hz. These values can be changed with the *fc* and *df* inputs of *pop_resample.m* on the command line.
