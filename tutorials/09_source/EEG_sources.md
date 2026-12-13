@@ -320,7 +320,6 @@ Relevant FieldTrip tutorials
 -   [Minimum norm
     estimates](http://www.fieldtriptoolbox.org/tutorial/minimumnormestimate/)
     for MEG, but can be adapted for EEG
--  [Previous tutorial version of DIPFIT](https://sccn.ucsd.edu/eeglab/dipfittut/dipfit.htmlold)
 
 This section was written by Arnaud Delorme with contributions and
 feedback from Robert Oostenveld and Scott Makeig.
