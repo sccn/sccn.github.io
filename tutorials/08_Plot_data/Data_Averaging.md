@@ -100,7 +100,7 @@ select menu item <span style="color: brown"> Plot → Channel ERPs → In scalp/
 checkbox and press *Ok*.
 
 
-![Image:Pop_topoplotrectarray.png](/assets/images/Pop_topoplotrectarray.png)
+![Image:Pop_topoplotrectarray.png](/assets/images/Pop_topoplotRectArray.png)
 
 
 The resulting [pop_plottopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_plottopo.m) figure (below) appears.
