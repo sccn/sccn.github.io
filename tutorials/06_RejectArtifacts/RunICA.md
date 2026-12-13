@@ -328,7 +328,7 @@ ICA decompositions are notably higher quality (less ambiguous components) when t
 2.  Filter the data at 1Hz or 2Hz to obtain dataset 2
 3.  Run ICA on dataset 2
 4.  Apply the resulting ICA weights to dataset 1. To copy ICA weights and sphere information from
-    dataset 1 to 2: First, call the <span style="color: brown">Edit → Dataset info</span> menu item for dataset 1. Then enter *ALLEEG(2).icaweights* in the *ICA weight array ...* edit box, *ALLEEG(2).icasphere* in the *ICA sphere array ...* edit box, and press *Ok*.
+    dataset 2 to dataset 1: First, call the <span style="color: brown">Edit → Dataset info</span> menu item for dataset 1. Then enter *ALLEEG(2).icaweights* in the *ICA weight array ...* edit box, *ALLEEG(2).icasphere* in the *ICA sphere array ...* edit box, and press *Ok*.
 
 ICA components can be considered as spatial filters, and it is perfectly valid to use these spatial filters on the original unfiltered data. The only limitation is that since strong artifacts affect low-frequency bands filtered out before using ICA, they may not be removed by ICA. In practice, we have never found this to be a problem because artifactual processes that contaminate the data below 2 Hz also tend to contaminate the data above 2 Hz.
 
@@ -341,7 +341,7 @@ With a low-quality ICA decomposition, you can try filtering the data as indicate
 2.  Aggressively clean dataset either manually or using the automated tools provided in EEGLAB to obtain dataset 2
 3.  Run ICA on dataset 2
 4.  Apply the resulting ICA weights to dataset 1. To copy ICA weights and sphere information from
-    dataset 1 to 2: First, call the <span style="color: brown">Edit → Dataset info</span> menu item for dataset 1. Then enter *ALLEEG(2).icaweights* in the *ICA weight array ...* edit box, *ALLEEG(2).icasphere* in the *ICA sphere array ...* edit box, and press *Ok*.
+    dataset 2 to dataset 1: First, call the <span style="color: brown">Edit → Dataset info</span> menu item for dataset 1. Then enter *ALLEEG(2).icaweights* in the *ICA weight array ...* edit box, *ALLEEG(2).icasphere* in the *ICA sphere array ...* edit box, and press *Ok*.
 
 As mentioned previously, ICA components can be considered as spatial filters, and it is perfectly valid to use these spatial filters on the original unfiltered data. One limitation of this approach is that the quality of ICA decompositions depends on the quantity of EEG data provided as input. Reducing the amount of data could decrease the overall quality of an ICA decomposition.
 
