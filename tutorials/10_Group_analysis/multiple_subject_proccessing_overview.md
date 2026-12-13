@@ -60,7 +60,7 @@ Note that the behavior of EEGLAB will differ depending on your optional settings
 <span style="color: brown">File → Preferences</span>.
 
 - If you allow only one
-dataset to be present in memory at a time (see the [dataset management](/tutorials/03_Dataset_management/datasets.html) section of the tutorial sfor more details), existing
+dataset to be present in memory at a time (see the [dataset management](/tutorials/03_Dataset_management/datasets.html) section of the tutorial for more details), existing
 datasets will be automatically overwritten *on disk* (a warning window will appear).
 
 - However, suppose you allow all datasets to be present in memory simultaneously. In that case, only the
