@@ -30,7 +30,7 @@ To detect transient *event-related spectral perturbation,* or ERSP,
 [(Makeig, 1993)](http://sccn.ucsd.edu/~scott/ersp93.html)
 (event-related shifts in the power spectrum) and inter-trial coherence
 (ITC) (event-related phase-locking) events in epoched EEGLAB datasets,
-select <span style="color: brown">Plot → Time-frequency transforms → Channel time-frequency</span> calling the [pop_newtimef.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_newtimef.m) function. Below, we
+select <span style="color: brown">Plot → Channel time-frequency</span> calling the [pop_newtimef.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_newtimef.m) function. Below, we
 enter *14* (Cz) for the *Channel number*. We let the other defaults remain. We press *Ok*.
 
 Note the default "Wavelet cycles" entry is *3 0.8*.
@@ -113,7 +113,7 @@ In addition to plotting time-frequency images, it is also possible to plot
 time-frequency curves at given frequencies. Select <span style="color: brown">Plot → Channel time-frequency</span> and 
 enter 
 - *1* (FPz) for the *Channel number*
-- Enter *5 10 20* in the *Frequency limit* edit box and select *Use actual freq.* in the adjacent dropdown list
+- Enter *5 10 20* in the *Frequency limits [min max] (Hz) or sequence* edit box and select *Use actual freqs.* in the adjacent dropdown list
 - Check the checkbox *Plot curve at each frequency*
 
 Press *Ok*.
@@ -130,7 +130,7 @@ Advanced ERSP/ITC plotting
 ---------------------
 Recall that spectral perturbations at a single-analysis frequency and
 channel in the single epochs (sorted by some relevant
-value) can be imaged using [erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=erpimage.m) or by selecting menu item <span style="color: brown">Plot → Component → Channel ERP image</span>.
+value) can be imaged using [erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=erpimage.m) or by selecting menu item <span style="color: brown">Plot → Channel ERP image</span>.
 
 Called from the command line, 
 the [pop_newtimef.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_newtimef.m) and [newtimef.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=newtimef.m) routines can return the data for each part of their figures as a MATLAB variable. Accumulating the
