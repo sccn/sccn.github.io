@@ -38,8 +38,8 @@ consider. The fourth input is the percentage of the data to sample at random
 more definitive). Since our EEG dataset is fairly small, we choose to
 change this value to *100* (= all of the data). We will then visualize
 which components contribute the most at 10 Hz, entering *10* in the
-*Scalp map frequency* text box. We want to scan all components, so use the
-default in *Components to consider*. Press *Ok*.
+*Frequency (Hz) to analyze* text box. We want to scan all components, so use the
+default in *Components to include in the analysis*. Press *Ok*.
 
 
 
@@ -88,7 +88,7 @@ The [spectopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=spectopo.m) fig
 
 
 ![](/assets/images/I102spectopo.jpg)
-x
+
 
 
 
@@ -162,7 +162,7 @@ box. Press *Ok*.
 
 In the [pop_envtopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_envtopo.m) plot (below), the thick black line
 indicates the data envelope (i.e., minimum and maximum of all channels at
-every time point), and the colored show the component ERPs.
+every time point), and the colored lines show the component ERPs.
 
 
 ![375](/assets/images/Envtopo.gif)
@@ -256,7 +256,7 @@ component activations.
 Component time/frequency transforms
 -----------------------------------------------
 
-It is potentially more interesting to look at time-frequency decompositions of component activations than at time-frequency decompositions of channel activities since some independent components may directly index one brain EEG source activity, whereas channel activities sum potentials volume-conducted different parts of the brain.
+It is potentially more interesting to look at time-frequency decompositions of component activations than at time-frequency decompositions of channel activities since some independent components may directly index one brain EEG source activity, whereas channel activities sum potentials volume-conducted from different parts of the brain.
 
 To plot a component time-frequency transform, we select <span style="color: brown">Plot → Component time-frequency</span> 
 (calling the [pop_newtimef.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_newtimef.m) function) then:
@@ -289,7 +289,7 @@ Using EEGLAB, you may also plot a 3-D head plot of a component
 topography by selecting <span style="color: brown">Plot → Component maps → In
 3-D</span>. This calls the [pop_headplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_headplot.m) function. The function may
 automatically use the spline file you have generated when plotting ERP
-3-D scalp maps. Select components *1, 2, 3, 4, 5* (below), set the *heaplot options* to " 'view', [0 90] " and press *Ok*.
+3-D scalp maps. Select components *1, 2, 3, 4, 5* (below), set the *headplot options* to " 'view', [0 90] " and press *Ok*.
 
 
 ![](/assets/images/3Dcomponentedit.gif)
@@ -314,5 +314,5 @@ This tutorial only gives a rough idea of the utility of EEGLAB for processing si
 Further questions may be more important: How are the activations of
 pairs of maximally independent components inter-related? How do their
 relationships evolve across time or change across conditions? Are
-independent components of different subjects related, and if so, how? EEGLAB group analysis tools a suitable environment for exploring these and other questions
+independent components of different subjects related, and if so, how? EEGLAB group analysis tools provide a suitable environment for exploring these and other questions
 about brain dynamics, both for [single-subject](/tutorials/10_Group_analysis/study_statistics.html#single-subject-statistics) and for [groups of subjects](/tutorials/10_Group_analysis/).
