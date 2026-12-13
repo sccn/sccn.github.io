@@ -219,9 +219,8 @@ file. Check that the events recorded in the SnapMaster file have the
 same latencies as the ones recorded in the .LOG presentation file. The
 function then computes the best sampling rate ratio: this may account
 for small differences in sampling rate that could lead to big
-differences at the end of the experiment (e.g., 0.01% clock difference
-during half an hour would lead to a 360-ms difference after one hour if
-not corrected). Note that if the events are shifted (with respect to
+differences at the end of the experiment (e.g., a 0.01% clock difference
+would lead to a 360-ms difference after one hour if not corrected). Note that if the events are shifted (with respect to
 events from the binary EEG file), it is always possible to suppress
 events manually or to import the presentation file as a text file, as
 described in the previous section. Note that some Presentation files
@@ -486,7 +485,7 @@ figure below shows the exported file (left) and the edited file (right).
 Then, using the <span style="color: brown">File → Import event info → From
 MATLAB array or ASCII file</span> menu item, we select the modified file. We enter
 the column names, indicate that there is 1 line of header, and set the
-unit latency to NaN (which indicates that time information conversion is necessary). We
+time unit to NaN (which indicates that latencies are in samples, the default unit of the exported file, so no conversion is applied). We
 also uncheck the alignment option (although leaving it checked has no
 effect). Now all the events have been renamed (note that the interface
 to select events presented in the following section also allows to rename
