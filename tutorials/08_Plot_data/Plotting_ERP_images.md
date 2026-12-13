@@ -132,10 +132,9 @@ range* of *-200 800* ms to plot activity immediately following
 stimulus onsets.
 
 In the resulting ERP image, trials will
-be sorted by the *latency* of *rt* events (our sample data has one
-*rt* event per epoch; 
-If this were not the case, [erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=erpimage.m)
-would only have plotted epochs with rt events).
+be sorted by the *latency* of *rt* events. In our sample data, 75 of the 80
+epochs have one *rt* event, and the other 5 have none. [erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=erpimage.m)
+only plots the epochs with an rt event, here 75 trials.
  
  
 
