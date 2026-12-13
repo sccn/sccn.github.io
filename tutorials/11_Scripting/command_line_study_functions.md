@@ -1,7 +1,7 @@
 ---
 layout: default
 title: c. Group level
-title: c. Group-level analysis
+long_title: c. Group-level analysis
 parent: 11. Write scripts
 grand_parent: Tutorials 
 ---
@@ -106,7 +106,7 @@ STUDY* on the MATLAB command line will list field values:
           saved: 'yes'
 ```
 
-Because *conditions* have been defined in the individual datasets (*synonyms* and *non-synonyms*), EEGLAB will automatically create a *STUDY* design to compare these two conditions. You may also use the [std_makedesign.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=std_makedesign.m) function from the command line to create different design. Try creating design in the EEGLAB graphic interface and look at what is returned in the history (via the [eegh.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eegh.m) function). If you wish to add event information for creating designs, refer to the section of the tutorial for [adding event information for group analysis](http://localhost:4000/tutorials/11_Scripting/Event_Processing_command_line.html#adding-event-information-for-group-analysis).
+Because *conditions* have been defined in the individual datasets (*synonyms* and *non-synonyms*), EEGLAB will automatically create a *STUDY* design to compare these two conditions. You may also use the [std_makedesign.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=std_makedesign.m) function from the command line to create different design. Try creating design in the EEGLAB graphic interface and look at what is returned in the history (via the [eegh.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eegh.m) function). If you wish to add event information for creating designs, refer to the section of the tutorial for [adding event information for group analysis](/tutorials/11_Scripting/Event_Processing_command_line.html#adding-event-information-for-group-analysis).
 
 Computing and plotting channel measures
 ----------------------------------------
@@ -204,14 +204,14 @@ level with a time-frequency decomposition at the STUDY level.
 % Compute newtimef on first dataset for channel 1
 options = {'freqscale', 'linear', 'freqs', [3 25], 'nfreqs', 20, 'ntimesout', 60, 'padratio', 1,'winsize',64,'baseline', 0};
 TMPEEG = eeg_checkset(ALLEEG(1), 'loaddata');
-figure; X = pop_newtimef( TMPEEG, 1, 1, [TMPEEG.xmin TMPEEG.xmax]*1000, [3 0.8] , 'topovec', 1, 'elocs', TMPEEG.chanlocs, 'chaninfo', TMPEEG.chaninfo, 'plotphase', 'off', options{:},'title',TMPEEG.setname, 'erspmax ',6.6);
+figure; X = pop_newtimef( TMPEEG, 1, 1, [TMPEEG.xmin TMPEEG.xmax]*1000, [3 0.8] , 'topovec', 1, 'elocs', TMPEEG.chanlocs, 'chaninfo', TMPEEG.chaninfo, 'plotphase', 'off', options{:},'title',TMPEEG.setname, 'erspmax',6.6);
 
 % Compute newtimef for all datasets and plot first channel of first dataset
 [STUDY, ALLEEG] = std_precomp(STUDY, ALLEEG, 'channels','recompute','on','ersp','on','erspparams',{'cycles' [3 0.8] 'parallel' 'on' options{:} },'itc','on');
 STUDY = std_erspplot(STUDY,ALLEEG,'channels',{TMPEEG.chanlocs(1).labels}, 'subject', 'S02', 'design', 1 );
 ```
 
-We should the result of the script below (after clicking on the plot to remove the side panels adjusting the color scale).  It is not surprising that the result is the same since the same functions
+We should see the result of the script above (after clicking on the plot to remove the side panels adjusting the color scale).  It is not surprising that the result is the same since the same functions
 are being used in both cases.
 
 ![border\|700px](/assets/images/newtimef_res.png)
@@ -306,20 +306,18 @@ Let's look at a more general case of ERSP data. The script below can save ERSP d
 ```matlab
 chanlocs = eeg_mergelocs(ALLEEG.chanlocs);
 [STUDY erspdata ersptimes erspfreqs] = std_erspplot(STUDY,ALLEEG,'channels',{chanlocs.labels}, 'noplot', 'on');
-erspdata =
+% erspdata =
+%   2×1 cell array
+%     {10×12×71×13 single}
+%     {10×12×71×13 single}
 
-  2×1 cell array
-
-    {10×12×71x13 single}
-    {10×12×71x13 single}
-    
-if exist('erpfile.txt'), delete('erpfile.txt'); end
+if exist('erspfile.txt', 'file'), delete('erspfile.txt'); end
 for iFreq = 1:10
   for iTime = 1:12
     for iChan = 1:71
       for iSubject = 1:13
-          dlmwrite('erspfile.txt',squeeze([ erspdata{1}(iFreq,iTime,iSubject) iFreq iTime iChan iSubject 1]),'-append', 'delimiter', '\t', 'precision', 2);
-          dlmwrite('erspfile.txt',squeeze([ erspdata{2}(iFreq,iTime,iSubject) iFreq iTime iChan iSubject 2]),'-append', 'delimiter', '\t', 'precision', 2);
+          dlmwrite('erspfile.txt',squeeze([ erspdata{1}(iFreq,iTime,iChan,iSubject) iFreq iTime iChan iSubject 1]),'-append', 'delimiter', '\t', 'precision', 2);
+          dlmwrite('erspfile.txt',squeeze([ erspdata{2}(iFreq,iTime,iChan,iSubject) iFreq iTime iChan iSubject 2]),'-append', 'delimiter', '\t', 'precision', 2);
       end
       end
   end
@@ -379,7 +377,7 @@ Below is the code used for generating the measures:
 
 For clustering ICA components, we usually first compute all available activity measures. 
 To specify clustering on power spectra in
-the \[3 30\]-Hz frequency range, ERPs in the \[100 600\]-ms time window,
+the \[3 25\]-Hz frequency range, ERPs in the \[100 600\]-ms time window,
 dipole location information (weighted by 10), and ERSP information with
 the above default values, type:
 
@@ -436,8 +434,8 @@ average scalp map for cluster 2:
 ![](/assets/images/clust2.png)
 
 
-The code snippet below will plot the average scalp map for Cluster 3
-plus the scalp maps of components belonging to Cluster 3:
+The code snippet below will plot the average scalp map for Cluster 2
+plus the scalp maps of components belonging to Cluster 2:
 
 ``` matlab
  >> [STUDY] = std_topoplot(STUDY, ALLEEG, 'clusters', 2, 'mode', 'apart');
@@ -478,7 +476,7 @@ The code below low-pass filter the single-trial data below 10 Hz as another exam
 std_precomp(STUDY, ALLEEG, 'channels', 'customfunc', @(data)reshape(eegfilt(data(:,:), EEG(1).srate, 0,10,EEG(1).pnts,60,0,'fir1'), size(data)), 'interp', 'on');
 ```
 
-The we use the [std_readata.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=std_readata.m) to import the processed data and organize it according to the selected STUDY design, in this case, two conditions *synonyms* versus *non-synonyms*. The data array for each condition is 820 time samples, 61 channels and 5 subjects.
+Then we use the [std_readdata.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=std_readdata.m) to import the processed data and organize it according to the selected STUDY design, in this case, two conditions *synonyms* versus *non-synonyms*. The data array for each condition is 820 time samples, 61 channels and 5 subjects.
 
 ```matlab
 [~, customdata] = std_readdata(STUDY, ALLEEG, 'channels', {ALLEEG(1).chanlocs.labels }, 'design', 1, 'datatype', 'custom');
@@ -530,7 +528,7 @@ setfont(gcf, 'fontsize', 16); % change font size
 
 ### Computing statistics on custom measures
 
-Note that we can use the function [std_stat.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=std_stat.m) to perform statistics on the *customdata* and *customerp* cell arrays obtained above. The code snippet below will use permutation statistics and false discovery correction for multiple comparisons. The output is an array of corrected p values of size 820 samples by 61 channels.
+Note that we can use the function [std_stat.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=std_stat.m) to perform statistics on the *customdata* and *erpdata* cell arrays obtained above. The code snippet below will use permutation statistics and false discovery correction for multiple comparisons. The output is an array of corrected p values of size 820 samples by 61 channels.
 
 ```matlab
 std_stat(erpdata, 'condstats', 'on', 'mcorrect', 'fdr', 'method', 'permutation')
@@ -550,7 +548,7 @@ ans =
     {820×61 double}
 ```
 
-You may also call the low-level functions [statcond.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=statcond.m) and [statcondfieldtrip.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=statcond.m) directly (refer to the function help message for additional information). For example:
+You may also call the low-level functions [statcond.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=statcond.m) and [statcondfieldtrip.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=statcondfieldtrip.m) directly (refer to the function help message for additional information). For example:
 
 ```matlab
 res = statcond(erpdata); size(res)
