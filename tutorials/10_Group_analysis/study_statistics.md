@@ -71,7 +71,7 @@ use permutation-based statistics to plot final results.
 
 ![image not found](/assets/images/studystats05.png)
 
-Then press the *Plot ERPs* button on the right column. The following plot pops up, showing the ERPs for the three types of letter *ignore*, *memorize*, and *probe*. We observe a significant difference from about 450 ms to about 570 ms, indicated by the black bar under the ERP plots. We also observe transient significance in the baseline at about -100 ms.
+Then press the *Plot ERPs* button on the left column. The following plot pops up, showing the ERPs for the three types of letter *ignore*, *memorize*, and *probe*. We observe a significant difference from about 450 ms to about 570 ms, indicated by the black bar under the ERP plots. We also observe transient significance in the baseline at about -100 ms.
 
 ![image not found](/assets/images/studystats06.png)
 
@@ -98,7 +98,7 @@ Press the *STATS* button and select permutation statistics with FDR correction f
 
 ![image not found](/assets/images/studystats11.png)
 
-Now press the *Sel all.* button in the right column to select all channels. Then press the *Plot ERPs* button. The following plot pops up. This plot shows scalp topographies from 150 ms to 300 ms for the different conditions, and the associated p-value map (extreme right). The difference, in this case, seems driven by the probe condition. In the following section, we will look at the difference between the *ignore* and *memorize* letters.
+Now press the *Sel. all* button in the left column to select all channels. Then press the *Plot ERPs* button. The following plot pops up. This plot shows scalp topographies from 150 ms to 300 ms for the different conditions, and the associated p-value map (extreme right). The difference, in this case, seems driven by the probe condition. In the following section, we will look at the difference between the *ignore* and *memorize* letters.
 
 ![image not found](/assets/images/studystats12.png)
 
@@ -187,7 +187,7 @@ Select the <span style="color: brown">Study → Precompute channel measures</spa
 
 ![](/assets/images/singlestat2.png)
 
-Next, select the <span style="color: brown">Study → Plot channel measures</span> menu item. The GUI below appears. Select channel *Oz* in the right column.
+Next, select the <span style="color: brown">Study → Plot channel measures</span> menu item. The GUI below appears. Select channel *Oz* in the left column.
 
 ![](/assets/images/singlestat3.png)
 
