@@ -32,7 +32,7 @@ Extracting data epochs
 To study the event-related EEG dynamics of continuously recorded data,
 we must extract data epochs time-locked to events of interest (for
 example, data epochs time-locked to onsets of one class of experimental
-stimuli) by selecting <span style="color: brown"> Tools → Extract Epochs</span>
+stimuli) by selecting <span style="color: brown">Tools → Extract epochs</span>
 from the EEGLAB main user interface.
 
 ![Image:I51pop_epoch.png](/assets/images/I51pop_epoch.png)
@@ -83,7 +83,7 @@ Baseline correction should thus be used with caution and short baseline
 windows (on the order of 100 milliseconds) avoided when possible.
 
 After the data has been epoched, select
-the <span style="color: brown">Tools → Remove baseline</span> menu item
+the <span style="color: brown">Tools → Remove epoch baseline</span> menu item
 to call up the following window.
 
 
@@ -91,8 +91,7 @@ to call up the following window.
 
 Here we may specify the baseline period in each epoch (in ms) -- the
 latency window in each epoch across which to compute the mean to
-remove The original epoched dataset is by default overwritten by the
-baseline-removed dataset. Note: There is no uniformly 'optimum' method
+remove. Note: There is no uniformly 'optimum' method
 for selecting either the baseline period or the baseline value. Using
 the mean value in the pre-stimulus period (the [pop_rmbase.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_rmbase.m) default) is effective for many datasets if the goal of the analysis
 is to define transformations that occur in the data following the
@@ -107,7 +106,9 @@ Press *Ok* to subtract the baseline (or *Cancel* to not remove the
 baseline).
 
 A new window will pop up to change the dataset name and/or save the dataset to a
-disk file. Accept the defaults and enter *Ok*.
+disk file. With the default memory options, the baseline-removed data is
+stored as a new dataset, and the original epoched dataset is kept (check
+*Overwrite it in memory* to replace it instead). Accept the defaults and enter *Ok*.
 
 Extracting sub-epochs
 ---------
