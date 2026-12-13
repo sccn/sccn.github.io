@@ -59,9 +59,10 @@ the new dataset. Then press *Ok*. A new window will pop up, offering
 another chance to change the dataset name and/or save the dataset to a
 disk file. Accept the defaults and enter *Ok*.
 
-Another window will then pop up to facilitate the removal of meaningless
-epoch baseline offsets. This operation is discussed in the next
-section.
+Extracting epochs does not remove the epoch baseline: since EEGLAB 2024.0,
+the baseline removal window no longer pops up after the epochs are
+extracted. Removing meaningless epoch baseline offsets is a separate,
+optional operation, discussed in the next section.
 In this example, the stimulus-locked windows are 3 seconds long. It is
 often better to extract long data epochs, as here, to make
 time-frequency decomposition possible at lower (below 10 Hz)
@@ -81,9 +82,9 @@ ICA and source reconstruction algorithms cannot easily cope with.
 Baseline correction should thus be used with caution and short baseline
 windows (on the order of 100 milliseconds) avoided when possible.
 
-After the data has been epoched, the following window will pop up
-automatically. It is also possible to call it directly by selecting
-the <span style="color: brown">Tools → Remove baseline</span> menu item.
+After the data has been epoched, select
+the <span style="color: brown">Tools → Remove baseline</span> menu item
+to call up the following window.
 
 
 ![Image:Pop_removebase.png](/assets/images/Pop_removebase.png)
