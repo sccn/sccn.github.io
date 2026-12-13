@@ -42,13 +42,12 @@ guidelines for automatically finding channel locations when channel
 names are known. For instance, when importing a Neuroscan, or a
 Biosemi channel locations file, channel names are often stored in the
 file header. EEGLAB will automatically read these channel labels. When
-you then call the channel editing window, the function will look up
-10-10 channel locations in a database of 385 defined channel labels, the file
-"Standard-10-5-Cap385.sfp" in the "functions/supportfiles" sub-folder of the
-EEGLAB distribution. You may add additional standard channel locations
-to this file if you wish. As of 2021, the default
-channel location file for electrode position is the MNI file, which is best suited for source localization. Before 2021,
-it was the BESA spherical location file.
+you then call the channel editing window, the function will offer to look up
+standard 10-5 channel locations from the channel labels in a template file. When the DIPFIT plugin is installed (it is by default), the default
+template is the MNI file of the BEM head model, which is best suited for source localization. Before 2021,
+it was the BESA spherical location file. The window also lists the file
+"Standard-10-5-Cap385_witheog.elp" of the "functions/supportfiles" sub-folder of the
+EEGLAB distribution (which includes the eye channels) and other EEGLAB, Magstim/EGI, Neuroscan and FieldTrip template files.
 
 To load or edit channel location information contained in a dataset,
 select <span style="color: brown">Edit → Channel locations</span>.
@@ -60,8 +59,8 @@ an extended International 10-20 System.
 ![Image:Editchannelinfo_auto.png](/assets/images/Editchannelinfo_auto.png)
 
 You may choose between several templates. If you intend to perform
-source localization, we strongly suggest that you select the second
-option, "Use MNI coordinates for the BEM Dipfit model" (the first set
+source localization, we strongly suggest that you keep the default
+option, "use MNI coordinate file for BEM dipfit model" (the first set
 of 'BESA' coordinates was designed for a spherical BESA head model,
 now obsolete). Press *Ok*.
 
