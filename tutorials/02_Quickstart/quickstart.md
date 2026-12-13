@@ -9,7 +9,7 @@ nav_order: 2
 Quickstart guide
 ================
 
-This page lets you import and visualize an EEG dataset. It is a way  to get started quickly.
+This page lets you import and visualize an EEG dataset. It is a way to get started quickly.
 
 Load the sample EEGLAB dataset
 ---------------------------
@@ -26,7 +26,7 @@ existing dataset</span> under the top-level
 In Unix, the following window will pop up (the aspect ratio of this
 window may differ in Windows and MacOS):
 
-![Image:Pop_loadset.png](/assets/images/Pop_loadset.png)
+![Load dataset window of pop_loadset](/assets/images/Pop_loadset.png)
 
 To learn how to create EEGLAB datasets from your data, see the
 tutorial on [Importing data and data
@@ -36,10 +36,10 @@ Select the tutorial file "eeglab_data.set", which is distributed with
 the toolbox, located in the "sample_data" folder of EEGLAB. Then press *Open*.
 
 After EEGLAB loads the dataset, the main EEGLAB window shows
-relevant information about it -- its number of channels, sampling rate,
+relevant information about it, such as its number of channels, sampling rate,
 etc.
 
-![](/assets/images/Eeglab_window_continuous_data.jpg)
+![EEGLAB main window after loading the sample dataset](/assets/images/Eeglab_window_continuous_data.jpg)
 
 Exploring event values
 ----------------------
@@ -48,27 +48,24 @@ In the tutorial dataset, the EEG.event structure fields *type*,
 *position*, and *latency* are specified for each of the 154 events
 marked in the dataset.
 
-Select menu <span style="color: brown">Edit → Event Values</span> to call up a
+Select menu <span style="color: brown">Edit → Event values</span> to call up a
 window where we can read and edit these values:
 
 
-![Image:Figure pop editeventvals3.png](/assets/images/Figure_pop_editeventvals3.png)
+![Edit event values window of pop_editeventvals](/assets/images/Figure_pop_editeventvals3.png)
 
 
 
 Scroll through each event by pressing the *\<* and *\>* buttons, or in steps of 10 using *\<\<*
 and *\>\>*.
 
-
-We will now briefly describe the experiment that produced the sample
-dataset to motivate the analysis steps we demonstrate in the rest of the
-tutorial.
-
 About this dataset
 ------------------
 
-Here we describe how to edit and view the text field, which describes the
-current dataset and is stored as a part of that dataset.
+We now briefly describe the experiment that produced the sample
+dataset to motivate the analysis steps we demonstrate in the rest of the
+tutorial. This description is stored as a text field of the dataset,
+which you can view and edit.
 
 Select <span style="color: brown">Edit → About this dataset</span>. A
 text-editing window pops up, which allows the user to edit a
@@ -76,7 +73,24 @@ description of the current dataset. For the sample data, we entered
 the following description of the task. Press *SAVE* when done.
 
 
-![Image:I15about_this_dataset.png](/assets/images/I15about_this_dataset.png)
+![About this dataset window of pop_comments](/assets/images/I15about_this_dataset.png)
+
+The description of the sample dataset reads:
+
+> During this selective visual attention experiment, stimuli appeared
+> briefly in any of five squares arrayed horizontally above a central
+> fixation cross. In each experimental block, one (target) box was
+> differently colored from the rest. Whenever a square appeared in the
+> target box, the subject was asked to respond quickly with a right thumb
+> button press. If the stimulus was a circular disk, he was asked to
+> ignore it (Makeig et al., J. Neurosci. 19:2665-2680, 1999).
+>
+> These data were constructed by concatenating three-second epochs from
+> one subject, each containing a target square in the attended location
+> ('square' events, left-hemifield locations 1 or 2 only) followed by a
+> button response ('rt' events). The data were stored in continuous data
+> format to illustrate the process of epoch extraction from continuous
+> data.
 
 Scrolling through the data
 --------------------------
