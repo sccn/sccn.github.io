@@ -66,8 +66,9 @@ Note that removing data portions containing major artifacts (by visual inspectio
 
 High pass filtering introduces dependencies in neighboring data samples and is often not recommended for connectivity analysis. In this case, it is usually better to apply piecewise detrending to remove data trends. Piecewise detrending is available in the SIFT EEGLAB plugin, for example.
 
-For causal analysis (assessing if one process causes another), call menu item <span style="color: brown">Tools → Filter the data → Basic FIR filter (legacy)</span> and check the checkbox *Use causal filter*. By default, the EEGLAB legacy filter applies the filter forward and then again backward
-to ensure that phase delays introduced by the filter are nullified. When using a causal filter, the filter is only applied forward, so phase delays might be introduced and not compensated for. However, causal relationships are preserved. 
+For causal analysis (assessing if one process causes another), call menu item <span style="color: brown">Tools → Filter the data → Basic FIR filter (new, default)</span> and check the checkbox *Use minimum-phase converted causal filter*. The menu item <span style="color: brown">Tools → Filter the data → Windowed sinc FIR filter</span> has the same option. By default, EEGLAB filters have a linear phase and are made zero phase, so they do not shift the signal in time but they mix past and future samples. A causal filter only uses past samples, so causal relationships are preserved. Minimum-phase filters have a non-linear phase: they delay the signal, and the delay depends on frequency.
+
+The EEGLAB legacy filter, <span style="color: brown">Tools → Filter the data → Basic FIR filter (legacy)</span>, also has a *Use causal filter* checkbox. Without it, the legacy filter applies the filter forward and then again backward to ensure that phase delays introduced by the filter are nullified. With it, the filter is only applied forward, so phase delays are introduced and not compensated for. 
 
 # Filtering without the signal processing toolbox
 
