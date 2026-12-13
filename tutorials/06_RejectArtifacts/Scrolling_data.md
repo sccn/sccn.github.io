@@ -171,12 +171,12 @@ There might be cases where one might want to reject portions of data surrounding
 
 ![Image:rm_event_tms_pulse.png](/assets/images/rm_event_tms_pulse.png)
 
-### Interpolating a single bad channel
+### Interpolating a bad channel over a short time range
 
-No function or GUI is available for interpolating a single bad channel. However, you can run the simple script below after adjusting the electrode(s) and time range of interest.
+When a channel is bad for a short period only, you may interpolate it over that period instead of removing the data. Use menu item <span style="color: brown">Tools → Interpolate electrodes</span>, select the channel, and enter the period in the *Time range [min max] (s)* edit box. You can also run the simple script below after adjusting the electrode(s) and time range (in seconds) of interest.
 
 ```matlab
-EEGOUT = eeg_interp(EEG, {'Cz'}, 'spherical', [12.3 12.85]);
+EEG = eeg_interp(EEG, {'Cz'}, 'spherical', [12.3 12.85]);
 
 % Then store the dataset
 EEG = eeg_checkset(EEG);
