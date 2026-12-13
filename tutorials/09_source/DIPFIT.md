@@ -356,9 +356,11 @@ the same for eLoreta as for dipole source localization.
 
 If you have not done so already, load the [eeglab_dipole.set](https://sccn.ucsd.edu/eeglab/download/eeglab_dipole.set) tutorial dataset in EEGLAB. Select menu item <span style="color: brown">File → load existing dataset</span> and select the tutorial file "eeglab_dipoles.set" downloaded above. Then press *Open*.
 
-eLoreta source
-localization may be performed using the <span style="color: brown">File
-→Locate component using eLoreta</span> menu item. Enter component *5* and press *Ok*.
+eLoreta source localization takes two steps, and it requires the template boundary element model (MNI), which is the head model selected above.
+
+First, compute the Leadfield matrix using the <span style="color: brown">Tools → Source localization using DIPFIT → Distributed source Leadfield matrix</span> menu item. Keep the default source model (*Volumetric source model: LORETA-KEY*) and press *Ok*. Without this step, the next one stops with an error asking you to compute the Leadfield matrix first.
+
+Then select the <span style="color: brown">Tools → Source localization using DIPFIT → Distributed source component modelling</span> menu item. Enter component *5* and press *Ok*.
 
 ![](/assets/images/loreta1.png)
 
