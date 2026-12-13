@@ -138,9 +138,9 @@ high-density array data.
 *Important note:* Run twice on the same data, ICA decompositions under
 *runica.m* will differ slightly. That is, the ordering, scalp
 topography, and activity time courses of best-matching components may
-appear slightly different. This is because ICA decomposition starts with
-a random weight matrix (and randomly shuffles the data order in each
-training step), so the convergence is slightly different every time. Is
+appear slightly different. This is because ICA decomposition randomly
+shuffles the data order in each training step (the starting weight matrix
+is always the identity matrix), so the convergence is slightly different every time. Is
 this a problem? At the least, the decomposition features that do not
 remain stable across decompositions of the same data should not be
 interpreted except as irresolvable ICA uncertainty. The [RELICA](https://github.com/sccn/relica) plugin
@@ -281,7 +281,7 @@ and above), as shown below.
 
 Artifactual components often encountered (but not present in this
 decomposition) are single-channel (channel-pop) artifacts in which a
-single channel goes 'off,' or line-noise artifacts such as 23. 
+single channel goes 'off,' or line-noise artifacts such as 24. 
 The ERP
 image plot below shows that it picked up some line noise at 60 Hz,
 especially in trials 65 and on.
@@ -290,7 +290,7 @@ especially in trials 65 and on.
 
 Many other components appear to be brain-related. A different section of the tutorial deals with using [ICA component for brain source localization](/tutorials/09_source/DIPFIT.html).
 What if a component looks to be "half artifact, half brain-related"?
-In this case, we may ignore component 23, or may try running ICA decomposition again
+In this case, we may ignore component 24, or may try running ICA decomposition again
 on a cleaner data subset or using other ICA training parameters. 
 
 As a rule of thumb, we have learned that removing artifactual data regions
@@ -444,7 +444,7 @@ Automated detection of artifactual ICA components
 ==========================
 
 The <a href="https://github.com/sccn/ICLabel">ICLabel</a>  plugin of Luca Pion-Tonachini is an EEGLAB plugin installed by default with EEGLAB, which provides an estimation of the type of each
-of the independent components (brain, eye, muscle, line noise, etc.). The ICLabel project's goal was to develop an EEG IC classifier that is reliable and accurate enough to use in large-scale studies. The current classifier implementation is trained on thousands of manually labeled ICs and hundreds of thousands of unlabeled ICs. More information may be found in the <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6592775/">ICLabel reference article</a>. The <a href="http://labeling.ucsd.edu/tutorial/about">ICLabel website</a>  also allows you to train to recognize components and compare your performance with experts. Note that ICLabel is one of many such EEGLAB plugins that can automatically find artifactual ICA components. Other plugins or toolboxes worth checking for automatically labeling ICA components are MARA, FASTER, SASICA, ADUST, and IC_MARK. 
+of the independent components (brain, eye, muscle, line noise, etc.). The ICLabel project's goal was to develop an EEG IC classifier that is reliable and accurate enough to use in large-scale studies. The current classifier implementation is trained on thousands of manually labeled ICs and hundreds of thousands of unlabeled ICs. More information may be found in the <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6592775/">ICLabel reference article</a>. The <a href="http://labeling.ucsd.edu/tutorial/about">ICLabel website</a>  also allows you to train to recognize components and compare your performance with experts. Note that ICLabel is one of many such EEGLAB plugins that can automatically find artifactual ICA components. Other plugins or toolboxes worth checking for automatically labeling ICA components are MARA, FASTER, SASICA, ADJUST, and IC_MARK. 
 
 Once you have run ICA, select menu item <span style="color: brown">Tools → Classify components using ICLabel → Label components</span>. Simply select the default and press OK.
 
@@ -459,7 +459,7 @@ window with an expanded set of component property measures, as well as
 the estimated probabilities of each component being of each type.
 IC components will be plotted along with the category they most likely belong to and the likelihood of belonging to that category. Press *Ok* when done.
 
-Note that the probability that a component belongs to a given category is also available on the MATLAB command line. There are six categories of components <i>Brain</i>, <i>Muscle</i>, <i>Eye</i>, <i>Heart</i>, <i>Line Noise</i>, <i>Channel Noise</i>, and <i>Other</i>. By typing the following command on the MATLAB prompt, you can see the probability for each of the first ten components (rows) to belong to one of the component categories (columns):
+Note that the probability that a component belongs to a given category is also available on the MATLAB command line. There are seven categories of components <i>Brain</i>, <i>Muscle</i>, <i>Eye</i>, <i>Heart</i>, <i>Line Noise</i>, <i>Channel Noise</i>, and <i>Other</i>. By typing the following command on the MATLAB prompt, you can see the probability for each of the first ten components (rows) to belong to one of the component categories (columns):
 
 ``` matlab
 >>  round(EEG.etc.ic_classification.ICLabel.classifications(1:10,:)*100)
