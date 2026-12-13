@@ -187,7 +187,7 @@ PCA-reduced measures selected. This will become clearer as we detail the use of 
 The condition means used to construct
 this overall cluster *distance* measure may be selected from a palette
 of standard EEGLAB measures: ERP, power spectrum, ERSP, and/or ITC, as
-well as the component scalp maps (interpolated to a standard scalp grid) and their equivalent dipole model locations. Note that dipole locations are the one type of preclustering information *not* precomputed since it is readilly available in each dataset.
+well as the component scalp maps (interpolated to a standard scalp grid) and their equivalent dipole model locations. Note that dipole locations are the one type of preclustering information *not* precomputed since it is readily available in each dataset.
 
 Invoke the preclustering graphic interface ([pop_preclust.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_preclust.m) function) by using menu item
 <span style="color: brown">Study → PCA clustering (original) → Build preclustering array</span> function  and its GUI interface described below first computes
@@ -226,7 +226,7 @@ component for this measure.
 
 You may also specify a relative weight
 (versus other measures). For instance, if you use two measures (A and B)
-and you want A to have twice the"weight of B, you would normalize both
+and you want A to have twice the weight of B, you would normalize both
 measures and enter a weight of 2 for A and 1 for B. If you estimate that
 measure A has more relevant information than measure B, you could also
 enter a greater number of PCA dimension for A than for B.
@@ -259,7 +259,7 @@ for clustering and/or for cluster visualization. First, we have the time-based m
 
 Second, we have the location-based measures.
     
--   *Dipole locations:* The third checkbox allows you to include component equivalent dipole locations in the preclustering process. Dipole
+-   *Dipole locations:* The fifth checkbox allows you to include component equivalent dipole locations in the preclustering process. Dipole
     locations (shown as \[x y z\]) automatically have three dimensions. It is also possible to cluster on dipole orientations. As mentioned before, the equivalent dipole model for each component and
     dataset must already have been precomputed. If one component is    modeled using two symmetrical dipoles, the [pop_preclust.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_preclust.m)
     function will use the average location of the two dipoles for clustering.
@@ -276,7 +276,7 @@ Second, we have the location-based measures.
 
 In the [pop_preclust.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_preclust.m) interface shown above, select only the dipole checkboxes and leave all
 default parameters (including the dipole residual variance filter at the top of the window). The total number of dimension is the sum of the dimension for all selected measures (in our case, 3+3 = 6). Clustering
-    algorithms may not work well with more than 10 dimensions, especially if the number of components is limited. In our case, the number of dimensions (6) compared to the number of components (151, elected based on residual variable threshold) is acceptable.
+    algorithms may not work well with more than 10 dimensions, especially if the number of components is limited. In our case, the number of dimensions (6) compared to the number of components (151, selected based on the residual variance threshold) is acceptable.
 
  Press *Ok*.
 
@@ -286,16 +286,16 @@ You may call the [pop_clust.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=p
 
 ![](/assets/images/studyclust5.png)
 
-Several algorithms are available: *kmeans*, *neural network*, *affinity*, and *affinity* clustering.
+Several algorithms are available: *Kmeans*, *Neural Network*, *Kmeanscluster* (no toolbox), *Affinity Propagation*, and *Optimal Kmeans* (described in the next section).
 
 *Kmeans* requires the MATLAB Statistics Toolbox, while *neural network* clustering uses a function from the MATLAB Neural Network Toolbox. A version of *kmeans* that does not require the MATLAB Statistics Toolbox is also available. *Affinity* clustering does not require any toolbox. We recommend using *affinity* clustering which does not require to specify the number of clusters, then try the *kmeans* algorithm if the results are not satisfactory. 
 
-For *kmeans*, note that the default number of clusters is set so on average
-there will be one computed per subject per cluster. For example, if
-about 20 components per subjects are selected based on the residual
-variance threshold and the *STUDY* contains 10 subjects, the average
-number of cluster will be set to 20 - so each cluster will contains on
-average 10 components. In this case, we have a reduced number of subject, so enter 11 to increase the number of component per cluster.
+For *kmeans*, note that the default number of clusters is the average number of selected components per subject, so that each cluster contains on average
+one component per subject. For example, if
+about 20 components per subject are selected based on the residual
+variance threshold and the *STUDY* contains 10 subjects, the default
+number of clusters will be 20, so each cluster will contain on
+average 10 components. In this case, we have a reduced number of subjects, so enter 11 to increase the number of components per cluster.
  
 An option for the *kmeans.m* algorithm can relegate
 *outlier* components to a separate cluster. Outlier components are
@@ -422,7 +422,7 @@ cancel these changes, pressing the *Cancel* button will cause the
 
 ![](/assets/images/studyclust6.png)
 
-We describe below the four button to edit clusters.
+We describe below the four buttons to edit clusters.
 
 - *Renaming a cluster.* The *Rename selected cluster* option allows
 you to rename any cluster using a (mnemonic) name of your choice.
@@ -492,7 +492,7 @@ instead of having say 50 spectral values (one per frequency) for each
 component, during preclustering 100 values (two sets of 50 frequencies,
 one for each condition) will be placed one after the other. EEGLAB will
 not allow you to cluster components using a *STUDY* design that does not
-include all *STUDY* datasets. Note that you are using anatomical component information only (scalp
+include all *STUDY* datasets. Note that if you are using anatomical component information only (scalp
 topographies and/or equivalent dipoles) and no other measures to cluster
 components, then the *STUDY* design does not impact the clustering
 solution.
