@@ -76,7 +76,7 @@ values, relative to baseline, at each time in the epoch).
 
 - The **lower image** shows  the Inter-Trial coherence (ITC) at all
 frequencies. We previously encountered the ITC when we explained the 
-[ERP image plotting](tutorials/08_Plot_data/Plotting_ERP_images.html). A significant ITC indicates
+[ERP image plotting](/tutorials/08_Plot_data/Plotting_ERP_images.html). A significant ITC indicates
 that the EEG activity at a given time and frequency in single trials
 becomes phase-locked (not phase-random with respect to the
 time-locking experimental event). Here, ITC
