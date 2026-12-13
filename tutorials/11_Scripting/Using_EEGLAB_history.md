@@ -78,14 +78,14 @@ This section explains how to take advantage of the history of
 modifications of the current dataset for writing scripts.
 
 Let's start EEGLAB, load a dataset, and simply call the data scrolling window.
-- Call <span style="color: brown">File → Load dataset</span>. Select the tutorial file "eeglab_data.set" in the "sample_data" folder of the EEGLAB distribution. Then press *Open*.
+- Call <span style="color: brown">File → Load existing dataset</span>. Select the tutorial file "eeglab_data.set" in the "sample_data" folder of the EEGLAB distribution. Then press *Open*.
 - Use menu item <span style="color: brown">Plot → Channel data (scroll)</span>. This pops up
 the [eegplot](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eegplot.m)
 scrolling data display below.
 
 ![Image:Scrollchannelactivities1.png](/assets/images/Scrollchannelactivities1.png)
 
-Now use menu item <span style="color: brown">File → History script → Save session history script</span> to save the command history into an ascii-text MATLAB
+Now use menu item <span style="color: brown">File → History scripts → Save session history script</span> to save the command history into an ascii-text MATLAB
 script file. Save the file into the current directory or into a
 directory in the MATLAB command path (i.e., in the list returned by
 *\>\> path*). Save the session command
@@ -119,7 +119,7 @@ Note: When the file was saved, an extra command, *\>\> eeglab redraw*
 was added at the end to ensure that the main graphic interface would be
 updated after the dataset was processed. 
 
-Now press the <span style="color: brown">Run</span> button in the MATLAB editor. The script is being executed, and the data scrolling window pops up. Alternatively, you may use EEGLAB menu item <span style="color: brown">File → History script → Run script</span> to execute the script (this menu item is most relevant for compiled versions of EEGLAB for which the MATLAB graphical interface is not accessible). You may also type the script's name on the MATLAB command line to execute it (assuming the folder in which you saved it is in your path).
+Now press the <span style="color: brown">Run</span> button in the MATLAB editor. The script is being executed, and the data scrolling window pops up. Alternatively, you may use EEGLAB menu item <span style="color: brown">File → History scripts → Run script</span> to execute the script (this menu item is most relevant for compiled versions of EEGLAB for which the MATLAB graphical interface is not accessible). You may also type the script's name on the MATLAB command line to execute it (assuming the folder in which you saved it is in your path).
 
 ``` matlab
 doitagain
@@ -137,7 +137,7 @@ These are functions that take as input the EEG structure. The [EEGLAB functions]
 For more detailed information, you
 must study the MATLAB help messages for these functions via the following EEGLAB menu selections.
 For [pop_loadset.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_loadset.m), via <span style="color: brown"> Help → EEGLAB
-functions → Interactive pop_functions</span> or via <span style="color: brown"> Help → EEGLAB menus</span>. For [eeg_store.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eeg_store.m), via <span style="color: brown"> Help → EEGLAB advanced → Admin functions</span>. You may also use the MATLAB command line help, as shown below:
+functions → Interactive pop_ functions</span> or via <span style="color: brown"> Help → EEGLAB menus</span>. For [eeg_store.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eeg_store.m), via <span style="color: brown"> Help → EEGLAB functions → Admin. functions</span>. You may also use the MATLAB command line help, as shown below:
 
 ``` matlab
 help pop_loadset
@@ -170,7 +170,7 @@ about EEGLAB scripting. For example, import a binary dataset (for
 instance, [TEST.CNT](http://sccn.ucsd.edu/eeglab/download/TEST.CNT)), we used the following menu items:
 1. Use menu item <span style="color: brown">File → Import data → Using EEGLAB functions and plugins → From Neuroscan .CNT file</span> to import the file (use all  defaults)
 2. Use menu item <span style="color: brown">Tools → Change sampling rate</span> and change the sampling rate to 250 Hz, keep all defaults to create a new dataset
-3. Use menu item <span style="color: brown">Tools → Filter the data → Basic FIR filter</span> and high pass filter at 1 Hz (first edit box), keep all defaults to create a new dataset
+3. Use menu item <span style="color: brown">Tools → Filter the data → Basic FIR filter (new, default)</span> and high pass filter at 1 Hz (first edit box), keep all defaults to create a new dataset
 4. Use menu item <span style="color: brown">Plot → Channel data (scroll)</span> to visualise the data
 
 Then type *\>\> EEG.history* on the
@@ -190,7 +190,7 @@ ans =
 ```
 
 Alternatively, you can save the current dataset history by selecting the menu
-item <span style="color: brown">File → Save history → Save dataset history script</span>.
+item <span style="color: brown">File → History scripts → Save dataset history script</span>.
 
 These are all the commands executed in EEGLAB after importing the raw data file.
 Note that the *session* history we saved in the previous section is the history
@@ -254,7 +254,7 @@ MATLAB functions *path.m* and *addpath.m* to learn more about the MATLAB
 path. Step by step instructions are provided below:
 
 1.  Load all the datasets you wish to process into EEGLAB.
-2.  Perform the processing you wish from the MATLAB menu on the first
+2.  Perform the processing you wish from the EEGLAB menu on the first
     dataset.
 3.  Ask for the command history (type *\>\> EEG.history*) and copy the
     data processing commands.
@@ -281,7 +281,7 @@ should perform one of the two commands below:
 eeglab redraw;
 ```
 
-![](/assets/images/eeglab20191.png)
+![](/assets/images/Eeglab20191.png)
 
 -  If there is an open EEGLAB session and you have modified the current dataset type the following to overwrite the current dataset:
 
@@ -316,7 +316,7 @@ eegh
 ```
 
 under MATLAB prints the EEGLAB session history in the MATLAB command
-line window. For instance, after opening an existing dataset (Call <span style="color: brown">File → Load dataset</span>; Select the tutorial file "eeglab_data.set" in the "sample_data" folder of the EEGLAB distribution; Then press *Open*)
+line window. For instance, after opening an existing dataset (Call <span style="color: brown">File → Load existing dataset</span>; Select the tutorial file "eeglab_data.set" in the "sample_data" folder of the EEGLAB distribution; Then press *Open*)
 , typing *eegh* on the
 command line should return the following text:
 
@@ -340,8 +340,8 @@ maintain consistency between the two main EEGLAB structures (*EEG* and
 *EEG* structure values from a script or the MATLAB command line, one
 must respect some simple rules.
 
-If the EEGLAB option to store more than one dataset may in memory is selected, selected via the <span style="color: brown">File → Preferences</span> menu item (first checkbox), then all current EEGLAB datasets are
-stored in the structure array *ALLEEG,*. If you modify a dataset, you
+If EEGLAB is set to keep more than one dataset in memory (the first checkbox of the <span style="color: brown">File → Preferences</span> menu item, "keep at most one dataset in memory", is unchecked), then all current EEGLAB datasets are
+stored in the structure array *ALLEEG*. If you modify a dataset, you
 should take care to copy the modified EEG dataset into *ALLEEG*.
 
 Thus, after loading and then modifying an *EEG* structure to create a
@@ -353,7 +353,7 @@ CURRENTSET = 2;
 ```
 
 This command 'might' work as expected (if the new dataset is
-internally consistent with the previous one). However, it is better to use the command [eeg_store.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eeg_store.m)', which performs extensive
+internally consistent with the previous one). However, it is better to use the command [eeg_store.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eeg_store.m), which performs extensive
 dataset consistency checking before storing the modified dataset.
 Either use the following command to set the new dataset to be dataset
 number 2,
@@ -458,7 +458,7 @@ example works with the tutorial dataset *eeglab_data.set* and the
 corresponding channel location file *eeglab_chan32.locs*. We have added a
 few lines of code to locate the data files on your computer and MATLAB-style
 comments, but otherwise, 
-the script is directly copied from the EEGLAB history. The script in this section is available [here](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eeglab_history.m). Typing the command ''\>\> eegh'' would return.
+the script is directly copied from the EEGLAB history. The script in this section is available [here](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eeglab_history.m). Typing the command *eegh* would return the same commands, without the comments we added.
 
 
 
@@ -512,7 +512,7 @@ If you are simply interested in processing the current dataset, they can be safe
 compactified, without the comments and the additional data managing commands.
 
 *Important note:* As briefly mentioned previously, functions called
-from the main EEGLAB interactive window display the name of the underlying *pop_* function in the window title bar. For instance, selecting <span style="color: brown">File → Load an existing dataset</span> to read in an existing dataset uses EEGLAB function [pop_loadset.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_loadset.m).
+from the main EEGLAB interactive window display the name of the underlying *pop_* function in the window title bar. For instance, selecting <span style="color: brown">File → Load existing dataset</span> to read in an existing dataset uses EEGLAB function [pop_loadset.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_loadset.m).
 
 ```matlab
 eeglab_path = fileparts(which('eeglab.m'));
@@ -561,7 +561,7 @@ pop_topoplot(EEG,1, [0:100:500] , 'ERP scalp topographies',[2:3] ,0, 'electrodes
 
 Below, instead of calling a pop_ function, we will directly call a lower-level EEGLAB data
 processing function. Note that this script was not generated by EEGLAB and copied from EEGLAB history.
-It was written from scratch by us for illustrative purposes. The command above [pop_topoplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=topoplot.m) can be executed by directly calling the signal processing function [topoplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=topoplot.m)
+It was written from scratch by us for illustrative purposes. The command above [pop_topoplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_topoplot.m) can be executed by directly calling the signal processing function [topoplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=topoplot.m)
 as shown below:
 
 ``` matlab
