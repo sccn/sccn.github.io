@@ -8,7 +8,7 @@ grand_parent: Tutorials
 ---
 # Introduction
 Below a graphical explanation of the meaning of cutoff frequencies, pass band, stop band, as well as transition bands.
-![image](https://user-images.githubusercontent.com/10362238/118734865-23797e00-b7f4-11eb-9eec-f52ffcba0585.png)
+![Frequency response of a band-pass filter showing the passband, stopband, transition bands and cutoff frequencies](/assets/images/filter_cutoff_transition_bands.png)
 
 The default filter, <span style="color: brown">Basic FIR filter (new, default)</span> (*pop_eegfiltnew.m*), is a windowed sinc FIR filter. Reasonable start values for the width of the transition band are 2 * cutoff freq for highpass and bandpass (for cutoff < 2Hz), 20 to 40% of cutoff freq for lowpass, and 1 to 5 Hz for line noise bandstop. When the filter order is left empty, the transition band is 25% of the lower passband edge (at least 2 Hz, and no wider than the distance to 0 Hz or to the Nyquist frequency). The basic rule is to have the transition band as wide (roll-off soft) as possible to avoid artifacts but separated from the signal of interest.
 
