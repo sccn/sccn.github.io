@@ -64,7 +64,7 @@ distance measure to estimate component pair similarity.
 Thus, the problem of identifying equivalent components across subjects
 is non-trivial. EEGLAB contains functions and
 supporting structures for flexibly and efficiently performing and
-evaluating component clustering across subjects and conditions (see [2004](http://sccn.ucsd.edu/papers/PLOS04_animation.html) and [2005](http://sccn.ucsd.edu/papers/OntonTheta05.html)). With its
+evaluating component clustering across subjects and conditions (see [2004](http://sccn.ucsd.edu/papers/PLOS04_animation.html) and [2005](https://doi.org/10.1016/j.neuroimage.2005.04.014)). With its
 supporting data structures and stand-alone *std_* prefix analysis
 functions, EEGLAB makes it possible to summarize results of ICA-based
 analysis across more than one condition from a large number of subjects.
@@ -408,7 +408,7 @@ occipital alpha activity -- note the strong 10-Hz peak in the activity
 spectra. The cluster ERPs show a very slow (1-Hz) pattern. The
 apparent latency shift between conditions in the slow wave activity may or may not be significant.
 
-To quickly recognize the nature of component clusters by their activity features requires experience (see the [ICA decomposition tutorial](http://localhost:4000/tutorials/06_RejectArtifacts/RunICA.html) for more information).
+To quickly recognize the nature of component clusters by their activity features requires experience (see the [ICA decomposition tutorial](/tutorials/06_RejectArtifacts/RunICA.html) for more information).
 
 Editing clusters
 -----------------
