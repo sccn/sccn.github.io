@@ -11,7 +11,7 @@ Importing channel locations
 
 To plot EEG scalp maps in either 2-D or 3-D format, or to estimate
 source locations of data components, an EEGLAB dataset must contain
-information about the scalp locations of the recording electrodes. You may also refer to the  [EEGLAB coordinate system](../ConceptsGuide/coordinateSystem.md) page for essential definitions and concepts.
+information about the scalp locations of the recording electrodes. You may also refer to the  [EEGLAB coordinate system](/tutorials/ConceptsGuide/coordinateSystem.html) page for essential definitions and concepts.
 
 <details open markdown="block">
   <summary>
@@ -92,7 +92,7 @@ distribution).
 ![Image:Loadchannellocation.png](/assets/images/Loadchannellocation.png)
 
 If you do not specify
-the file format, the [pop_chanedit.m]() function will attempt
+the file format, the [pop_chanedit.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_chanedit.m) function will attempt
 to use the filename extension to assess its format. Press the button
 *Read locs help* in the main channel graphic interface window to view
 the supported formats. In the next pop-up window, simply press *Ok*. 
@@ -361,15 +361,13 @@ Note using the *Save (other type)* button of the channel editing window also all
 
 For other template channel location files, see also the following web sites and FTP repositories (please edit this page to add more):
 
--   [Sample files sent to us](ftp://sccn.ucsd.edu/pub/locfiles/)
+-   [Sample files sent to us](https://sccn.ucsd.edu/download/locfiles/)
 
--   [Neuroscan company web page](http://www.neuro.com/)
+-   [Neuroscan company web page](https://compumedicsneuroscan.com/)
 
--   [EGI channel location files](ftp://sccn.ucsd.edu/pub/philips_neuro)
+-   [EGI channel location files](https://sccn.ucsd.edu/download/philips_neuro/)
 
--   [Easy-cap electrode locations](http://www.easycap.de)
-
--   [Easy-cap electrode locations](http://www.easycap.de)
+-   [Easy-cap electrode locations](https://www.easycap.de)
 
 -   [BIOSEMI channel location files](https://sccn.ucsd.edu/eeglab/download/BIOSEMI_cap_coords_all.xls)
 
