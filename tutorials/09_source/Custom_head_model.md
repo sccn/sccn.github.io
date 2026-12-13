@@ -25,7 +25,7 @@ We are further developing the EEGLAB function to assist in recording 3D electrod
 The [get_chanlocs plug-in](https://github.com/sccn/get_chanlocs/wiki),  based on functions
 implemented in [FieldTrip](https://www.fieldtriptoolbox.org/tutorial/electrode/), assists the data analyst in ascertaining 3D electrode positions from a 3D scanned head image, thus relieving experiment participants of the need to sit through a long period of waiting while technicians use a magnetic or other stylus to record the electrode positions one by one, as was formerly necessary with the Polhemus system for example. 
 
-After 3-D scanning, you may use the [get_chanlocs](https://github.com/sccn/get_chanlocs/wiki) EEGLAB plugin to measure the same electrode positions (one by one) in the scanned head image. This requires a few minutes, and can be further reduced by first saving and thereafter reusing a montage template. It should be possible to use machine vision methods to further automate this process, a feature we hope to introduce during 2023.
+After 3-D scanning, you may use the [get_chanlocs](https://github.com/sccn/get_chanlocs/wiki) EEGLAB plugin to measure the same electrode positions (one by one) in the scanned head image. This requires a few minutes, and can be further reduced by first saving and thereafter reusing a montage template. It should be possible to use machine vision methods to further automate this process.
 
 ![Screen Shot 2022-12-10 at 12 26 58 PM](https://user-images.githubusercontent.com/1872705/206874056-8a2e646e-aff5-4a8b-b342-292725f6ae88.png)
 
@@ -61,7 +61,7 @@ Once this is done, call menu item <span style="color:brown">Tools > Source local
 
 ![Screen Shot 2022-12-11 at 7 43 48 PM](https://user-images.githubusercontent.com/1872705/206956553-435a3f9f-48db-4bff-b714-4fddc37aa3f6.png)
 
-Press the *Co-register* button, and then in the co-registration window, select *Align fiducials*, and press OK in the window, allowing you to select the pairs of channels. *Align fiducials* applies a rigid transformation, which is what we want because the fiducials in the MRI and the fiducials in channel space should not be stretched along any dimension (they are the same). The coregistration window will show a nonperfect alignment (left), which we can then adjust manually (right) by changing scaling and offsets. The electrodes should be above the scalp. The misalignment is due to uncertainty associated with [selecting fiducials](https://eeglab.org/tutorials/ConceptsGuide/coordinateSystem.html#eeglab-electrode-coordinate-systems). 
+Press the *Co-register* button, and then in the co-registration window, select *Align montages* (named *Align fiducials* in older versions), and press OK in the window, allowing you to select the pairs of channels. *Align montages* applies a rigid transformation, which is what we want because the fiducials in the MRI and the fiducials in channel space should not be stretched along any dimension (they are the same). The coregistration window will show a nonperfect alignment (left), which we can then adjust manually (right) by changing scaling and offsets. The electrodes should be above the scalp. The misalignment is due to uncertainty associated with [selecting fiducials](https://eeglab.org/tutorials/ConceptsGuide/coordinateSystem.html#eeglab-electrode-coordinate-systems). 
 
 ![Screen Shot 2022-12-11 at 11 06 22 PM](https://user-images.githubusercontent.com/1872705/206982193-92e59b82-90b9-43c5-8e7a-d551a90d66d1.png)
 
@@ -71,7 +71,7 @@ Press 'OK' to close the co-registration graphic interface and then 'OK' again to
 
 <button onclick="showModal(this)" data-command="eeglabp = fileparts(which('eeglab.m')); open(fullfile(eeglabp, 'tutorial_scripts', 'source_reconstruction_custom_mri.m'));">Show MATLAB command</button>
 
-The script in this section assumes that you have installed the following plug-ins from the EEGLAB plug-in manager: *File-IO*, *FieldTrip*, *Picard*, and *bids-matlab-tools*. We first assume you have defined the following file names for the raw data and anatomical MRI.
+The script in this section assumes that you have installed the following plug-ins from the EEGLAB plug-in manager: *Fileio*, *Fieldtrip-lite*, *PICARD*, and *EEG-BIDS* (formerly named *bids-matlab-tools*). We first assume you have defined the following file names for the raw data and anatomical MRI.
 
 ```matlab
 dataPath = 'xxx/sub-01';
@@ -109,11 +109,11 @@ pop_dipplot(EEG, [], 'normlen', 'on');
 
 The first command creates the head model from the MRI, segmenting it using FieldTrip functions, which itself uses SPM functions. The second command aligns EEG or MEG electrodes with the head model and MRI. This is based on aligning fiducials which are both defined for the MRI and for the sensors. The alignment is performed automatically above, but it is always a good idea to check that the alignnment is correct. You may use the *plotalignment* option of the [pop_dipfit_settings.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_dipfit_settings.m) to check the alignment.
 
-Now the hard part of aligning all head model and electrodes has been accomplished. Next, we perform dipole search as in regular DIPFIT by calling the [pop_multifit.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_multifit.m) and plot them using the [pop_dipplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_dipplot.m). The plot below shows one of the component equivalent dipole.
+Now the hard part of aligning all head model and electrodes has been accomplished. Next, we perform dipole search as in regular DIPFIT by calling the [pop_multifit.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_multifit.m) and plot them using the [pop_dipplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_dipplot.m). The plot below shows the equivalent dipole of one biologically plausible ICA component.
 
 ![Screen Shot 2022-12-12 at 3 17 09 PM](https://user-images.githubusercontent.com/1872705/207180247-82dfc1cc-afd3-4e64-a70a-94ff67d51b49.png)
 
-It is also possible to define a source model to perform eLoreta or LCMV Beamforming, as described [here](https://eeglab.org/tutorials/09_source/EEG_sources.html). A biologically plausible ICA component is shown below.
+It is also possible to define a source model to perform eLoreta or LCMV Beamforming, as described [here](https://eeglab.org/tutorials/09_source/EEG_sources.html).
 
 ## Other head models
 
