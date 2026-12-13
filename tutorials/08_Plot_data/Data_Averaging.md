@@ -65,13 +65,13 @@ function [eegmovie.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eegmovie.m
 
 Here we will plot the ERPs of an epoched dataset as single-channel
 traces in their 2-D topographic arrangement. 
-Select <span style="color: brown">Plot → Channel ERPs → In scalp array/rect. array</span>. Using the default settings and pressing *Ok* in the window below.
+Select <span style="color: brown">Plot → Channel ERPs → In scalp/rect. array</span>. Use the default settings and press *Ok* in the window below.
 
 
 ![Image:Pop_plottopo.png](/assets/images/Pop_plottopo.png)
 
 
-This produces the following [pop_timtopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_timtopo.m) figure.
+This produces the following [pop_plottopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_plottopo.m) figure.
 
 
 ![Image:Erpplot2.png](/assets/images/Erpplot2.png)
@@ -181,7 +181,7 @@ necessary to best show the illustrated spatial distribution.
 
 ![](/assets/images/pop_headplot_res1.png)
 
-You may also use a different head template. For example, use again the <span style="color: brown"> Plot → ERP map series → In 3-D</span> menu item, and select the second template model *Colin27headmesh.mat* in the *3-D mesh file* list box (you may also browse for your own 3-D mesh file using the *Browse other* button). Again select latencies to be
+You may also use a different head template. For example, use again the <span style="color: brown"> Plot → ERP map series → In 3-D</span> menu item, and select the second template model *colin27headmesh.mat* in the *3-D head mesh file* drop-down menu (you may also browse for your own 3-D mesh file using the *Browse other* button). Again select latencies to be
 plotted (0:100:500) and press *Ok*. Now the result is being plotted on a different head model.
 
 ![](/assets/images/pop_headplot_res3.png)
@@ -190,8 +190,8 @@ plotted (0:100:500) and press *Ok*. Now the result is being plotted on a differe
 ### Co-registration of channel locations with head model
 
 Select again the <span style="color: brown"> Plot → ERP map series → In 3-D</span> menu item. If you have already generated a spline file for this channel location structure,
-you may enter it here in the first edit box (first click on the *Use
-existing spline file or structure* to activate the edit box, then
+you may enter it here in the first edit box (first click on the *Use the
+following spline file or structure* to activate the edit box, then
 browse for a data file). If you do not have such a file, you will need
 to generate one.
 
@@ -214,7 +214,7 @@ heads have different shapes, so your scanned electrode locations might
 need to be scaled or warped in 3-D to match the template head mesh.
 
 The co-registration window begins this operation. Set the checkbox labeled *Or
-recompute a new spline file named:*, and then click the *Manual
+(re)compute a new spline file named:*, and then click the *Manual
 coreg.* push button. A window appears explaining how to perform the
 co-registration.
 
