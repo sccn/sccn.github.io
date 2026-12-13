@@ -203,153 +203,129 @@ Supported data formats are described in the help message of the [readlocs.m](htt
 - '.ced' extension: EEGLAB files containing polar, cartesian, and spherical coordinates
 - '.sph' extension: MATLAB spherical coordinates
 - '.elc' extension: Cartesian 3-D electrode coordinates scanned using the EETrak software. 
-- '.elp' extension: Polhemus-.'elp' Cartesian coordinates
-- '.elp' extension: BESA-'.elp' spherical coordinates
+- '.elp' extension: Polhemus '.elp' Cartesian coordinates
+- '.elp' extension: BESA '.elp' spherical coordinates
 - '.xyz' extension: MATLAB/EEGLAB Cartesian coordinates
-- '.asc' and '.dat' extensions: Neuroscan-.'asc' or '.dat' Cartesian polar coordinates text file.
-- '.mat' extension: Brainstrom channel location file.
+- '.asc' and '.dat' extensions: Neuroscan '.asc' or '.dat' polar coordinates text file.
+- '.mat' extension: Brainstorm or FieldTrip channel location file.
+- '.tsv' extension: BIDS electrodes file.
 - '.sfp' extension: BESA/EGI-xyz Cartesian coordinates
 
 This [readlocs.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=readlocs.m) function (which is called by the channel editor) can also import custom channel location files where coordinate information is contained in different columns. Following are examples of ASCII channel location data in EEGLAB-supported formats. Note that in all the examples below, the first header line must not be present.
 
--   Four channels from a polar coordinates file (with filename extension
-    *.loc*, Do not include the (light blue) header line:
-
-<table>
-<tbody>
-<tr>
-<td><b>#</b>
-</td>
-<td><b>Deg.</b>
-</td>
-<td><b>Radius</b>
-</td>
-<td><b>Label</b>
-</td>
-</tr>
-<tr>
-<td>1
-</td>
-<td>-18
-</td>
-<td>,352
-</td>
-<td>Fp1
-</td>
-</tr>
-<tr>
-<td>2
-</td>
-<td>18
-</td>
-<td>.352
-</td>
-<td>Fp2
-</td>
-</tr>
-<tr>
-<td>3
-</td>
-<td>-90
-</td>
-<td>,181
-</td>
-<td>C3
-</td>
-</tr>
-<tr>
-<td>4
-</td>
-<td>90
-</td>
-<td>,181
-</td>
-<td>C4</td>
-</tr>
-</tbody>
-</table>
-
-
-- The same locations, from a spherical coordinates file (estension, *.sph* ):
+-   Four channels from a polar coordinates file (filename extension *.loc*). Angles are in degrees, and a radius of 0.5 is the head equator. Do not include the header line:
 
 <table>
 <tbody>
 <tr>
 <td><b>#</b></td>
-<td><b>Azimut</b></td>
-<td><b>Horiz.</b></td>
+<td><b>Theta</b></td>
+<td><b>Radius</b></td>
 <td><b>Label</b></td>
 </tr>
 <tr>
 <td>1</td>
-<td>-63.36</td>
-<td>-72</td>
+<td>-18</td>
+<td>.511</td>
 <td>Fp1</td>
 </tr>
 <tr>
 <td>2</td>
-<td>63.36</td>
-<td>72</td>
+<td>18</td>
+<td>.511</td>
 <td>Fp2</td>
 </tr>
 <tr>
 <td>3</td>
-<td>32.58</td>
-<td>0</td>
+<td>-90</td>
+<td>.256</td>
 <td>C3</td>
 </tr>
 <tr>
 <td>4</td>
-<td>32.58</td>
-<td>0</td>
+<td>90</td>
+<td>.256</td>
 <td>C4</td>
 </tr>
 </tbody>
 </table>
 
 
-- The same locations from a Cartesian coordinates file (extension, *.xyz* ):
+- The same locations, from a MATLAB spherical coordinates file (extension *.sph*). Theta is the horizontal (azimuth) angle, 0 toward the nose and 90 toward the left ear, and phi is the elevation from the horizontal plane:
 
 <table>
 <tbody>
 <tr>
-<td><b>#</b>
-</td>
-<td><b>X</b>
-</td>
-<td><b>Y</b>
-</td>
-<td><b>Z</b>
-</td>
-<td><b>Label</b>
-</td>
+<td><b>#</b></td>
+<td><b>Theta</b></td>
+<td><b>Phi</b></td>
+<td><b>Label</b></td>
 </tr>
 <tr>
 <td>1</td>
-<td>-0.8355</td>
-<td>-0.2192</td>
-<td>-0.5039</td>
+<td>18</td>
+<td>-2</td>
 <td>Fp1</td>
 </tr>
 <tr>
 <td>2</td>
-<td>-0.8355</td>
-<td>0.2192</td>
-<td>0.5039</td>
+<td>-18</td>
+<td>-2</td>
 <td>Fp2</td>
 </tr>
 <tr>
 <td>3</td>
-<td>0.3956</td>
-<td>0</td>
-<td>-0.9184</td>
+<td>90</td>
+<td>44</td>
 <td>C3</td>
 </tr>
 <tr>
 <td>4</td>
-<td>0.3956</td>
+<td>-90</td>
+<td>44</td>
+<td>C4</td>
+</tr>
+</tbody>
+</table>
+
+
+- The same locations from a Cartesian coordinates file (extension *.xyz*). X points toward the nose, Y toward the left ear and Z toward the vertex:
+
+<table>
+<tbody>
+<tr>
+<td><b>#</b></td>
+<td><b>X</b></td>
+<td><b>Y</b></td>
+<td><b>Z</b></td>
+<td><b>Label</b></td>
+</tr>
+<tr>
+<td>1</td>
+<td>.950</td>
+<td>.308</td>
+<td>-.035</td>
+<td>Fp1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>.950</td>
+<td>-.308</td>
+<td>-.035</td>
+<td>Fp2</td>
+</tr>
+<tr>
+<td>3</td>
 <td>0</td>
-<td>0.9184</td>
+<td>.719</td>
+<td>.695</td>
+<td>C3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>-.719</td>
+<td>.695</td>
 <td>C4</td>
 </tr>
 </tbody>
