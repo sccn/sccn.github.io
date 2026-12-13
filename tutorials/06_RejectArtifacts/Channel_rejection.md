@@ -30,11 +30,11 @@ the scrolling data display window below. The window has been magnified verticall
 
 ![Image:scroll_data_bad_chan3.png](/assets/images/scroll_data_bad_chan3.png)
 
-Potentially bad channels are indicated above with red lines for channels 3, 73, 74, 75 (flat channels), and 45, 55, 65 (noisy channels). Channels 45 and 55 seem to have higher noise content than channel 65. The colored lines were added with Photoshop and are not be visible on the channel scrolling interface. When visually identifying bad channels, you should scroll through the whole dataset, as some channels may only be bad for short periods. In this case, it might be preferable to remove the corrupted data segment than the channel itself. Removing a channel that is only transiently bad is also a trade-off with the number of channels available. When a large number of channels are available, one may easily remove a few channels.
+Potentially bad channels are indicated above with red lines for channels 3, 73, 74, 75 (flat channels), and 45, 55, 65 (noisy channels). Channels 45 and 55 seem to have higher noise content than channel 65. The colored lines were added with Photoshop and are not visible on the channel scrolling interface. When visually identifying bad channels, you should scroll through the whole dataset, as some channels may only be bad for short periods. In this case, it might be preferable to remove the corrupted data segment than the channel itself. Removing a channel that is only transiently bad is also a trade-off with the number of channels available. When a large number of channels are available, one may easily remove a few channels.
 
 Once you have identified bad channel indices or labels, you may use instructions to remove these channels in the final section of this page.
 
-### Looking data spectrum
+### Looking at the data spectrum
 
 Another way to identify bad channels is to plot the channels' spectra. To plot the channel spectra, select
 <span style="color: brown">Plot → Channel spectra and maps</span>. The interface below pops up. Simply press *Ok*.
@@ -49,7 +49,7 @@ In this window, it is possible to click on individual channel traces, and the ch
 
 Reject channels by index or label
 --------------------------
-If you know which channels are bad, you may reject them using the function [pop_select.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_select.m) called by selecting the <span style="color: brown">Edit → Select data</span> mneu item. In the example below, we remove channel 3, 45, 55, 73, 74, and 75 identified in the previous sections.
+If you know which channels are bad, you may reject them using the function [pop_select.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_select.m) called by selecting the <span style="color: brown">Edit → Select data</span> menu item. In the example below, we remove channel 3, 45, 55, 73, 74, and 75 identified in the previous sections.
 
 ![Image:pop_select_new.png](/assets/images/pop_select_new.png)
 

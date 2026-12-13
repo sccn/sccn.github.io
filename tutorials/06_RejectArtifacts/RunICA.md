@@ -335,7 +335,7 @@ ICA components can be considered as spatial filters, and it is perfectly valid t
 What to do with a low-quality ICA decomposition
 ---------------------------------------
 
-With a low-quality ICA decomposition, you can try filtering the data as indicated in the previous section. Another strategy is to clean the data aggreesively of artifacts before running ICA as explained below:
+With a low-quality ICA decomposition, you can try filtering the data as indicated in the previous section. Another strategy is to clean the data aggressively of artifacts before running ICA as explained below:
 
 1.  Start with an unfiltered (or minimally filtered) dataset (dataset 1)
 2.  Aggressively clean dataset either manually or using the automated tools provided in EEGLAB to obtain dataset 2
@@ -425,7 +425,7 @@ different datasets, we recommend using the same ICA decomposition for all condit
 is similar statistically. Longer epochs are preferable because they yield more data for
 ICA (assuming stationarity holds.) 
 
-However, if you are epoching before ICA,you don’t want to give ICA overlapping epochs since it will duplicate some data skewing the statistical model. For example, the pre-stimulus baseline portion of
+However, if you are epoching before ICA, you don’t want to give ICA overlapping epochs since it will duplicate some data skewing the statistical model. For example, the pre-stimulus baseline portion of
 an epoch time-locked to a target stimulus may contain some portion of an
 epoch time-locked to a preceding nontarget stimulus event. Infomax ICA
 performed by [pop_runica.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_runica.m)
@@ -438,7 +438,7 @@ time should not be after the start time of the next epoch.
 
 Re-referencing the data after ICA
 ---------------------------------------
-In general, re-referencing is best performed before running ICA and then left unchanged afterward. ICA learns a spatial unmixing model that is specific to the reference used during training. Changing the reference after decomposition applies a linear transform to the channel data that is inconsistent with the learned unmixing matrix. Althought the transformation is also applied to the ICA decomposition, the ICA activations may no longer strictly represent independent sources. In practice, this can degrade component interpretability and may introduce numerical issues, especially when the new reference reduces data rank, as occurs with average reference. For these reasons, EEGLAB will warn you against re-referencing after ICA. If a different reference is required for downstream analysis, the recommended approach is to apply that reference before ICA and recompute the decomposition so that the weights remain valid for the transformed data.
+In general, re-referencing is best performed before running ICA and then left unchanged afterward. ICA learns a spatial unmixing model that is specific to the reference used during training. Changing the reference after decomposition applies a linear transform to the channel data that is inconsistent with the learned unmixing matrix. Although the transformation is also applied to the ICA decomposition, the ICA activations may no longer strictly represent independent sources. In practice, this can degrade component interpretability and may introduce numerical issues, especially when the new reference reduces data rank, as occurs with average reference. For these reasons, EEGLAB will warn you against re-referencing after ICA. If a different reference is required for downstream analysis, the recommended approach is to apply that reference before ICA and recompute the decomposition so that the weights remain valid for the transformed data.
 
 Automated detection of artifactual ICA components
 ==========================
@@ -489,7 +489,7 @@ Subtracting ICA components from data
 
 Typically we do not subtract whole independent
 component processes from our datasets because we study
-individual component (rather than summed scalp channel) activities. Also, even you are only interested in removing ICA components, at the STUDY level (group analysis level), components you have flagged as artifacts, either manually or using an automated method, may be automatically subtracted from the data. Therefore, there is no need to physically remove/subtract components from the EEG data.
+individual component (rather than summed scalp channel) activities. Also, even if you are only interested in removing ICA components, at the STUDY level (group analysis level), components you have flagged as artifacts, either manually or using an automated method, may be automatically subtracted from the data. Therefore, there is no need to physically remove/subtract components from the EEG data.
 
 However, if we want to remove components, we use the 
 <span style="color: brown">Tools → Remove components from data</span> menu item, which calls the 
@@ -512,12 +512,12 @@ Enter the component numbers you wish to reject (in this case, we will leave comp
 
 ![](/assets/images/pop_selectcomp22.png)
 
-Click on *Plot single trial* pushbutton. This shows (below) the data before (in black) and after
+Click on the *Plot single trials* pushbutton. This shows (below) the data before (in black) and after
 (in red) component(s) subtraction. We can clearly see how well ICA has removed the blink artifact.
 
 ![](/assets/images/pop_selectcomp23.png)
 
-In case you are removing ICA component in data epochs, you may click on
+In case you are removing ICA components in data epochs, you may click on
 *Plot ERPs* pushbutton -- it is possible
 to run ICA, extract epochs, and then remove ICA components. We have used continuous data for this tutorial, so
 we cannot plot ERPs. If we had extracted ERPs, we would obtain a plot similar

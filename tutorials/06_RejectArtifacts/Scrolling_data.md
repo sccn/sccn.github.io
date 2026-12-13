@@ -24,7 +24,7 @@ Scrolling data
 To scroll through the channel data of the current dataset, select
 <span style="color: brown">Plot → Channel data (scroll)</span>. This pops up
 the [eegplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eegplot.m)
-the scrolling data display window below.
+scrolling data display window below.
 
 Note that this sample data file contains as-if-continuous EEG data. To
 reduce (your) download time, this "pseudo-continuous" EEG dataset was
@@ -137,15 +137,12 @@ rejection strategy or threshold.
 ![](/assets/images/III1eegplot2.jpg)
 
 After marking some portions of the data for
-rejection, press *REJECT* and a new data set will be created with the
-rejected data omitted. A new dataset will be created with the marked
-regions removed. 
-
+rejection, press *REJECT*. A window pops up to name the new dataset.
 Click *Ok* to create the new dataset with the marked data
 portions removed.
 
-EEGLAB adjust the *EEG.event* structure
-fields and insert *boundary* events where data has been rejected,
+EEGLAB adjusts the *EEG.event* structure
+fields and inserts *boundary* events where data has been rejected,
 with a duration field holding the duration of the data portion that was
 rejected. EEGLAB will also link these events in a backup copy of the experiment
 event record contained in the *EEG.urevent* structure. Rejection
@@ -167,7 +164,7 @@ One strategy to reject bad portions of data is to stack the data using the *Stac
 
 ### Rejecting bad portions of data surrounding events
 
-There might be cases where one might want to reject portions of data surrounding events of interest. For example, TMS pulses often saturate EEG amplifiers, and the data needing to be removed around these events. If this is the case, use the <span style="color: brown">Edit → Select data using events</span> menu item. Assuming your data contains events of the "TMS_pulse" *type* the option below will remove 2 seconds of data surrounding these events.
+There might be cases where one might want to reject portions of data surrounding events of interest. For example, TMS pulses often saturate EEG amplifiers, and the data around these events needs to be removed. If this is the case, use the <span style="color: brown">Edit → Select data using events</span> menu item. Assuming your data contains events of the "TMS_pulse" *type* the option below will remove 2 seconds of data surrounding these events.
 
 ![Image:rm_event_tms_pulse.png](/assets/images/rm_event_tms_pulse.png)
 
