@@ -81,12 +81,23 @@ the following description of the task. Press *SAVE* when done.
 Scrolling through the data
 --------------------------
 
-Here we learn how to visualize and to reject selected portions of
-continuous EEG channel data.
+Here we learn how to visualize continuous EEG channel data.
 
 To scroll through the channel data of the current dataset, select
-<span style="color: brown">Plot → Channel data (scroll)</span>. This pops up
-the [eegplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eegplot.m)
-the scrolling data display window below.
+<span style="color: brown">Plot → Channel data (scroll)</span>. This opens
+the scrolling data display window of
+[eegplot.m](https://github.com/sccn/eeglab/blob/develop/functions/sigprocfunc/eegplot.m)
+shown below.
 
-![Image:Scrollchannelactivities1.png](/assets/images/Scrollchannelactivities1.png)
+![Scrolling data display window of eegplot](/assets/images/Scrollchannelactivities1.png)
+
+The same window can also be used to mark and reject bad portions of the
+data. This is explained in the tutorial on [removing bad data by visual
+inspection](/tutorials/06_RejectArtifacts/Scrolling_data.html).
+
+Next steps
+----------
+
+You have loaded and visualized your first EEGLAB dataset. The next
+chapter, [Dataset management](/tutorials/03_Dataset_management/datasets.html),
+explains how EEGLAB stores and handles datasets.
