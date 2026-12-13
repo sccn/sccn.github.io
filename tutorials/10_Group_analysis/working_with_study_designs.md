@@ -36,7 +36,7 @@ For this tutorial, we will use the [STERN STUDY](http://sccn.ucsd.edu/eeglab/dow
 
 ### Description of STERN experiment tutorial data
 
-The classic Sternberg working memory task involves presenting a list of seven letters to memorize, presented one at a time. These letters, colored in green, are interspaced with letters to ignore, colored in red, and followed by a memory maintenance period during which the subject must maintain the list of letters to remember in memory. The maintenance period is terminated by the onset of a *probe* letter and the subject must respond whether the letter was in their memorized list of letters or not.
+The classic Sternberg working memory task involves presenting a list of seven letters to memorize, presented one at a time. These letters are interspaced with letters to ignore, colored in green, and followed by a memory maintenance period during which the subject must maintain the list of letters to remember in memory. The maintenance period is terminated by the onset of a *probe* letter, colored in red, and the subject must respond whether the letter was in their memorized list of letters or not.
 
 Trials contained varying numbers of *ignore* letters (either 1, 3, or 5), and the order of *memorize* and *ignore* letters in a given trial was randomized.
 
@@ -63,11 +63,9 @@ the second *STUDY* menu item <span style="color: brown">Study → Select/Edit st
 ![Image:Studydesign.jpg](/assets/images/studydesign7.png)
 
 The three push buttons on the top panel may be used to:
- - Add a new design ("Add
-design")
-- Rename a given design ("Rename design")
-- Or delete a given
-design ("Delete design")
+ - Add a new design (*New*)
+- Rename a given design (*Rename*)
+- Or delete a given design (*Delete*)
 
 Note that the first design cannot be deleted.
 The design does not have a name because it was automatically generated when importing the data. You press the *Rename* button and name the design *Comparing memorize, ignore, and probe letters*.
@@ -75,10 +73,10 @@ The design does not have a name because it was automatically generated when impo
 The four push buttons on the bottom panel may be used to:
 - Add a new independent variable to the current design
 - Edit an independent variable
-- Delete and independent variable
+- Delete an independent variable
 - List independent variables
 
-Press the *Edit* button in the lower panel. The following GUI pops up. We can see that the *condition* independent variable is selected. We can also see that the two conditions are *ignore* (letters), *memorize* (letters), and  *probe* (letters).
+Press the *Edit* button in the lower panel. The following GUI pops up. We can see that the *condition* independent variable is selected. We can also see that the three conditions are *ignore* (letters), *memorize* (letters), and  *probe* (letters).
 
 ![Image:Studydesign.jpg](/assets/images/studydesign8.png)
 
@@ -91,7 +89,7 @@ select only a subset of its values. All the datasets or trials not
 selected will simply not be included when plotting measures for that design. For instance, in this specific example, the independent variable *condition*
 may take the values *ignore* and *memorize* only to compare between the two types of letters. 
 
-Press *Ok* to go back to the *STUDY* design interface. Now press the *List factor* button. These are the list of independent variable values (or beta parameters) if you use a general linear model in the LIMO plugin hierarchical analysis. Refer to the [LIMO plugin documentation](https://github.com/LIMO-EEG-Toolbox/limo_meeg/wiki) for more information.
+Press *Ok* to go back to the *STUDY* design interface. Now press the *List factors* button. These are the list of independent variable values (or beta parameters) if you use a general linear model in the LIMO plugin hierarchical analysis. Refer to the [LIMO plugin documentation](https://github.com/LIMO-EEG-Toolbox/limo_meeg/wiki) for more information.
 
 ![](/assets/images/studydesign30.png)
 
@@ -154,7 +152,7 @@ Since we have precomputed measure in the previous section, there is no need to d
 
 ![](/assets/images/studydesign23.png)
 
-Here we have one panel per memory load. To interpret this plot, we would need to select a shorter frequency range, overlay loads for both the *memorize* and *ignore* conditions, and compute statistics. See the [group analysis statistic tutorial](/tutorials/10_Group_analysis/study_statistics.html) for further details.
+Here we have one panel per memory load. To interpret this plot, we would need to select a shorter time range, overlay loads for both the *memorize* and *ignore* conditions, and compute statistics. See the [group analysis statistic tutorial](/tutorials/10_Group_analysis/study_statistics.html) for further details.
 
 This simple example shows that the range of possibilities for STUDY
 designs is large. More details about STUDY.design structure is available
