@@ -42,6 +42,8 @@ Raw EEG data files often define channel labels. However, BIDS also defines chann
 
 Raw EEG data file often has events. However, BIDS also define events in dedicated event files. Sometimes the BIDS event files contain more information than the raw EEG data file. In that case, users may choose to overwrite raw EEG data events with the event information contained in the BIDS event files (second checkbox, *Use BIDS event.tsv files for events and use the following BIDS field for event type*). When BIDS events are selected, you may choose the BIDS event column to import, which may be "value" or "trial_type." To choose which column to import, we recommend you look at one of the BIDS event files. In this case, we select *trial_type*.
 
+The window also allows importing only some of the BIDS tasks, participants, sessions, runs or recordings, which is useful for large datasets.
+
 Finally, users may select an output folder for storing their EEGLAB STUDY. If a folder is not selected, EEGLAB will store STUDY files ''in place'' which means in the BIDS folder structure - resulting in the BIDS folder becoming non-BIDS compliant and failing to pass BIDS validation because of the additional EEGLAB files.
 
 Press *Ok* when done.
