@@ -50,7 +50,7 @@ end
 pop_editoptions( 'option_storedisk', 1); % only one dataset in memory at a time
 [STUDY, ALLEEG] = pop_importbids(filepath, 'studyName','Oddball', 'subjects', [1:2]); % when using all subjects, one subject is truncated and cause the pipeline to return an error
 
-% remove non-ALLEEG channels (it is also possible to process ALLEEG data with non-ALLEEG data
+% remove non-EEG channels (it is also possible to process EEG data with non-EEG data)
 ALLEEG = pop_select( ALLEEG,'rmchannel',{'EXG1','EXG2','EXG3','EXG4','EXG5','EXG6','EXG7','EXG8', 'GSR1', 'GSR2', 'Erg1', 'Erg2', 'Resp', 'Plet', 'Temp'});
 
 % compute average reference
@@ -126,7 +126,7 @@ end
 pop_editoptions( 'option_storedisk', 1); % only one dataset in memory at a time
 [STUDY, ALLEEG] = pop_importbids(filepath, 'studyName','Oddball', 'subjects', [1:2]); % when using all subjects, one subject is truncated and cause the pipeline to return an error
 
-% remove non-ALLEEG channels (it is also possible to process ALLEEG data with non-ALLEEG data
+% remove non-EEG channels (it is also possible to process EEG data with non-EEG data)
 ALLEEG = pop_select( ALLEEG,'rmchannel',{'EXG1','EXG2','EXG3','EXG4','EXG5','EXG6','EXG7','EXG8', 'GSR1', 'GSR2', 'Erg1', 'Erg2', 'Resp', 'Plet', 'Temp'});
 
 % compute average reference
@@ -138,8 +138,7 @@ ALLEEG = pop_clean_rawdata( ALLEEG,'FlatlineCriterion',5,'ChannelCriterion',0.87
     'WindowCriterion',0.25,'BurstRejection','on','Distance','Euclidian', ...
     'WindowCriterionTolerances',[-Inf 7] ,'fusechanrej',1);
 
-% recompute average reference interpolating missing channels (and removing
-% them again after average reference - STUDY functions handle them automatically)
+% recompute average reference
 ALLEEG = pop_reref( ALLEEG, []);
 
 % run ICA reducing the dimension by 1 to account for average reference 
@@ -170,13 +169,13 @@ STUDY = std_makedesign(STUDY, ALLEEG, 1, 'name','STUDY.design 1','delfiles','off
     'defaultdesign','off','variable1','type','values1',{'oddball_with_reponse','standard'},...
     'vartype1','categorical','subjselect', STUDY.subject);
 
-% precompute ERPs at the STUDY level
+% precompute spectra at the STUDY level
 [STUDY, ALLEEG] = std_precomp(STUDY, ALLEEG, {},'savetrials','on','rmicacomps','on','interp','on','recompute','on','spec','on');
 
-% plot ERPS
+% plot spectra
 STUDY = pop_specparams(STUDY, 'topofreq',10);
 chanlocs = eeg_mergelocs(ALLEEG.chanlocs); % get all channels from all datasets
-STUDY = std_specplot(STUDY,ALLEEG,'channels', {chanlocs.labels}, 'design', 1, 'ylim', [40 55]););
+STUDY = std_specplot(STUDY,ALLEEG,'channels', {chanlocs.labels}, 'design', 1, 'ylim', [40 55]);
 
 % revert default option
 pop_editoptions( 'option_storedisk', 0);
@@ -192,7 +191,7 @@ Optimizing the pipeline for your data
 
 ### Filtering
 
-You might want to apply a different filter than the filter applied by the *clean_rawdata* plugin (which is an elliptic filter). For example, to apply a standard FIR filter, you would need to replace the call to the *clean_artifacts* function by:
+You might want to apply a different filter than the filter applied by the *clean_rawdata* plugin (a zero-phase FIR high-pass filter designed with a Kaiser window). For example, to apply the standard EEGLAB FIR filter instead, you would need to replace the call to the *pop_clean_rawdata* function by the code below (shown for a single dataset, with the *clean_artifacts* function that *pop_clean_rawdata* calls):
 
 ```matlab
 EEG = pop_eegfiltnew( EEG,'locutoff',0.5);
@@ -210,15 +209,15 @@ Artifact cleaning using *clean_rawdata* usually works better on averaged referen
 
 ### Automated cleaning parameter
 
-The call to *clean_artifacts* uses the default EEGLAB parameters. However, these are not always optimal. In particular, *'ChannelCriterion'* may be modified to reject more or fewer channels. *'BurstCriterion'* is another important parameter. Increase it to 40, for example (or some people recommend 100) if you feel too many data regions are rejected. More information is available on the plugin [wiki page](https://github.com/sccn/clean_rawdata).
+The call to *pop_clean_rawdata* uses parameters close to the EEGLAB defaults (for example, *'ChannelCriterion'* is 0.87 in the scripts above and 0.8 by default). These are not always optimal. In particular, *'ChannelCriterion'* may be modified to reject more or fewer channels. *'BurstCriterion'* is another important parameter. Increase it to 40, for example (or some people recommend 100) if you feel too many data regions are rejected. More information is available on the plugin [wiki page](https://github.com/sccn/clean_rawdata).
 
 Finding optimal parameters for cleaning your data is essential to designing your pipeline. It would be best if you experimented with a couple of subjects. Also, once you run your pipeline on all subjects, you should check how much data was removed for each subject. Sometimes, 80% of the data is removed for some subjects, which is not acceptable.
 
-An alternative solution for cleaning data is also to run data cleaning multiple times. Your run artifact rejection once to remove bad channels and large artifacts. Then after running ICA, you can run it again to remove smaller artifacts. The advantage of this approach is that the first data cleaning will not remove eye blinks (which ICA can subtract from your data allowing you to keep these regions of data). An example of this approach is shown in [this section of the tutorial](11_Scripting/Analyzing_EEG_BIDS_data_in_EEGLAB.html).
+An alternative solution for cleaning data is also to run data cleaning multiple times. You run artifact rejection once to remove bad channels and large artifacts. Then after running ICA, you can run it again to remove smaller artifacts. The advantage of this approach is that the first data cleaning will not remove eye blinks (which ICA can subtract from your data allowing you to keep these regions of data). An example of this approach is shown in [this section of the tutorial](Analyzing_EEG_BIDS_data_in_EEGLAB.html).
 
 ### Which ICA to use
 
-The script above uses *runica* (Infomax), which is the default in EEGLAB. Other popular choices which require installing the relevant plugins are *Amica*, *Picard*, and *FastICA*. We compared different ICA solutions in this [paper](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030135). In short, there is no ideal algorithm:
+The scripts above use *Picard* (installed by the scripts with the Picard plugin). The default in EEGLAB is *runica* (Infomax). Other popular choices which require installing the relevant plugins are *Amica*, *Picard*, and *FastICA*. We compared different ICA solutions in this [paper](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0030135). In short, there is no ideal algorithm:
 - *Runica* has been used the most. It is robust but slow.
 - *picard* optimizes the same objective function as *runica*. It converges faster and with lower residuals. It was also designed by one of the ICA pioneers, Jean-Francois Cardoso. Nevertheless, it is still a new algorithm (as of 2022) that has not been thoroughly compared with others on EEG data.
 - *FastICA* is an ICA algorithm widely used on EEG data. The author of the algorithm advises using the symmetric approach instead of the iterative one (which is the default).
@@ -253,7 +252,7 @@ For more information, see the [ICA clustering section](../10_Group_analysis/comp
 
 ### More advanced pipelines
 
-* What if I want to plot the spectrum instead of ERPs? The example above was for ERPs. However, it is easy to plot other measures as described in this [page](command_line_study_functions.html).
+* What if I want to plot other measures? The examples above plot ERPs and spectra. It is easy to plot other measures as described in this [page](command_line_study_functions.html).
 * Can I run statistics in my pipeline? Yes, you may plot ERPs and other measures and compute statistically significant regions as the tutorial explains in [another section](../10_Group_analysis/study_statistics.html). You may also write custom code to generate figures for your papers.
 * Can I use LIMO in my pipeline? Yes, of course. See [this paper](https://www.frontiersin.org/articles/10.3389/fnins.2020.610388/full) and the [LIMO wiki](https://github.com/LIMO-EEG-Toolbox/limo_meeg/wiki) for reference. 
 
