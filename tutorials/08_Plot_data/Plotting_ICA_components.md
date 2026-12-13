@@ -115,8 +115,8 @@ Thus, if one component accounts for all the data, the data minus the
 component back-projection will be 0, and pvaf will be 100%.
 If the component has zero variance, it accounts for none of the data, and pvaf =
 0%. 
-Pvaf may be larger than 100% (meaning: "If you remove this
-component, spectral power actually get larger, not smaller!"). 
+Pvaf may be negative (meaning: "If you remove this
+component, spectral power actually gets larger, not smaller!"), as for components 3 and 8 above. Pvaf can never be larger than 100%. 
 According to
 the variance accounted for output above, component 10 accounts for more
 than 50% of power at 10 Hz for channel POz. Note: A channel number has
