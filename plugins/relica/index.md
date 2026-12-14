@@ -76,7 +76,7 @@ There are three ways to access the RELICA output:
 
 1.***Following local computation:*** In the same EEGLAB session in which RELICA was run, RELICA results will be stored in the EEG structure subfield *EEG.etc.RELICA*.
 2. *Loading the RELICA results:* To load RELICA results file information into the EEG structure of the currently loaded dataset, select EEGLAB menu item **Tools > RELICA > Load RELICA from disk** and then select the *RELICA.mat* file corresponding to the loaded dataset.
-3. ***Following NSG-assisted computation:*** If the **Compute on NSG** option was selected in the RELICA window and the resulting NSG job its complete (learn how to check its status [here](https://github.com/sccn/nsgportal/wiki/nsgportal-graphical-user-interface:-pop_nsg)), use the *jobID* of your RELICA job to retrieve its results. For example, if the selected (custom) RELICA *jobID* were *relicatest_data* you may execute the following code from the MATLAB command window.  
+3. ***Following NSG-assisted computation:*** If the **Compute on NSG** option was selected in the RELICA window and the resulting NSG job its complete (learn how to check its status [here](https://github.com/sccn/nsgportal/wiki/nsgportal-graphical-user-interface:-pop_nsg)), use the *jobID* of your RELICA job to retrieve its results. For example, if the selected (custom) RELICA *jobID* were *relicatest_data* you may execute the following code from the MATLAB command window.<br>
 ```>> EEG = pop_relica('relicatest_data');```
 After performing any of these steps, the RELICA results of your job will be stored in the EEG data structure subfield *EEG.etc.RELICA*.
 
@@ -111,7 +111,7 @@ Running RELICA, either locally or using NSG, and retrieving and visualizing the 
 
 ## References
 
-1) Artoni, F., Menicucci, D., Delorme, A., Makeig, S., & Micera, S. (2014). *RELICA: a method for estimating the reliability of independent components*. NeuroImage, 103, 391-400.          
+1) Artoni, F., Menicucci, D., Delorme, A., Makeig, S., & Micera, S. (2014). *RELICA: a method for estimating the reliability of independent components*. NeuroImage, 103, 391-400.
 
 2) Artoni, F., Delorme A., Makeig S. (2018) *Applying dimension reduction to EEG data by Principal Component Analysis reduces the quality of its subsequent Independent Component decomposition*, Neuroimage 175 176-187
 

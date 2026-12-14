@@ -44,7 +44,7 @@ Notes
 
 -   Although EEGLAB is free, the MATLAB software environment that it
     runs on is a commercial product of The Mathworks. Often, your school might have negotiated access ([check here](https://www.mathworks.com/academia/tah-support-program/eligibility.html)). EEGLAB also works on the free Octave environment (command-line only), and you may also download a compiled version of EEGLAB that does not require a MATLAB license. 
-    
+
 -   For Ubuntu linux users: There are often graphics problems when
     MATLAB uses OpenGL graphics under Ubuntu. To avoid them, at the
     beginning of each MATLAB session enter

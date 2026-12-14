@@ -77,10 +77,10 @@ In a 'pure' case of (partial) phase synchronization:
     post-stimulus interval.
 -   The ITC value is significant during the ERP, but less than 1
     (complete phase locking).
-    
-    
+
+
  ![](/assets/images/I84Coher_freq.jpg)
-   
+
 
 In our case, the figure (above) shows a significant post-stimulus
 increase in alpha ITC accompanied by a small (though non-significant)

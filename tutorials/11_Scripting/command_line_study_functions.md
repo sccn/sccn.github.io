@@ -312,7 +312,7 @@ erspdata =
 
     {10×12×71x13 single}
     {10×12×71x13 single}
-    
+
 if exist('erpfile.txt'), delete('erpfile.txt'); end
 for iFreq = 1:10
   for iTime = 1:12

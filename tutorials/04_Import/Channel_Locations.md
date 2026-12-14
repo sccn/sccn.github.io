@@ -155,7 +155,7 @@ available from the command line: see the 'Help' message for the scalp
 map plotting function [topoplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=topoplot.m)).
 
 ### Why are electrodes plotted outside of the head limits?
-  
+
 In the previous image, electrodes EOG1 and EOG2 are plotted beyond the head limit because they extend below the head center's horizontal plane. The [topoplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=topoplot.m) function plots them
 outside the cartoon head that marks the
 (arc_length = 0.5) head-center plane. By

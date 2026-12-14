@@ -55,7 +55,7 @@ activations needed will be computed, thus using less main memory.
 
 - The next three options pertain to EEGLAB connectivity, checking for
 new versions of EEGLAB, and allowing to see menu items from previous EEGLAB versions. 
-  
+
 - The last option, "size of cache", allows users to specify cache size limit in RAM when working with EEGLAB studies.
 
 ### Advanced option interface

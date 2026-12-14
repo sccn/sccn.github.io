@@ -248,22 +248,22 @@ for clustering and/or for cluster visualization. First, we have the time-based m
     The reason is that some subjects have larger EEG power than others.
     If we did not subtract the (log) means, clusters might contain
     components from only one subject, or from one type of subject (e.g., men, who often have thinner skulls and therefore larger EEG than women).
-    
+
 -   *ERPs:* The second checkbox computes mean ERPs for each condition.
     Here, an ERP latency window \[lo hi\] (in ms) is required.
-    
+
 -   *ERSPs and/or ITCs:* The following two checkboxes allow including
     event-related spectral perturbation information in the form of
     event-related spectral power changes (ERSPs), and event-related
     phase consistencies (ITCs) for each condition.
 
 Second, we have the location-based measures.
-    
+
 -   *Dipole locations:* The fifth checkbox allows you to include component equivalent dipole locations in the preclustering process. Dipole
     locations (shown as \[x y z\]) automatically have three dimensions. It is also possible to cluster on dipole orientations. As mentioned before, the equivalent dipole model for each component and
     dataset must already have been precomputed. If one component is    modeled using two symmetrical dipoles, the [pop_preclust.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_preclust.m)
     function will use the average location of the two dipoles for clustering.
-    
+
 -   *Scalp maps:* The last checkbox allows you to include scalp map
     information in the component *cluster location*. You may choose to
     use raw component map values, their laplacians, or their spatial

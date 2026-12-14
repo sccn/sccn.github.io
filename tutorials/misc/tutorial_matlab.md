@@ -18,7 +18,7 @@ requires the ability to manipulate EEGLAB data structures in MATLAB.
 MathWorks proposes some MATLAB self-paced online courses. We advise that
  you complete the "MATLAB Onramp," a 1-2hour interactive introduction to the
   basics of MATLAB programming. 
-  
+
 Accessing MATLAB Onramp: 
 - Follow [this link to MATLAB Academy](https://matlabacademy.mathworks.com/)
 - Or from within MATLAB, select the "Learn MATLAB" menu 
