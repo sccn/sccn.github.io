@@ -72,7 +72,7 @@ currently selected datasets).
 You may now select any available menu item to process the selected datasets. A standard sequence to process raw datasets could be:
 1. Remove unwanted channels using the <span style="color: brown">Edit → Select data</span> menu item.
 1. Look up channel locations using the <span style="color: brown">Edit → Channel locations</span> menu item.
-1. High-pass filter the data using the <span style="color: brown">Tools → Filter the data → Basic FIR filter</span> menu item.
+1. High-pass filter the data using the <span style="color: brown">Tools → Filter the data → Basic FIR filter (new, default)</span> menu item.
 1. Perform automated artifact rejection using the <span style="color: brown">Tools → Reject data using Clean Rawdata and ASR</span> menu item.
 1. Re-reference the data using the <span style="color: brown">Tools → Re-reference the data</span> menu item.
 1. Run independent component analysis using the <span style="color: brown">Tools → Decompose data by ICA</span> menu item.
@@ -83,7 +83,7 @@ You may now select any available menu item to process the selected datasets. A s
 
 ### Filter the datasets
 
-The selected datasets are already processed and do not require additional processing. Nevertheless, we will simply filter them for illustrative purposes. Select the <span style="color: brown">Tools → Filter the data → Basic FIR filter</span> menu item. The following interface pops up. Enter *100* in the second edit box to low-pass filter the data below 100 Hz (this is half the 200 Hz sampling frequency and will not affect subsequent processing). Press *Ok*.
+The selected datasets are already processed and do not require additional processing. Nevertheless, we will simply filter them for illustrative purposes. Select the <span style="color: brown">Tools → Filter the data → Basic FIR filter (new, default)</span> menu item. The following interface pops up. Enter *100* in the second edit box to low-pass filter the data below 100 Hz (this is half the 200 Hz sampling frequency and will not affect subsequent processing). Press *Ok*.
 
 ![](/assets/images/multisub5.png)
 
