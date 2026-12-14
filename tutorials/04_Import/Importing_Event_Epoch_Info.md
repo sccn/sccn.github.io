@@ -128,7 +128,10 @@ MATLAB array or ASCII file</span>
 Browse for the tutorial text file [tutorial_eventtable.txt](http://sccn.ucsd.edu/eeglab/download/tutorial_eventtable.txt), set the number of header lines to 1
 (for the first line of the file, which gives the column field names), and
 set the input fields (i.e., the names associated with the columns in the
-array) to *latency type position*. If these field names are quoted or
+array) to *latency type position*. Also enter *NaN* in the *Align event
+latencies to data events* box (its default is 0): the random dataset
+already holds the events extracted from channel 33, and aligning the new
+events to them would shift their latencies. If these field names are quoted or
 separated by commas, these extra characters are ignored. (NOTE: It is
 necessary to use the names *latency* and *type* for two of the fields.
 EEGLAB uses these two field names to extract, sort, and display events. These fields must be lowercase since MATLAB is case sensitive.) Event latencies may be in seconds, milliseconds, or samples in the text file, although they are always stored in EEGLAB in samples.
