@@ -443,7 +443,7 @@ plus the scalp maps of components belonging to Cluster 2:
 
 ![](/assets/images/clust2maps.png)
 
-The following code will plot component 3 of Cluster 2:
+The clusters you obtain may differ from the ones shown in these figures. The *comps* index cannot exceed the number of components in the cluster, so if Cluster 2 has fewer than three components, choose another cluster. The following code will plot component 3 of Cluster 2:
 
 ``` matlab
  >> [STUDY] = std_topoplot(STUDY, ALLEEG, 'clusters', 2, 'comps', 3);
