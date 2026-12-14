@@ -133,7 +133,7 @@ Select menu item <span style="color: brown">File → Load existing dataset</span
 
 Before running DIPFIT, we must select a head model. Select the EEGLAB menu item <span style="color: brown"> Tools → Source localization using DIPFIT → Head model and settings</span>, as shown below. Press *Ok* to use all defaults. For additional information on this topic, see the [head model selection](/tutorials/09_source/Model_Settings.html) section of the tutorial.
 
-![400px\|border](/assets/images/dipfitnew3.png)
+![400px\|border](/assets/images/dipfit_settings_default_2026.png)
 
 ### Select components of interest
 
