@@ -30,9 +30,12 @@ Enter *50* in the *Percent data to sample* edit box, leave the other default set
 ![](/assets/images/spectopo1gui.png)
 
 The function should return a [spectopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=spectopo.m) plot (below).
-Since we only sampled 50% of the data (via the *Percent data to sample* edit
-box above), results should differ slightly on each call. (Naturally,
-this will not occur if you enter 100% in the edit box).
+Since we only used 50% of the data (via the *Percent data to sample* edit
+box above), the spectra differ slightly from those of the whole recording.
+With continuous data such as this dataset, EEGLAB uses the first 50% of
+the recording, so the result is the same on each call. With epoched data,
+EEGLAB draws the epochs at random, so results differ slightly on each call
+(naturally, this will not occur if you enter 100% in the edit box).
 
 ![](/assets/images/spectopo1plot.png)
 
