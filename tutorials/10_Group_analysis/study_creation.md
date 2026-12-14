@@ -161,7 +161,7 @@ Loading an existing STUDY
 
 Either use the studyset created in the previous section or load
 another studyset. To load a studyset, select the <span style="color: brown">File → Load existing study</span> menu item. Select the file
-*N400.study* in the folder *STUDY5subjects*. After loading or creating a
+*n400.study* in the folder *STUDY5subjects*. After loading or creating a
 study, the main EEGLAB interface should look like this:
 
 ![Study Window](/assets/images/guistudy.png)
