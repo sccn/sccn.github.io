@@ -250,7 +250,7 @@ import menu for E-Prime files.
 
 ### Importing Neuroscan .DAT information files
 
-A sample .DAT file [TEST.DAT](http://sccn.ucsd.edu/eeglab/download/TEST.DAT) associated with the sample [TEST.CNT](http://sccn.ucsd.edu/eeglab/download/TEST.CNT) continuous file are available for download for testing purposes. Reading these files requires the *neuroscanio* plugin, which you may install using menu item <span style="color: brown">File → Manage EEGLAB extensions</span>. Import the CNT file using menu item <span style="color: brown">File → Import data → Using EEGLAB functions and plugins → From Neuroscan .CNT file</span>. Both the .DAT file and the .CNT files must contain the same number of events (in this case, 100). Neuroscan .DAT files contain data epoch information, so after importing the CNT file into EEGLAB, you must first extract data epochs. To do so, use the menu item <span style="color: brown">Tools → Extract epochs</span>. Select a time window from -0.1 to 0.5, and make sure 100 epochs are generated (if your time window is too large, some epochs at the onset and outset might be removed). Then to import the Neuroscan .DAT file, use the menu item <span style="color: brown">File → Import epoch info → From Neuroscan .DAT file</span>. After selecting the file to import, a second window appears:
+A sample .DAT file [TEST.DAT](http://sccn.ucsd.edu/eeglab/download/TEST.DAT) associated with the sample [TEST.CNT](http://sccn.ucsd.edu/eeglab/download/TEST.CNT) continuous file are available for download for testing purposes. Reading these files requires the *neuroscanio* plugin, which you may install using menu item <span style="color: brown">File → Manage EEGLAB extensions</span>. Import the CNT file using menu item <span style="color: brown">File → Import data → Using EEGLAB functions and plugins → From Neuroscan .CNT file</span>. Both the .DAT file and the .CNT files must contain the same number of events (in this case, 100). Neuroscan .DAT files contain data epoch information, so after importing the CNT file into EEGLAB, you must first extract data epochs. To do so, use the menu item <span style="color: brown">Tools → Extract epochs</span>. Select a time window from -0.1 to 0.72 s, and make sure 100 epochs are generated (if your time window is too large, some epochs at the onset and outset might be removed: with this file, a window ending at 0.75 s or later gives 99 epochs). The window must end after the longest reaction time of the .DAT file (717 ms): a reaction time after the end of its epoch makes MATLAB print *eeg_lat2point(): Points out of range detected. Points replaced with maximum value*, and the reaction time event is placed at the end of the epoch. Then to import the Neuroscan .DAT file, use the menu item <span style="color: brown">File → Import epoch info → From Neuroscan .DAT file</span>. After selecting the file to import, a second window appears:
 
 ![Image:Pop_loaddat.gif](/assets/images/Pop_loaddat.gif)
 
@@ -261,6 +261,9 @@ time latencies in these epochs. For instance, you might decide that a
 value of *1000* (ms) would indicate that the subject did not respond.
 (If all the epochs of the experiment already have a reaction time, do
 not enter anything here.)
+
+Keep the default *1000* for this file and press *OK*: 46 reaction time
+events are added to the 100 epochs.
 
 ### Importing epoch info (MATLAB array or text file) into EEGLAB
 
