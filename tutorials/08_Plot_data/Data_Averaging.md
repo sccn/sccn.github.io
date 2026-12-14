@@ -40,7 +40,7 @@ dataset, we retain the default settings in the resulting [pop_timtopo.m](http://
 press *Ok*.
 
 
-![Image:Pop_timtopo.png](/assets/images/Pop_timtopo.png)
+![Image:Pop_timtopo.png](/assets/images/erp_pop_timtopo_2026.png)
 
 
 A figure (below) appears. Each trace plots the
@@ -50,7 +50,7 @@ ERP data variance). Alternatively, one or more exact scalp map
 latencies may be specified in the pop-window above.
 
 
-![Image:Erpplot1.png](/assets/images/Erpplot1.png)
+![Image:Erpplot1.png](/assets/images/erp_timtopo_fig_2026.png)
 
 
 The [pop_timtopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_timtopo.m) function plots the relative time courses of the
@@ -68,13 +68,13 @@ traces in their 2-D topographic arrangement.
 Select <span style="color: brown">Plot → Channel ERPs → In scalp/rect. array</span>. Use the default settings and press *Ok* in the window below.
 
 
-![Image:Pop_plottopo.png](/assets/images/Pop_plottopo.png)
+![Image:Pop_plottopo.png](/assets/images/erp_pop_plottopo_2026.png)
 
 
 This produces the following [pop_plottopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_plottopo.m) figure.
 
 
-![Image:Erpplot2.png](/assets/images/Erpplot2.png)
+![Image:Erpplot2.png](/assets/images/erp_plottopo_fig_2026.png)
 
 
 You may visualize a specific channel time course by
@@ -100,13 +100,13 @@ select menu item <span style="color: brown"> Plot → Channel ERPs → In scalp/
 checkbox and press *Ok*.
 
 
-![Image:Pop_topoplotrectarray.png](/assets/images/Pop_topoplotRectArray.png)
+![Image:Pop_topoplotrectarray.png](/assets/images/erp_pop_plottopo_rect_2026.png)
 
 
 The resulting [pop_plottopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_plottopo.m) figure (below) appears.
 
 
-![Image:Erpplot3.png](/assets/images/Erpplot3.png)
+![Image:Erpplot3.png](/assets/images/erp_plottopo_rect_fig_2026.png)
 
 
 As in the previous plot, clicking on a trace above pops up a full
@@ -125,13 +125,13 @@ any numeric MATLAB expression. For example, instead of *0 100 200 300
 400 500*, try *0:100:500*. Even more complicated expressions, for
 example *-6000+3\*(0:20:120)*, are interpreted correctly.
 
-![Image:641pop_topoplot.png](/assets/images/641pop_topoplot.png)
+![Image:641pop_topoplot.png](/assets/images/erp_pop_topoplot_2026.png)
 
 The window (below) then appears, containing ERP
 scalp maps at the specified latencies. Here, the plot grid has 3
 columns and 2 rows; other plot geometries can be specified in the GUI window above via the *Plot geometry* text box.
 
-![Image:2dscalpmap.png](/assets/images/2dscalpmap.png)
+![Image:2dscalpmap.png](/assets/images/erp_topoplot_fig_2026.png)
 
 
 Plotting a series of 3-D ERP scalp maps
