@@ -136,7 +136,7 @@ Click on the *Browse* button in the first blank location and select a dataset na
 
 The interface window should then look like the following:
 
-![](/assets/images/studycreate.png)
+![](/assets/images/studycreate_2026.png)
 
 Below, we detail what the *STUDY* terms *subject*, *session*, *run*, *condition*, and *group* mean.
 
