@@ -127,11 +127,11 @@ To fit dipole models to ICA components in an EEGLAB dataset, you must at the ver
 3. Run independent component analysis using the <span style="color: brown">Tools → Decompose data by ICA</span> menu item.
 4. Select head model using the <span style="color: brown"> Tools → Source localization using DIPFIT → Head model and settings</span> menu item.
 
-Refer to the corresponding section of the tutorial for more information on these steps. To illustrate dipole fitting, we will use the tutorial dataset [eeglab_dipole.set](https://sccn.ucsd.edu/eeglab/download/eeglab_dipole.set). This sample dataset contains a channel location file,  pre-computed ICA weights, and head model.
+Refer to the corresponding section of the tutorial for more information on these steps. To illustrate dipole fitting, we will use the tutorial dataset [eeglab_dipole.set](https://sccn.ucsd.edu/eeglab/download/eeglab_dipole.set). This sample dataset contains channel locations and pre-computed ICA weights, but no head model.
 
 Select menu item <span style="color: brown">File → Load existing dataset</span> and select the tutorial file "eeglab_dipole.set" downloaded above. Then press *Open*.
 
-Before running DIPFIT, we must select a head model. Select the EEGLAB menu item <span style="color: brown"> Tools → Source localization using DIPFIT → Head model and settings</span>, as shown below. Press *Ok* to use all defaults. For additional information on this topic, see the [head model selection](/tutorials/09_source/Model_Settings.html) section of the tutorial.
+Before running DIPFIT, we must select a head model. Select the EEGLAB menu item <span style="color: brown"> Tools → Source localization using DIPFIT → Head model and settings</span>, as shown below. The window opens on the template boundary element model (MNI), but the box *Matrix to align chan. locs. with head model* is empty, because the channel locations of the dataset are not those of the template (pressing *Ok* now opens an error window asking you to co-register). Press *Co-register*, then *Warp montage* in the co-registration window, and *Ok* in the window that pairs the channels of the dataset with the template channels. Press *Ok* to close the co-registration window: the matrix box now shows values close to *0 0 0 0 0 -1.5708 1 1 1*, a 90-degree rotation. Press *Ok*. For additional information on this topic, see the [head model selection](/tutorials/09_source/Model_Settings.html) section of the tutorial.
 
 ![400px\|border](/assets/images/dipfit_settings_default_2026.png)
 
