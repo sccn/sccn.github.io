@@ -28,7 +28,7 @@ Upon modifying a dataset, EEGLAB asks users what to do with the modified dataset
 description -- to store the exact nature of the new dataset for future reference. Do this by pressing
 *Edit description*. When done, press *Ok*.
 
-![Image:pop_newset_new.png](/assets/images/pop_newset_new.png)
+![Image:pop_newset_new.png](/assets/images/datasets_newset_2026.png)
 
 Upon storing a new dataset (not overwriting it), you may use the EEGLAB menu item <span style="color: brown">Datasets</span> to visualize and navigate between datasets available in memory as shown below. It is possible to select any dataset in this menu.
 
@@ -58,7 +58,7 @@ To delete from the MATLAB memory the newly created second dataset, select
 <span style="color: brown">Edit → Delete dataset(s) from memory</span> and enter the
 dataset index, "2" as shown below, and press *Ok*.
 
-![Image:Delete.png](/assets/images/Delete.png)
+![Image:Delete.png](/assets/images/datasets_delete_2026.png)
 
 The second dataset will now be removed from the EEGLAB/MATLAB
 workspace. (Note: It is not necessary to switch back to the first
@@ -73,11 +73,11 @@ Dataset and file preferences
 
 Call menu item <span style="color: brown">File → Preferences</span>. Dataset and file preferences are the first items shown below, under "STUDY and file options".
 
-![Image:preferences.png](/assets/images/preferences.png)
+![Image:preferences.png](/assets/images/datasets_preferences_2026.png)
 
 The first option determines if more than one dataset may be stored in memory. We will be selecting this option when performing group analysis, as it is often not possible to hold all datasets in memory. When this option is selected, the drawback is that users must either save or overwrite the parent, as shown below (one of the checkboxes in the lower section must be selected).
 
-![Image:pop_newset_overwrite.png](/assets/images/pop_newset_overwrite.png)
+![Image:pop_newset_overwrite.png](/assets/images/datasets_newset_overwrite_2026.png)
 
 Going back to the list of options, by default, EEGLAB saves each dataset as a single file with extension .set (a type of MATLAB file). The second option makes it possible to save two files instead: one file that contains metadata (with extension .set), and one file containing raw data (float32 with .fdt extension). Single-file saving has been the default since 2021.
 
