@@ -39,7 +39,7 @@ After EEGLAB loads the dataset, the main EEGLAB window shows
 relevant information about it, such as its number of channels, sampling rate,
 etc.
 
-![EEGLAB main window after loading the sample dataset](/assets/images/Eeglab_window_continuous_data.jpg)
+![EEGLAB main window after loading the sample dataset](/assets/images/quickstart_main_window_2026.png)
 
 Exploring event values
 ----------------------
@@ -52,7 +52,7 @@ Select menu <span style="color: brown">Edit → Event values</span> to call up a
 window where we can read and edit these values:
 
 
-![Edit event values window of pop_editeventvals](/assets/images/Figure_pop_editeventvals3.png)
+![Edit event values window of pop_editeventvals](/assets/images/quickstart_edit_events_2026.png)
 
 
 
@@ -73,7 +73,7 @@ description of the current dataset. For the sample data, we entered
 the following description of the task. Press *SAVE* when done.
 
 
-![About this dataset window of pop_comments](/assets/images/I15about_this_dataset.png)
+![About this dataset window of pop_comments](/assets/images/quickstart_about_dataset_2026.png)
 
 The description of the sample dataset reads:
 
@@ -103,7 +103,7 @@ the scrolling data display window of
 [eegplot.m](https://github.com/sccn/eeglab/blob/develop/functions/sigprocfunc/eegplot.m)
 shown below.
 
-![Scrolling data display window of eegplot](/assets/images/Scrollchannelactivities1.png)
+![Scrolling data display window of eegplot](/assets/images/quickstart_scroll_2026.png)
 
 The same window can also be used to mark and reject bad portions of the
 data. This is explained in the tutorial on [removing bad data by visual
