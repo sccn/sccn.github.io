@@ -30,7 +30,7 @@ To detect transient *event-related spectral perturbation,* or ERSP,
 [(Makeig, 1993)](http://sccn.ucsd.edu/~scott/ersp93.html)
 (event-related shifts in the power spectrum) and inter-trial coherence
 (ITC) (event-related phase-locking) events in epoched EEGLAB datasets,
-select <span style="color: brown">Plot → Time-frequency transforms → Channel time-frequency</span> calling the [pop_newtimef.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_newtimef.m) function. Below, we
+select <span style="color: brown">Plot → Channel time-frequency</span> calling the [pop_newtimef.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_newtimef.m) function. Below, we
 enter *14* (Cz) for the *Channel number*. We let the other defaults remain. We press *Ok*.
 
 Note the default "Wavelet cycles" entry is *3 0.8*.
@@ -49,10 +49,10 @@ panes.
 analyzed. By current default, the lowest frequency window is about 0.5
 seconds long. Using three cycles in 0.5 seconds sets the lowest frequency
 analyzed to about 6 Hz. To make this lowest frequency near 3 Hz, we
-would need to add the optional *newtimef.m* argument " 'winlen',
+would need to add the optional *newtimef.m* argument " 'winsize',
 xxx " where xxx is the sampling rate of the data (also
 shown on the blue EEGLAB menu window). This would specify that the
-window length ('winlen') at the lowest frequency should be xxx samples
+window length ('winsize') at the lowest frequency should be xxx samples
 long (i.e., 1 sec long). If we were using 1 cycle, the lowest frequency
 would be 1 Hz. With 3 cycles, the lowest frequency is 3 Hz.
 
@@ -76,7 +76,7 @@ values, relative to baseline, at each time in the epoch).
 
 - The **lower image** shows  the Inter-Trial coherence (ITC) at all
 frequencies. We previously encountered the ITC when we explained the 
-[ERP image plotting](tutorials/08_Plot_data/Plotting_ERP_images.html). A significant ITC indicates
+[ERP image plotting](/tutorials/08_Plot_data/Plotting_ERP_images.html). A significant ITC indicates
 that the EEG activity at a given time and frequency in single trials
 becomes phase-locked (not phase-random with respect to the
 time-locking experimental event). Here, ITC
@@ -113,7 +113,7 @@ In addition to plotting time-frequency images, it is also possible to plot
 time-frequency curves at given frequencies. Select <span style="color: brown">Plot → Channel time-frequency</span> and 
 enter 
 - *1* (FPz) for the *Channel number*
-- Enter *5 10 20* in the *Frequency limit* edit box and select *Use actual freq.* in the adjacent dropdown list
+- Enter *5 10 20* in the *Frequency limits [min max] (Hz) or sequence* edit box and select *Use actual freqs.* in the adjacent dropdown list
 - Check the checkbox *Plot curve at each frequency*
 
 Press *Ok*.
@@ -130,7 +130,7 @@ Advanced ERSP/ITC plotting
 ---------------------
 Recall that spectral perturbations at a single-analysis frequency and
 channel in the single epochs (sorted by some relevant
-value) can be imaged using [erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=erpimage.m) or by selecting menu item <span style="color: brown">Plot → Component → Channel ERP image</span>.
+value) can be imaged using [erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=erpimage.m) or by selecting menu item <span style="color: brown">Plot → Channel ERP image</span>.
 
 Called from the command line, 
 the [pop_newtimef.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_newtimef.m) and [newtimef.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=newtimef.m) routines can return the data for each part of their figures as a MATLAB variable. Accumulating the

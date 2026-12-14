@@ -25,12 +25,12 @@ Plot Channel Spectra and Maps
 
 To plot the channel spectra and associated topographical maps, select
 <span style="color: brown">Plot → Channel spectra and maps</span>. This will pop up the [pop_spectopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_spectopo.m) window (below). 
-Leave the default settings and press *Ok*.
+Enter *50* in the *Percent data to sample* edit box, leave the other default settings and press *Ok*.
 
 ![](/assets/images/spectopo1gui.png)
 
 The function should return a [spectopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=spectopo.m) plot (below).
-Since we only sampled 50% of the data (via the *Percent data...* edit
+Since we only sampled 50% of the data (via the *Percent data to sample* edit
 box above), results should differ slightly on each call. (Naturally,
 this will not occur if you enter 100% in the edit box).
 
@@ -44,7 +44,7 @@ The other scalp maps indicate the distribution of power at 10 Hz and
 
 The [pop_spectopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_spectopo.m) window menu (above) allows the user to
 compute and plot spectra in specific time windows in the data. The
-*Percent data...* value can be used to speed the computation (by
+*Percent data to sample* value can be used to speed the computation (by
 entering a number close to 0) or to return more definitive measures
 (by entering a number closer to 100).
 
@@ -61,7 +61,7 @@ resolution as shown below.
 ![](/assets/images/spectopo2plot.png)
 
 
-Note that functions [pop_spectopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_spectopo) and [spectopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=spectopo.m) also work with epoched data.
+Note that functions [pop_spectopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_spectopo.m) and [spectopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=spectopo.m) also work with epoched data.
 
 Another menu item, <span style="color: brown">Plot → Channel properties</span>, plots the scalp location of a selected channel, its
 activity spectrum, and an ERP-image plot of its activity in
@@ -69,8 +69,8 @@ single-epochs.
 
 *Note*: The MATLAB Signal Processing Toolbox should be in your MATLAB path to use these functions. EEGLAB has replacement functions in case the signal processing toolbox is not present, but their capabilities are limited. 
 
-*Note*: It is also possible to plot electrode locations in the spectral
-graph by entering '' 'electrodes', 'on' '' in the lowest text box
-(*Scalp map options*) of the interactive [pop_spectopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_spectopo.m)
+*Note*: It is also possible to plot electrode locations on the scalp maps
+by changing *'electrodes','off'* to *'electrodes','on'* in the lowest text box
+(*Spectral and scalp map options*) of the interactive [pop_spectopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_spectopo.m)
 window.
 
