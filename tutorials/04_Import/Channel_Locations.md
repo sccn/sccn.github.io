@@ -56,7 +56,7 @@ to use standard channel locations based on the imported electrode
 position labels (for example, 'Fz') from a channel locations file using
 an extended International 10-20 System.
 
-![Image:Editchannelinfo_auto.png](/assets/images/Editchannelinfo_auto.png)
+![Image:Editchannelinfo_auto.png](/assets/images/chanlocs_lookup_2026.png)
 
 You may choose between several templates. If you intend to perform
 source localization, we strongly suggest that you keep the default
