@@ -35,14 +35,14 @@ example, data epochs time-locked to onsets of one class of experimental
 stimuli) by selecting <span style="color: brown">Tools → Extract epochs</span>
 from the EEGLAB main user interface.
 
-![Image:I51pop_epoch.png](/assets/images/I51pop_epoch.png)
+![Image:I51pop_epoch.png](/assets/images/epochs_pop_epoch_2026.png)
 
 
 Click on the upper right button, marked *"…"*, of the resulting [pop_epoch.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_epoch.m) window, which calls up a browser box listing the
 available event types.
 
 
-![Image:I51pop_epoch_event.png](/assets/images/I51pop_epoch_event.png)
+![Image:I51pop_epoch_event.png](/assets/images/epochs_event_types_2026.png)
 
 
 Here, choose event type *square* (onsets of square target stimuli in
@@ -50,7 +50,7 @@ this experiment), and press *Ok*. You may also type in the selected
 event type directly in the upper text box of the [pop_epoch.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_epoch.m) window.
 
 
-![Image:I51pop_epoch2.png](/assets/images/I51pop_epoch2.png)
+![Image:I51pop_epoch2.png](/assets/images/epochs_pop_epoch_square_2026.png)
 
 
 Here, retain the default epoch limits (from 1 sec before to 2 sec
@@ -120,7 +120,7 @@ Extracting sub-epochs
 ---------
 Even after data epochs have been extracted, it is possible to extract sub-epochs with a reduced time range. This is done using the function [pop_select.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_select.m) called by selecting <span style="color: brown">Edit → Select data</span>. The example below would select data sub-epochs with the epoch time range from -500 ms to 1000 ms. 
 
-![Image:pop_select_reepoch.png](/assets/images/pop_select_reepoch.png)
+![Image:pop_select_reepoch.png](/assets/images/epochs_select_time_2026.png)
 
 Selecting data epochs
 ---------
@@ -140,7 +140,7 @@ Select menu item <span style="color: brown">File</span> and press sub-menu item
 The simplest way to remove data epochs is by selecting epoch indices. 
 This is done using the function [pop_select.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_select.m) called by selecting <span style="color: brown">Edit → Select data</span>. The example below selects epochs 1 to 10 (1:10 is MATLAB notation to indicate 1, 2, 3, 4, 5, 6, 7, 8, 9, 10).
 
-![Image:pop_select_epochs.png](/assets/images/pop_select_epochs.png)
+![Image:pop_select_epochs.png](/assets/images/epochs_select_epochs_2026.png)
 
 Alternatively, epochs 1 to 10 may be removed by checking the checkbox adjacent to the epoch edit box. 
 
