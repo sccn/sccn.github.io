@@ -144,8 +144,9 @@ portions removed.
 EEGLAB adjusts the *EEG.event* structure
 fields and inserts *boundary* events where data has been rejected,
 with a duration field holding the duration of the data portion that was
-rejected. EEGLAB will also link these events in a backup copy of the experiment
-event record contained in the *EEG.urevent* structure. Rejection
+rejected. The remaining events keep their link to the *EEG.urevent* structure,
+a backup copy of the experiment event record. Boundary events are not added to
+*EEG.urevent*, because they are not experiment events. Rejection
 boundary events ensure that subsequent epoch selections do not cross
 non-contiguous rejection boundaries. Thus, rejection on continuous data
 must be performed 'before' separating it into data epochs. To plot the data with the *boundary* event use menu item <span style="color: brown">Plot → Channel data (scroll)</span> on the new dataset as shown below (the thick red event mark is a boundary event).
