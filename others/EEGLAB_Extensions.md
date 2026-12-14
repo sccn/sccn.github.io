@@ -184,7 +184,7 @@ We only include the most popular ones below.
     components. MARA is a
     linear classifier that learns from expert ratings by extracting six
     features from the spatial, spectral, and temporal domains.
-    
+
 -   **[FASTER](https://sourceforge.net/projects/faster/):** implements a fully automated, unsupervised method for
     processing of high-density EEG data. FASTER includes common features such as data importing, epoching, re-referencing, grand average creation, automated channel, epoch, and artifact rejection based on ICA.
 

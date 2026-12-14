@@ -19,7 +19,7 @@ will significantly improve the accuracy of source localization, because we may d
 Template electrode locations (even for montages based on The International 10-20 System) may differ greatly between manufacturers. 
 But scanning the actual 3D positions (relative to head landmarks and one another) has become easy and inexpensive. 
 For this we may use modern smartphones that include 3-D scanners
-(iPhone 13 pro, Samsung Galaxy S20 Ultra, etc...), or relatively cheap 3D-camera attachments (Structure.io) to standard computer tablets.  
+(iPhone 13 pro, Samsung Galaxy S20 Ultra, etc...), or relatively cheap 3D-camera attachments (Structure.io) to standard computer tablets.
 
 We are further developing the EEGLAB function to assist in recording 3D electrode positions acquired by a 3D camera. 
 The [get_chanlocs plug-in](https://github.com/sccn/get_chanlocs/wiki),  based on functions

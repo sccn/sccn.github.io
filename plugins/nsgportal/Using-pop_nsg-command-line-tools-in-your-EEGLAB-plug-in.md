@@ -10,15 +10,15 @@ long_title: Using-pop_nsg-command-line-tools-in-your-EEGLAB-plug-in
 # Using pop_nsg command line tools in your EEGLAB plug-in
 
  The goal of this tutorial is to demonstrate the use of *pop_nsg* command line tools (see [Tutorial 2](https://github.com/sccn/nsgportal/wiki/Creating-and-managing-an-NSG-job-using-pop_nsg-from-the-command-line)) to implement EEGLAB plug-ins equiped with NSG capabilities. This is demonstrated here by implementing a sample plug-in using *pop_nsg* command line tools. The plug-in implemented for this purpose (*pop_icansg*)  is a light-weight version of *pop_runica* implemented to compute ICA (using a method selected from two options) on a loaded EEG dataset. However here, instead of showing the many options and parameters available in *pop_runica*, *pop_icansg* focuses on enabling some standard *pop_nsg* command line options to run via NSG, thereby potentially reducing compute time. Below we discuss each of the steps involved in this process.
-  
+
    First, you will need to specify your NSG credential using *pop_nsginfo*, either via the EEGLAB menu selection **Tools > Send to NSG portal > Change NSG portal settings and credentials** or by calling the function *pop_nsginfo* on the command line. Make sure also that you have the *nsgportal* plug-in folder under *../eeglab/plugins*.
 
 ## The sample plug-in *pop_icansg*
-  
+
 The example plug-in (*pop_icansg*) implemented for this tutorial is distributed with the *nsgportal* plug-in files and can be found in *nsgportal/demos/demo_plugin/icansg/*. To install the plug-in, move the folder containing the plug-in (*icansg*) to *../eeglab/plugins* and restart EEGLAB.
 
 In the plug-in folder you will find two  files, [eegplugin_icansg.m](https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/eegplugin_icansg.m) and [pop_icansg.m](https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/pop_icansg.m).
- The first function enables the user to launch the plug-in from the EEGLAB menu and provides the current EEG dataset structure (the dataset currently loaded in EEGLAB) as an input to *pop_icansg.m*. An explanation of the syntax used in this function can be found in [this EEGLAB wiki section](https://sccn.ucsd.edu/wiki/A07:_Contributing_to_EEGLAB#How_to_write_an_EEGLAB_extension)  
+ The first function enables the user to launch the plug-in from the EEGLAB menu and provides the current EEG dataset structure (the dataset currently loaded in EEGLAB) as an input to *pop_icansg.m*. An explanation of the syntax used in this function can be found in [this EEGLAB wiki section](https://sccn.ucsd.edu/wiki/A07:_Contributing_to_EEGLAB#How_to_write_an_EEGLAB_extension)
  
 The second function will be the focus of this tutorial. The aim of the plug-in is to perform ICA decomposition via NSG using one of two implemented decomposition approaches, 'runica' or 'jader', that performs Infomax or JADE ICA decomposition, respectively. If called from the EEGLAB menu by manually selecting the EEGLAB GUI menu item specified in the *eegplugin_icansg* function (see figure below), the plug-in will use the current EEG dataset structure loaded into EEGLAB, and will pop up an option entry window asking which ICA method to use. The figure below shows the *eegplugin_icansg* menu item selected and the *pop_icansg* window popped up as a result. 
 
@@ -41,11 +41,11 @@ After calling and executing the plug-in, the function *pop_icansg* will have cre
 7.  Delete the job from your NSG job list
 8.  Load the results into EEGLAB and return them in the plug-in command output.
 
-The following subsections explain these steps in detail. The subsection headings are direct references to comment headings in [pop_icansg.m](https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/pop_icansg.m).  
+The following subsections explain these steps in detail. The subsection headings are direct references to comment headings in [pop_icansg.m](https://github.com/sccn/nsgportal/blob/master/demos/demo_plugin/icansg/pop_icansg.m).
  
 ### Section 1: Manage the plug-in inputs 
 ```
-if nargin < 1   
+if nargin < 1
     help pop_icansg;
     return;
 end
@@ -54,11 +54,11 @@ allalgs   = { 'runica' 'jader' };
 
 if nargin < 2  % Pop up window call: No ICA method specified; 
                %           pop up the parameter input window.
-   
-    cb_ica = 'close(gcbo);';        
+
+    cb_ica = 'close(gcbo);';
     promptstr    = { { 'style' 'text'    'string' 'ICA algorithm to use (click to select)' } ...
                      { 'style' 'listbox' 'string' char(allalgs{:}) 'callback', cb_ica }};
-    geometry = { [2 1.5]};  geomvert = 1.5;                        
+    geometry = { [2 1.5]};  geomvert = 1.5;
     result       = inputgui( 'geometry', geometry,'geomvert', geomvert, ...
                              'uilist', promptstr,'helpcom', 'pophelp(''pop_icansg'')', ...
                              'title', 'Run ICA decomposition in NSG -- pop_icansg()');
@@ -69,7 +69,7 @@ if nargin < 2  % Pop up window call: No ICA method specified;
     end
 else % Command line call specifying the ICA decomposition method;
      %  in this case no pop-up parameter input window is created.
-    options = varargin;   
+    options = varargin;
 end
 ```
 

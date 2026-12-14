@@ -13,7 +13,7 @@ website](http://esciedu.nctu.edu.tw/eeglab_workshop/)
 
 Album
 -----
-[Photo download](https://sccn.ucsd.edu/githubwiki/files/workshop_album.zip)  
+[Photo download](https://sccn.ucsd.edu/githubwiki/files/workshop_album.zip)<br>
 [Album website](http://esciedu.nctu.edu.tw/eeglab_workshop/ch/album/index.html)
 
 Maps and Directions
@@ -21,8 +21,8 @@ Maps and Directions
 
 [How to come here?](http://guidetour.nctu.edu.tw/ch/ind_01.html)
 
-**Venue of Conference**  
-[National Chiao Tung University](http://www.nctu.edu.tw/)  
+**Venue of Conference**<br>
+[National Chiao Tung University](http://www.nctu.edu.tw/)<br>
 [Microelectronics and Information Systems Research Center](http://www.eic.nctu.edu.tw/eindex.htm)
 
 Please see
