@@ -22,7 +22,7 @@ Automated artifact rejection with Clean Rawdata plugin
 <a href="https://github.com/sccn/clean_rawdata">Clean_rawdata</a> is an EEGLAB plugin installed by default with EEGLAB. It can remove both bad data channels and bad portions of data. Select menu item <span style="color: brown">Tools</span> and press sub-menu item
 <span style="color: brown">Reject data using Clean Rawdata and ASR</span>.
 
-![Image:pop_clean_rawdata_new.png](/assets/images/pop_clean_rawdata_new.png)
+![Image:pop_clean_rawdata_new.png](/assets/images/pop_clean_rawdata_2026.png)
 
 There are several sections to this menu indicating different sequential processes:
 - The top section is about high-pass filtering your data. By default, this option is not selected since EEGLAB assumes that you might have already filtered your data. However, if this is not the case, you may select that option. The frequency limits indicate the transition bandwidth for the high pass filter (so 0.25 to 0.75 Hz indicate a high-pass filter at 0.5 Hz).

@@ -134,7 +134,7 @@ This allows re-inspection of the data portions marked for rejection in
 two or more passes, e.g., after the user has developed a more consistent
 rejection strategy or threshold. 
 
-![](/assets/images/III1eegplot2.jpg)
+![](/assets/images/scroll_marked_2026.png)
 
 After marking some portions of the data for
 rejection, press *REJECT*. A window pops up to name the new dataset.
@@ -150,7 +150,7 @@ boundary events ensure that subsequent epoch selections do not cross
 non-contiguous rejection boundaries. Thus, rejection on continuous data
 must be performed 'before' separating it into data epochs. To plot the data with the *boundary* event use menu item <span style="color: brown">Plot → Channel data (scroll)</span> on the new dataset as shown below (the thick red event mark is a boundary event).
 
-![](/assets/images/III1eegplot1.jpg)
+![](/assets/images/scroll_boundary_2026.png)
 
 We only performed this rejection for illustrative purposes.
 You may restart EEGLAB or switch back to the original dataset by selecting the main window menu item

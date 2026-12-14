@@ -52,7 +52,7 @@ calls the function [pop_runica.m](http://sccn.ucsd.edu/eeglab/locatefile.php?fil
 simply press *Ok*.
 
 
-![](/assets/images/Runica.gif)
+![](/assets/images/runica_window_2026.png)
 
 
 
@@ -96,30 +96,30 @@ types.
 
 Running *runica.m* produces the following text on the MATLAB command line:
 
-        Input data size [32,30720] = 32 channels, 30720 frames.
-        Finding 32 ICA components using logistic ICA.
-        Initial learning rate will be 0.001, block size 36.
-        Learning rate will be multiplied by 0.9 whenever angledelta >= 60 deg.
+        Input data size [32,30504] = 32 channels, 30504 frames/nFinding 32 ICA components using extended ICA.
+        Kurtosis will be calculated initially every 1 blocks using 6000 data points.
+        Decomposing 29 frames per ICA weight ((1024)^2 = 30504 weights, Initial learning rate will be 0.001, block size 52.
+        Learning rate will be multiplied by 0.98 whenever angledelta >= 60 deg.
+        More than 32 channels: default stopping weight change 1E-7
         Training will end when wchange < 1e-06 or after 512 steps.
         Online bias adjustment will be used.
         Removing mean of each channel ...
-        Final training data range: -145.3 to 309.344
+        Final training data range: -364.419 to 538.23
         Computing the sphering matrix...
         Starting weights are the identity matrix ...
         Sphering the data ...
-        Beginning ICA training ...
-        step 1 - lrate 0.001000, wchange 1.105647
-        step 2 - lrate 0.001000, wchange 0.670896
-        step 3 - lrate 0.001000, wchange 0.385967, angledelta 66.5 deg
-        step 4 - lrate 0.000900, wchange 0.352572, angledelta 92.0 deg
-        step 5 - lrate 0.000810, wchange 0.253948, angledelta 95.8 deg
-        step 6 - lrate 0.000729, wchange 0.239778, angledelta 96.8 deg
+        Beginning ICA training ... first training step may be slow ...
+        step 1 - lrate 0.001000, wchange 13.95043134, angledelta  0.0 deg
+        step 2 - lrate 0.001000, wchange 0.48953325, angledelta  0.0 deg
+        step 3 - lrate 0.001000, wchange 0.33645911, angledelta 72.9 deg
+        step 4 - lrate 0.000980, wchange 0.25059618, angledelta 72.7 deg
+        step 5 - lrate 0.000960, wchange 0.18875180, angledelta 79.0 deg
+        step 6 - lrate 0.000941, wchange 0.14347332, angledelta 90.5 deg
         ...
-        step 55 - lrate 0.000005, wchange 0.000001, angledelta 65.4 deg
-        step 56 - lrate 0.000004, wchange 0.000001, angledelta 63.1 deg
-        Inverting negative activations: 1 -2 -3 4 -5 6 7 8 9 10 -11 -12 -13 -14 -15 -16 17 -18 -19 -20 -21 -22 -23 24 -25 -26 -27 -28 -29 -30 31 -32
+        step 277 - lrate 0.000004, wchange 0.00000107, angledelta 96.8 deg
+        step 278 - lrate 0.000004, wchange 0.00000078, angledelta 92.4 deg
         Sorting components in descending order of mean projected variance ...
-        1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32
+        Scaling components to RMS microvolt
 
 
 Note: The Infomax algorithm implemented in *runica.m* can only select for components with
