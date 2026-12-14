@@ -134,7 +134,7 @@ eeglab_path = fileparts(which('eeglab.m')); % get EEGLAB path
 [ALLEEG, EEG, CURRENTSET, ALLCOM] = eeglab; % start EEGLAB
 pop_editoptions( 'option_storedisk', 0); % Change option to process multiple datasets
 EEG = pop_loadset( 'eeglab_data_epochs_ica.set', fullfile(eeglab_path, 'sample_data')); % load data
-[ALLEEG, EEG, CURRENTSET] = eeg_store(ALLEEG, EEG);
+[ALLEEG, EEG, CURRENTSET] = eeg_store(ALLEEG, EEG, 0);
 
 % scan all datasets and modify events
 % there is only one here so it is for illustration purpose
@@ -151,7 +151,7 @@ for iDat = 1:length(ALLEEG)
 
      end
      % save dataset
-     fileName = fullfile( ALLEEG(iDat).filepath, [ ALLEEG(iDat).setname(1:end-4) '_rtevents.set' ]);
+     fileName = fullfile( ALLEEG(iDat).filepath, [ ALLEEG(iDat).filename(1:end-4) '_rtevents.set' ]);
      ALLEEG(iDat).saved = 'no';
      ALLEEG(iDat) = pop_saveset(ALLEEG(iDat), fileName);
 
@@ -165,11 +165,11 @@ end
 CURRENTSTUDY = true;
 eeglab redraw
 
-% Use menu item STUDY -> Select/Edit STUDY design then 
+% Use menu item STUDY -> Select/Edit study design(s) then 
 % under "Edit the independent variables for this design", press "New"
 % You should be able to select event field 'rt' for creating designs
 ```
 
-After running the script above, using the menu item <span style="color: brown">Study → Select/Edit STUDY design</span>, press the *New* button under the section *Edit the independent variables for this design*. You should be able to select *rt* to create new statistical designs (since this is a continuous variable, you would need to use the LIMO EEGLAB plugin to regress single-trial EEG activities on reaction times). Note that if you already have a *STUDY*, you will need to reload it from disk to update trial information (or call the function [std_maketrialinfo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=std_maketrialinfo.m) from the MATLAB command line).
+After running the script above, using the menu item <span style="color: brown">Study → Select/Edit study design(s)</span>, press the *New* button under the section *Edit the independent variables for this design*. You should be able to select *rt* to create new statistical designs (since this is a continuous variable, you would need to use the LIMO EEGLAB plugin to regress single-trial EEG activities on reaction times). Note that if you already have a *STUDY*, you will need to reload it from disk to update trial information (or call the function [std_maketrialinfo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=std_maketrialinfo.m) from the MATLAB command line).
 
 Note that you may be tempted to modify the *STUDY.datasetinfo.trialinfo* field instead of modifying events for each dataset. However, even if you have saved the STUDY, every time you restart EEGLAB and reload the STUDY, your modifications will be erased. This is because EEGLAB keeps consistent the content of the *STUDY.datasetinfo.trialinfo* structures with the events in the individual datasets.
