@@ -457,9 +457,13 @@ To insert new events manually, select the <span style="color: brown">Edit
 event before the current event. The *Append event* button adds an event
 *after* the current event. After a new event has been inserted or
 appended, its event-field information can immediately be changed in the
-corresponding boxes. For instance, to insert an event of type *new* 500
-ms after the onset of the time-locking stimulus, enter *new* in the
-event *type* edit box, and 500 in the event *latency* edit box.
+corresponding boxes. The latency unit depends on the data. In epoched
+data, latencies are in milliseconds relative to the time-locking event:
+to insert an event of type *new* 500 ms after the onset of the
+time-locking stimulus, enter *new* in the event *type* edit box, and 500
+in the event *latency* edit box. In continuous data, such as the tutorial
+dataset in the window below, the box reads *Latency (sec)* and latencies
+are in seconds from the start of the recording.
 Note: If you click on the *cancel* button, none of the new
 information will be saved.
 
