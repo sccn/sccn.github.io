@@ -1,7 +1,7 @@
 ---
 layout: default
 title: b. STUDY creation
-long_title: b. How to create and EEGLAB STUDY
+long_title: b. How to create an EEGLAB STUDY
 parent: 10. Group analysis
 grand_parent: Tutorials 
 ---
@@ -61,7 +61,7 @@ you are currently using). This will
 create a sub-folder *STUDY5subjects*. Then open
 a MATLAB session and run *\>\> eeglab*.
 
-In other EEGLAB *STUDY* tutorials, we will also use the [STERN task data](http://sccn.ucsd.edu/eeglab/download/STUDYstern_125hz.zip) (0.9Gb) and  the [animal/non-animal categorization task data](https://sccn.ucsd.edu/eeglab/download/animal_study.zip) (0.4Gb).
+In other EEGLAB *STUDY* tutorials, we will also use the [STERN task data](http://sccn.ucsd.edu/eeglab/download/STUDYstern_125hz.zip) (0.9Gb) and  the [animal/non-animal categorization task data](https://sccn.ucsd.edu/eeglab/download/animal_study.zip) (0.6Gb).
 
 ### Data organization
 
@@ -100,7 +100,7 @@ After uncompressing the [5-subject tutorial data](http://sccn.ucsd.edu/eeglab/do
 
 ![](/assets/images/simplestudy1.png)
 
-Then enter the following information in the interface below. There are two columns of data files, one for the condition *synonym* (files *synXX-s253-clean.set) and one for the condition *non-synonym* (files *synXX-s254-clean.set*) with one row per subject. You may use the browse ("...") button to select the files. Name the *STUDY* "N400" and press *Ok*.
+Then enter the following information in the interface below. There are two columns of data files, one for the condition *synonym* (files *synXX-s253-clean.set*) and one for the condition *non-synonym* (files *synXX-s254-clean.set*) with one row per subject. You may use the browse ("...") button to select the files. Name the *STUDY* "N400" and press *Ok*.
 
 ![](/assets/images/simplestudy3.png)
 
@@ -130,13 +130,13 @@ accumulated notes will always be loaded with the study, easing later
 analyses, and re-analyses. Note that here the fields *Subject* and *Condition* (above) have been filled
 automatically. This is because the datasets already contained this
 information. For instance, if you were to load this dataset into
-EEGLAB by selecting the <span style="color: brown">Edit → Dataset info</span> menu item, you would be able to edit the *subject*, *condition*, *group*, *session*, and *run* for this dataset. You may also edit this information within the study itself. The dataset information and study dataset information may be different to ensure maximum flexibility, although we recommend checking the checkbox *Update dataset info...* to keep them consistent.
+EEGLAB by selecting the <span style="color: brown">Edit → Dataset info</span> menu item, you would be able to edit the *subject*, *condition*, *group*, *session*, and *run* for this dataset. You may also edit this information within the study itself.
 
 Click on the *Browse* button in the first blank location and select a dataset name. Do so for other datasets as well. 
 
 The interface window should then look like the following:
 
-![](/assets/images/studycreate.png)
+![](/assets/images/studycreate_2026.png)
 
 Below, we detail what the *STUDY* terms *subject*, *session*, *run*, *condition*, and *group* mean.
 
@@ -145,15 +145,14 @@ running name, the extended task name for the STUDY, and some notes.
 - The next section contains information about the 10 datasets that are
 part of the STUDY. For each dataset, we have specified a subject code
 and condition name. 
-- For each file, you may assign a session and run number. A run is when there are blocks in an experiment, and the data from each block is stored in a separate file. Sessions are used when the data is collected on different days or when there is a break that involves removing the EEG cap. We chose to leave the session and run empty since there are irrelevant for this *STUDY* (there is only one session and one run per subject).
+- For each file, you may assign a session and run number. A run is when there are blocks in an experiment, and the data from each block is stored in a separate file. Sessions are used when the data is collected on different days or when there is a break that involves removing the EEG cap. We chose to leave the session and run empty since they are irrelevant for this *STUDY* (there is only one session and one run per subject).
 - The *condition* column contains the condition associated with each file. Note that we have two files here per subject. However, it is also possible to have a single file per subject and to define conditions using EEGLAB event trial types. For more information on this topic, read the [STUDY design tutorial](/tutorials/10_Group_analysis/working_with_study_designs.html).
 - The *group* column indicates the group a subject belongs to. This is irrelevant for this STUDY since there
 was only one subject group.
 - We will come back later to the *Select by r.v.* (select ICA component by residual variance) and the *Comp...* button when we perform ICA component clustering.
 - Pressing the *Clear* button clears the information on a given row.
 
-In general, we prefer the dataset information to be consistent with
-the *STUDY* information -- thus, we may check the first checkbox. The second checkbox removes all current cluster information and will be explained when we perform ICA component clustering.
+The checkbox at the bottom of the window removes all current cluster information and will be explained when we perform ICA component clustering.
 
 After you have finished adding datasets to the study, press *Ok* in the [pop_study.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_study.m) GUI to import all the datasets.
 
@@ -224,7 +223,7 @@ Now, in the bottom panel, click on the *Edit* button. The following GUI pops up.
 
 ### What to do after creating your STUDY
 
-We have already seen in this tutorial how to create a simple *STUDY* and plot the grand average ERP using the <span style="color: brown">File → Create study → Simple ERP STUDY</span> menu item. This procedure bypass the standard *STUDY* pipeline, which consists of creating the *STUDY*, preprocessing the data, and plotting it, as we describe in the [group analysis visualization tutorial](/tutorials/10_Group_analysis/study_data_visualization_tools.html).
+We have already seen in this tutorial how to create a simple *STUDY* and plot the grand average ERP using the <span style="color: brown">File → Create study → Simple ERP STUDY</span> menu item. This procedure bypasses the standard *STUDY* pipeline, which consists of creating the *STUDY*, preprocessing the data, and plotting it, as we describe in the [group analysis visualization tutorial](/tutorials/10_Group_analysis/study_data_visualization_tools.html).
 
 If you are impatient, select the <span style="color: brown">Study → Precompute channel measures</span> menu item, click the *ERPs* checkbox, and press *Ok*. Then select the <span style="color: brown">Study → Plot channel measures</span> menu item and press the *Plot ERPs* pushbutton to plot the ERP for the first channel in the list. The following plot showing the grand-average ERP for each condition will pop up.
 

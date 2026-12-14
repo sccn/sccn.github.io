@@ -58,7 +58,7 @@ on data channels, you first interpolate missing channels. Automated interpolatio
 different channel locations (for instance, if the locations of the
 channels were scanned), you must interpolate missing channels for each dataset from the command line using [eeg_interp.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eeg_interp.m). Please select this option.
 
-- *Subtracting artifactual ICA components.* This can either be done by removing components tagged for rejection as explained in the tutorial section on using [Independent Component Analysis for artifact removal](/tutorials/06_RejectArtifacts/RunICA.html). This requires that you tag components in each dataset (you may also tag components at the *STUDY* level using the IClabel plugin as explained [here](/tutorials/10_Group_analysis/multiple_subject_proccessing_overview.html#perform-batch-processing)). We recommend selecting this option.
+- *Subtracting artifactual ICA components.* This can either be done by removing components tagged for rejection as explained in the tutorial section on using [Independent Component Analysis for artifact removal](/tutorials/06_RejectArtifacts/RunICA.html). This requires that you tag components in each dataset (you may also tag components at the *STUDY* level using the ICLabel plugin as explained [here](/tutorials/10_Group_analysis/multiple_subject_proccessing_overview.html#perform-batch-processing)). We recommend selecting this option.
 
 - *Subtracting ICA component clusters.* Alternatively to using the option above, you may select ICA component clusters to subtract from the data using the third checkbox. Refer to the [clustering tutorial](/tutorials/10_Group_analysis/component_clustering_tools.html) for more information.
 
@@ -91,7 +91,7 @@ plotting a shorter time range than the full epoch.
 - The *Plot limits*
 edit box allows setting fixed lower and upper limits to the plotted
 potentials. 
-- The *Display filter* edit box allows entering a
+- The *Lowpass plotted data [Hz]* edit box allows entering a
 frequency (for instance 20 Hz) to filter the ERP. This is
 only applied to the ERP display and does not affect the computation of
 statistics. This option is useful when plotting noisy ERPs for single
@@ -157,11 +157,11 @@ In addition to ERPs, below is the full list of measures you can compute:
 
 - *ERP-image*: pre-computes ERP-images.
 
-- *ERPs*/ *ITCs*: allows computing event-related spectral perturbation in the form of event-related spectral power changes (ERSPs), and event-related phase consistencies (ITCs) for each condition. Several time/frequency parameters are required to compute the ERSP and/or ITC measures. To choose these values, you may enter the relevant [newtimef.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=newtimef.m) keywords and arguments in the text box. 
+- *ERSPs* / *ITCs*: allows computing event-related spectral perturbation in the form of event-related spectral power changes (ERSPs), and event-related phase consistencies (ITCs) for each condition. Several time/frequency parameters are required to compute the ERSP and/or ITC measures. To choose these values, you may enter the relevant [newtimef.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=newtimef.m) keywords and arguments in the text box. 
 
-- You may also compute custom measures when calling the [pop_precomp.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_precomp.m) function from the line, as explained in the [group analysis scripting tutorial](/tutorials/11_Scripting/command_line_study_functions.html).
+- You may also compute custom measures when calling the [pop_precomp.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_precomp.m) function from the command line, as explained in the [group analysis scripting tutorial](/tutorials/11_Scripting/command_line_study_functions.html).
 
-Select the <span style="color: brown">Study → Precompute measures</span> menu item. Tick the box and complete the parameters for all measures. Also, for the *ERSP* parameters, change the parameters *nfreqs* to 30 and *ntimesout* to 60 to speed up calculation, as shown below. Press *Ok*.
+Select the <span style="color: brown">Study → Precompute channel measures</span> menu item. Tick the box and complete the parameters for all measures. Also, for the *ERSP* parameters, change the parameters *nfreqs* to 30 and *ntimesout* to 60 to speed up calculation, as shown below. Press *Ok*.
 
 ![](/assets/images/studyprecomp3.png)
 
@@ -169,7 +169,7 @@ In general, we recommend selecting all measures when possible. Computing spectra
 
 ![](/assets/images/studyplot1.png) 
 
-Note that the spectra, ERPimage, and ERSP/ITCs plotting options are similar to the ERP plotting options we looked at previously. For spectra, the menu is similar to the ERP's menu, with the difference that the top box lets you specify the frequency range you wish to plot. For ERSPs / ITCs, you can specify and time and frequency range as well as power and ITC limits. 
+Note that the spectra, ERPimage, and ERSP/ITCs plotting options are similar to the ERP plotting options we looked at previously. For spectra, the menu is similar to the ERP's menu, with the difference that the top box lets you specify the frequency range you wish to plot. For ERSPs / ITCs, you can specify a time and frequency range as well as power and ITC limits. 
 
 ### Plotting spectra
 
