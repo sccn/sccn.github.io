@@ -79,7 +79,7 @@ the third a parameter describing the event (for example, the stimulus position).
 
 <table>
 <tr>
-<td><strong>Onset</strong></td>
+<td><strong>Latency</strong></td>
 <td><strong>Type</strong></td>
 <td><strong>Position</strong></td>
 </tr>
@@ -301,7 +301,7 @@ event file might look something like this:
 <tr>
 <td>3</td>
 <td>Correct</td>
-<td>553</td>
+<td>453</td>
 </tr>
 <tr>
 <td>4</td>
@@ -310,8 +310,13 @@ event file might look something like this:
 </tr>
 <tr>
 <td>5</td>
-<td>Wrong</td>
+<td>Correct</td>
 <td>430</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Wrong</td>
+<td>525</td>
 </tr>
 <tr>
 <td>...</td>
