@@ -175,13 +175,13 @@ STUDY = std_makedesign(STUDY, ALLEEG, 1, 'name','STUDY.design 1','delfiles','off
 % plot spectra
 STUDY = pop_specparams(STUDY, 'topofreq',10);
 chanlocs = eeg_mergelocs(ALLEEG.chanlocs); % get all channels from all datasets
-STUDY = std_specplot(STUDY,ALLEEG,'channels', {chanlocs.labels}, 'design', 1, 'ylim', [40 55]);
+STUDY = std_specplot(STUDY,ALLEEG,'channels', {chanlocs.labels}, 'design', 1);
 
 % revert default option
 pop_editoptions( 'option_storedisk', 0);
 ```
 
-A plot similar to the following one will appear. It might be slightly different as the options to remove the artifacts above have been changed.
+A plot similar to the following one will appear. It might be slightly different as the options to remove the artifacts above have been changed. The color scale and the map may also differ, as the figure was made with an earlier EEGLAB version.
 
 ![Screen Shot 2023-02-08 at 8 44 04 PM](https://user-images.githubusercontent.com/1872705/217720016-2b5573d5-5a04-46e3-ab42-ac65e37b9f1b.png)
 
