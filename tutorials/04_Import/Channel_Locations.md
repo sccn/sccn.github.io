@@ -77,7 +77,7 @@ chanlocs = struct('labels', { 'cz' 'c3' 'c4' 'pz' 'p3' 'p4' 'fz' 'f3' 'f4'});
 pop_chanedit( chanlocs );
 ```
 
-Then call <span style="color: brown">Edit → Channel locations</span> and look up channel locations. Press *Plot 2-D* to plot the channel locations. Close the channel editing window (using *Cancel* to discard the entered locations), then proceed to the next section.
+The command first asks whether to look up the channel locations, with the MNI file of the BEM head model selected, as in the window shown above. Press *Ok*: the channel editing window then opens with the nine channels located. Press *Plot 2-D* to plot the channel locations. Close the channel editing window (using *Cancel* to discard the entered locations), then proceed to the next section.
 
 ![Image:Topoplotlookup.gif](/assets/images/Topoplotlookup.gif)
 
