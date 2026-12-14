@@ -547,7 +547,7 @@ First, we plot ERP scalp maps from 0 ms to 500 ms using the [pop_topoplot.m](htt
 %% Plot ERP maps 
 % Every 100 ms from 0 ms to 500 ms [0:100:500]
 % Plot marks showing the locations of the electrodes on the scalp maps.
-pop_topoplot(EEG,1, [0:100:500] , 'ERP scalp topographies',[2:3] ,0, 'electrodes', 'on');
+pop_topoplot(EEG,1, [0:100:500] , 'Topographic plot',[2:3] ,0, 'electrodes', 'on');
 ```
 
 ![](/assets/images/topoplot_history2.png)
