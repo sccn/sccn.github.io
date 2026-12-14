@@ -30,7 +30,7 @@ the observed scalp distribution. In this section of the tutorial, we show how to
 {:toc}
 </details>
 
-Rational for localizing ICA components
+Rationale for localizing ICA components
 ---------
 
 Unfortunately, the problem of finding the locations of more than one
@@ -123,17 +123,17 @@ Dipole fitting with DIPFIT
 
 To fit dipole models to ICA components in an EEGLAB dataset, you must at the very least:
 1. Import channel locations using the <span style="color: brown">Edit → Channel locations</span> menu item.
-2. High pass filter the data using the <span style="color: brown">Tools → Filter the data → Basic FIR filter</span> menu item.
+2. High pass filter the data using the <span style="color: brown">Tools → Filter the data → Basic FIR filter (new, default)</span> menu item.
 3. Run independent component analysis using the <span style="color: brown">Tools → Decompose data by ICA</span> menu item.
-4. Select head model using the <span style="color: brown"> Tools → Locate dipoles using DIPFIT → Head model and settings</span> menu item.
+4. Select head model using the <span style="color: brown"> Tools → Source localization using DIPFIT → Head model and settings</span> menu item.
 
 Refer to the corresponding section of the tutorial for more information on these steps. To illustrate dipole fitting, we will use the tutorial dataset [eeglab_dipole.set](https://sccn.ucsd.edu/eeglab/download/eeglab_dipole.set). This sample dataset contains a channel location file,  pre-computed ICA weights, and head model.
 
-Select menu item <span style="color: brown">File → load existing dataset</span> and select the tutorial file "eeglab_dipoles.set" downloaded above. Then press *Open*.
+Select menu item <span style="color: brown">File → Load existing dataset</span> and select the tutorial file "eeglab_dipole.set" downloaded above. Then press *Open*.
 
-Before running DIPFIT, we must select a head model. Select the EEGLAB menu item <span style="color: brown"> Tools → Locate dipoles using DIPFIT → Head model and settings</span>, as shown below. Press *Ok* to use all defaults. For additional information on this topic, see the [head model selection](/tutorials/09_source/Model_Settings.html) section of the tutorial.
+Before running DIPFIT, we must select a head model. Select the EEGLAB menu item <span style="color: brown"> Tools → Source localization using DIPFIT → Head model and settings</span>, as shown below. Press *Ok* to use all defaults. For additional information on this topic, see the [head model selection](/tutorials/09_source/Model_Settings.html) section of the tutorial.
 
-![400px\|border](/assets/images/dipfitnew3.png)
+![400px\|border](/assets/images/dipfit_settings_default_2026.png)
 
 ### Select components of interest
 
@@ -157,7 +157,7 @@ independent components:
 Below we describe these steps in detail. Note that the grid
 scanning and non-linear optimization may also be performed automatically
 for a group of selected components. This is described later in this
-tutotial.
+tutorial.
 
 ### Initial fitting - Scanning on a coarse-grained grid
 
@@ -167,8 +167,8 @@ the whole brain. The solutions of this grid search are not very accurate
 yet, but they are acceptable as starting locations for the non-linear
 optimization. Starting from these best grid locations will speed up
 finding the final best-fitting solution. To scan dipoles on a coarse grid, select
-the <span style="color: brown">Tools → Locate dipoles using DIPFIT →
-Coarse fit (grid scan)</span> menu item. The window
+the <span style="color: brown">Tools → Source localization using DIPFIT →
+Component dipole coarse fit</span> menu item. The window
 below will pop up:
 
 ![400px\|border](/assets/images/dipfitnew3bis.png)
@@ -200,7 +200,7 @@ compares it with all component topographies.
 ### Plotting dipole locations in 3-D volume
 
 When the process is completed,
-select the <span style="color: brown">Tools → Locate dipoles using DIPFIT → Plot component dipoles</span> menu item to call the GUI below:
+select the <span style="color: brown">Tools → Source localization using DIPFIT → Component dipole plot</span> menu item to call the GUI below:
 
 ![400px\|border](/assets/images/dipfitnew4.png)
 
@@ -228,7 +228,7 @@ residual variance (in percent) are indicated next to their number.
 
 ### Interactive fine-grained fitting
 
-To scan dipoles interactively, call the <span style="color: brown">Tools → Locate dipoles using DIPFIT →Fine fit (iterative)</span> menu item. The
+To scan dipoles interactively, call the <span style="color: brown">Tools → Source localization using DIPFIT → Component dipole fine fit</span> menu item. The
 following window pops up. Enter a component index (here, 5) in the
 *Component to fit* edit box.
 
@@ -262,9 +262,8 @@ using this interface will be lost!
 Select component *3* and press the *Plot map* button to visualize this component. This component, showing a clear left-right symmetric activity, cannot be
 accurately modeled using a single dipole. To fit this component using
 two dipoles constrained to be located symmetrically across the (corpus
-callosum) midline, set both dipole 1 and 2 to 'active' and 'fit' (by
-checking the relevant checkboxes in the GUI). Then press the *Fit
-selected dipole position(s)* button. If fitting fails, enter different
+callosum) midline, check the *fit* checkbox of both dipole 1 and dipole 2. Then press the
+*Fit dipole(s) position & moment* button. If fitting fails, enter different
 starting positions (e.g., \[-10 -68 17\] for first dipole and \[10 -68
 17\] for the second dipole and refit).
 
@@ -281,8 +280,8 @@ of the interactive interface.
 Automated dipole fitting performs the grid search and the non-linear
 fitting on several components without human intervention. To
 find a best-fitting equivalent dipole for component of your choice, select
-the EEGLAB <span style="color: brown">Tools → Locate dipoles using
-DIPFIT → Autofit (coarse fit, fine fit, plot)</span> menu item. Set the *Component indices* to *5*, enter
+the EEGLAB <span style="color: brown">Tools → Source localization using
+DIPFIT → Component dipole autofit</span> menu item. Set the *Component indices* to *5*, enter
 *100* in the *rejection threshold* edit box so the iterative solution is
 computed regardless of the residual variance for the coarse fit, and
 check the *Plot resulting dipoles* checkbox to plot component dipoles at
@@ -303,7 +302,7 @@ in 3-D with the mouse, and plot MRI slices closest to the equivalent dipole as s
 
 ### Advanced visualization of dipole models
 
-Use the <span style="color: brown">Tools → Locate dipoles using DIPFIT → Plot component dipoles</span> menu item and select component numbers 3 and 5 (assuming you performed the fit for both
+Use the <span style="color: brown">Tools → Source localization using DIPFIT → Component dipole plot</span> menu item and select component numbers 3 and 5 (assuming you performed the fit for both
 components 3 and 5 as described above). Select all options as shown below.
 
 ![400px\|border](/assets/images/dipfitnew13.png)
@@ -315,7 +314,7 @@ The following plot pops-up.
 Press the *Plot one* button. You may scroll through the components by
 pressing the *Next/Prev* buttons. Note that the closest MRI slices to
 the dipole being currently plotted are shown. Note also that if you do
-not select the option *Plot closest MRI slices* in the graphic
+not select the option *Plot closest MRI slide* in the graphic
 interface, and then press the *Tight view* button in the dipplot window,
 you will be able to see the closest MRI slices at the location of the
 plotted dipole as shown below. Try moving the 3-D perspective of the
@@ -328,7 +327,7 @@ buttons.
 Note that it is not possible to toggle the dipole "stems" or
 "projection lines" on and off from within the graphic interface. Instead, use the EEGLAB menu item again and unselect the corresponding checkbox.
 
-Finally, again call menu item <span style="color: brown">Tools → Locate dipoles using DIPFIT → Plot component dipoles</span>. Select *Summary mode* and
+Finally, again call menu item <span style="color: brown">Tools → Source localization using DIPFIT → Component dipole plot</span>. Select *Plot summary mode* and
 press *Ok*.
 
 ![Image:Dipole_summary.gif](/assets/images/Dipole_summary.gif)
@@ -336,7 +335,7 @@ press *Ok*.
 For comparison, using the spherical model, the location of the dipoles
 would have been as shown in the following picture (to obtain this picture, select the spherical head model and redo dipole fitting). Notice the similarity
 of the Talairach coordinates for the two models. Notice also that the
-BEM model does not overestimate dipole depth compare to the spherical
+BEM model does not overestimate dipole depth compared to the spherical
 model (which is usually the case when the BEM model mesh is too coarse).
 The MRI used to plot the spherical result is the average MNI brain (over
 about 150 subjects), whereas the MRI used to plot the BEM is the average
@@ -354,11 +353,13 @@ eLoreta using DIPFIT
 DIPFIT also allows computing eLoreta solutions for ICA components. Model settings and coregistration with head model are
 the same for eLoreta as for dipole source localization. 
 
-If you have not done so already, load the [eeglab_dipole.set](https://sccn.ucsd.edu/eeglab/download/eeglab_dipole.set) tutorial dataset in EEGLAB. Select menu item <span style="color: brown">File → load existing dataset</span> and select the tutorial file "eeglab_dipoles.set" downloaded above. Then press *Open*.
+If you have not done so already, load the [eeglab_dipole.set](https://sccn.ucsd.edu/eeglab/download/eeglab_dipole.set) tutorial dataset in EEGLAB. Select menu item <span style="color: brown">File → Load existing dataset</span> and select the tutorial file "eeglab_dipole.set" downloaded above. Then press *Open*.
 
-eLoreta source
-localization may be performed using the <span style="color: brown">File
-→Locate component using eLoreta</span> menu item. Enter component *5* and press *Ok*.
+eLoreta source localization takes two steps, and it requires the template boundary element model (MNI), which is the head model selected above.
+
+First, compute the Leadfield matrix using the <span style="color: brown">Tools → Source localization using DIPFIT → Distributed source Leadfield matrix</span> menu item. Keep the default source model (*Volumetric source model: LORETA-KEY*) and press *Ok*. Without this step, the next one stops with an error asking you to compute the Leadfield matrix first.
+
+Then select the <span style="color: brown">Tools → Source localization using DIPFIT → Distributed source component modelling</span> menu item. Enter component *5* and press *Ok*.
 
 ![](/assets/images/loreta1.png)
 
@@ -376,10 +377,10 @@ DIPFIT structures and functions
 --------
 
 Like other EEGLAB functions, DIPFIT functions are standalone and may
-also be called from the command line. Note that whenever you call some of the
-DIPFIT menu items from EEGLAB, a text command is stored in the EEGLAB history
-as for any other EEGLAB menu item. The two DIPFIT menu items that generate an EEGLAB history command that can be re-used in batch
-scripts are <span style="color: brown">Tools → Locate dipoles using DIPFIT → Autofit</span> and <span style="color: brown">Tools → Locate dipoles using DIPFIT → Head model and settings</span>. Type *eegh* on the MATLAB command line to
+also be called from the command line. Note that whenever you call a
+DIPFIT menu item from EEGLAB, a text command is stored in the EEGLAB history
+as for any other EEGLAB menu item. The only exception is the interactive fine fit (<span style="color: brown">Tools → Source localization using DIPFIT → Component dipole fine fit</span>), whose result depends on what you do in the window. In batch
+scripts, use the commands of <span style="color: brown">Tools → Source localization using DIPFIT → Head model and settings</span> and <span style="color: brown">Tools → Source localization using DIPFIT → Component dipole autofit</span> instead. Type *eegh* on the MATLAB command line to
 view the command history. 
 
 DIPFIT creates a *EEG.dipfit* sub-structure within the main *EEG*
@@ -390,7 +391,7 @@ dataset structure. This structure has several fields:
 > | EEG.dipfit.hdmfile         | Model file name. Contains information about the geometry and the conductivity of the head. This is a standard MATLAB file and may be edited as such.                                                               |
 > | EEG.dipfit.mrifile         | Contains the MRI file used for plotting dipole locations.                                                                                                                                                                                                                                               |
 > | EEG.dipfit.chanfile        | Contains the template channel location file associated with the current head model. This is used for electrode co-registration.                                                                                                                                                                         |
-> | EEG.dipfit.coordformat     | Contains the coordinate format in the model and MRI structure. This is "spherical" for the spherical model or "MNI" for the BEM model. MNI means that the coordinates will be rotated by 45 degree                                                                                                                                                                          |
+> | EEG.dipfit.coordformat     | Contains the coordinate format in the model and MRI structure. This is "spherical" for the spherical model or "MNI" for the BEM model.                                                                                                                                                                          |
 > | EEG.dipfit.coord_transform | Contains the Talairach transformation matrix to align the user dataset channel location structure (*EEG.chanlocs*) with the selected head model. This is a length-9 vector *\[shiftx shifty shiftz pitch roll yaw scalex scaley scalez\]*. Type *\>\> help traditionaldipfit* in MATLAB for more information. |
 > | EEG.dipfit.chansel         | Array of selected channel indices to fit (for instance, ECG or EYE channels might be excluded).                                                                                                                                                                                                          |
 > | EEG.dipfit.model           | A structure array containing dipole information.                                                                                                                                                                                                                                                        |

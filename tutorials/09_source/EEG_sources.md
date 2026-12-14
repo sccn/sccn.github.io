@@ -38,7 +38,7 @@ EEG = pop_loadset(fullfile(eeglabp, 'sample_data', 'eeglab_data_epochs_ica.set')
 
 % Find the 100-ms latency data frame
 latency = 0.100;
-pt100 = round((latency-EEG.xmin)*EEG.srate);
+pt100 = round((latency-EEG.xmin)*EEG.srate)+1; % the first data frame is at EEG.xmin
 
 % Find the best-fitting dipole for the ERP scalp map at this timepoint
 erp = mean(EEG.data(:,:,:), 3);
@@ -83,8 +83,8 @@ perform source modeling using FieldTrip applied to data in an EEGLAB
 dataset.
 
 Implementation: First, use DIPFIT to align the electrode
-locations with a head model of choice (menu item <span style="color: brown">Tools → Locate
-dipoles using DIPFIT → Head model and settings</span>, described in the
+locations with a head model of choice (menu item <span style="color: brown">Tools → Source
+localization using DIPFIT → Head model and settings</span>, described in the
 [head model settings](/tutorials/09_source/Model_Settings.html) tutorial; to use an individual MRI, see the
 [custom head model](/tutorials/09_source/Custom_head_model.html) tutorial). The resulting DIPFIT
 information may then be used to perform source localization in
@@ -97,7 +97,7 @@ grid (for example, for use with eLoreta).
 
 ``` matlab
 %% First load a dataset in EEGLAB.
-% Then use EEGLAB menu item <em>Tools > Locate dipoles using DIPFIT > Head model and settings</em>
+% Then use EEGLAB menu item Tools > Source localization using DIPFIT > Head model and settings
 % to align electrode locations to a head model of choice
 % The eeglab/fieldtrip code is shown below:
 
@@ -320,7 +320,6 @@ Relevant FieldTrip tutorials
 -   [Minimum norm
     estimates](http://www.fieldtriptoolbox.org/tutorial/minimumnormestimate/)
     for MEG, but can be adapted for EEG
--  [Previous tutorial version of DIPFIT](https://sccn.ucsd.edu/eeglab/dipfittut/dipfit.htmlold)
 
 This section was written by Arnaud Delorme with contributions and
 feedback from Robert Oostenveld and Scott Makeig.
