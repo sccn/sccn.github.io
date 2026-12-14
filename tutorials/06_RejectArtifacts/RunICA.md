@@ -52,20 +52,20 @@ calls the function [pop_runica.m](http://sccn.ucsd.edu/eeglab/locatefile.php?fil
 simply press *Ok*.
 
 
-![](/assets/images/Runica.gif)
+![](/assets/images/runica_window_2026.png)
 
 
 
-We detail each entry of this GUI in detail below.
+We describe each entry of this window below. The checkbox *Reorder components by variance*, checked by default, sorts the components so that those accounting for the most data variance come first.
 
 ### Which ICA Algorithm?
 
 EEGLAB allows users to try
-different ICA decomposition algorithms.  Infomax ICA using [runica.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=runica.m), Jader algorithm using [jader.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=jader.m), and the SOBI algorithm using the [sobi.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=sobi.m) are all part of the default EEGLAB distribution. Other options available in the dropdown list of algorithms are a modified version of SOBI for data epochs ([acsobiro.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=acsobiro.m)), and [binica.m](https://github.com/sccn/binica) which is a compiled C-version of Infomax (as opposed to the MATLAB [runica.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=runica.m) version).
+different ICA decomposition algorithms.  Infomax ICA using [runica.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=runica.m), Jader algorithm using [jader.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=jader.m), and the SOBI algorithm using the [sobi.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=sobi.m) are all part of the default EEGLAB distribution. Other options available in the list of algorithms are a modified version of SOBI for data epochs ([acsobiro.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=acsobiro.m)), and [binica.m](https://github.com/sccn/binica) which is a compiled C-version of Infomax (as opposed to the MATLAB [runica.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=runica.m) version).
 
-To use the FastICA algorithm, one must install the [FastICA toolbox](http://www.cis.hut.fi/projects/ica/fastica/) and include it in the MATLAB path. You may also install the [ICALAB](http://bsp.teithe.gr/members/downloads/ICALABSignal.html) distribution, which contains other algorithms, or install the [Picard](https://github.com/pierreablin/picard) EEGLAB plugin, a version of Infomax implementing Newton optimization. ICA algorithms installed with these tools will automatically appear in the dropdown list of available ICA algorithms  in the previous section's graphic interface.
+To use the FastICA algorithm, one must install the [FastICA toolbox](http://www.cis.hut.fi/projects/ica/fastica/) and include it in the MATLAB path. You may also install the [ICALAB](http://web.archive.org/web/20191229160146/http://bsp.teithe.gr:80/members/downloads/ICALABSignal.html) distribution, which contains other algorithms, or install the [Picard](https://github.com/mind-inria/picard) EEGLAB plugin, a version of Infomax implementing Newton optimization. ICA algorithms installed with these tools will automatically appear in the list of available ICA algorithms in the previous section's graphic interface.
 
-You may install the [Amica](https://github.com/japalmer29/amica) and [postAmicaUtility](https://github.com/sccn/postAmicaUtility) plugins to use Amica in EEGLAB. By contrast with other ICA algorithms, Amica does not use the standard ICA interface and creates its own sets of menus.
+You may install the [Amica](https://github.com/sccn/amica) and [postAmicaUtility](https://github.com/sccn/postAmicaUtility) plugins to use Amica in EEGLAB. Once the Amica plugin is installed, AMICA appears in the list of algorithms of the standard ICA interface. The plugin also creates its own set of menus.
 
 Refer to the [ICA concept guide](/tutorials/ConceptsGuide/ICA_background.html#note-on-ica-algorithms) for further information on 
 the different ICA algorithms.
@@ -96,30 +96,30 @@ types.
 
 Running *runica.m* produces the following text on the MATLAB command line:
 
-        Input data size [32,30720] = 32 channels, 30720 frames.
-        Finding 32 ICA components using logistic ICA.
-        Initial learning rate will be 0.001, block size 36.
-        Learning rate will be multiplied by 0.9 whenever angledelta >= 60 deg.
+        Input data size [32,30504] = 32 channels, 30504 frames/nFinding 32 ICA components using extended ICA.
+        Kurtosis will be calculated initially every 1 blocks using 6000 data points.
+        Decomposing 29 frames per ICA weight ((1024)^2 = 30504 weights, Initial learning rate will be 0.001, block size 52.
+        Learning rate will be multiplied by 0.98 whenever angledelta >= 60 deg.
+        More than 32 channels: default stopping weight change 1E-7
         Training will end when wchange < 1e-06 or after 512 steps.
         Online bias adjustment will be used.
         Removing mean of each channel ...
-        Final training data range: -145.3 to 309.344
+        Final training data range: -364.419 to 538.23
         Computing the sphering matrix...
         Starting weights are the identity matrix ...
         Sphering the data ...
-        Beginning ICA training ...
-        step 1 - lrate 0.001000, wchange 1.105647
-        step 2 - lrate 0.001000, wchange 0.670896
-        step 3 - lrate 0.001000, wchange 0.385967, angledelta 66.5 deg
-        step 4 - lrate 0.000900, wchange 0.352572, angledelta 92.0 deg
-        step 5 - lrate 0.000810, wchange 0.253948, angledelta 95.8 deg
-        step 6 - lrate 0.000729, wchange 0.239778, angledelta 96.8 deg
+        Beginning ICA training ... first training step may be slow ...
+        step 1 - lrate 0.001000, wchange 13.95043134, angledelta  0.0 deg
+        step 2 - lrate 0.001000, wchange 0.48953325, angledelta  0.0 deg
+        step 3 - lrate 0.001000, wchange 0.33645911, angledelta 72.9 deg
+        step 4 - lrate 0.000980, wchange 0.25059618, angledelta 72.7 deg
+        step 5 - lrate 0.000960, wchange 0.18875180, angledelta 79.0 deg
+        step 6 - lrate 0.000941, wchange 0.14347332, angledelta 90.5 deg
         ...
-        step 55 - lrate 0.000005, wchange 0.000001, angledelta 65.4 deg
-        step 56 - lrate 0.000004, wchange 0.000001, angledelta 63.1 deg
-        Inverting negative activations: 1 -2 -3 4 -5 6 7 8 9 10 -11 -12 -13 -14 -15 -16 17 -18 -19 -20 -21 -22 -23 24 -25 -26 -27 -28 -29 -30 31 -32
+        step 277 - lrate 0.000004, wchange 0.00000107, angledelta 96.8 deg
+        step 278 - lrate 0.000004, wchange 0.00000078, angledelta 92.4 deg
         Sorting components in descending order of mean projected variance ...
-        1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32
+        Scaling components to RMS microvolt
 
 
 Note: The Infomax algorithm implemented in *runica.m* can only select for components with
@@ -138,9 +138,9 @@ high-density array data.
 *Important note:* Run twice on the same data, ICA decompositions under
 *runica.m* will differ slightly. That is, the ordering, scalp
 topography, and activity time courses of best-matching components may
-appear slightly different. This is because ICA decomposition starts with
-a random weight matrix (and randomly shuffles the data order in each
-training step), so the convergence is slightly different every time. Is
+appear slightly different. This is because ICA decomposition randomly
+shuffles the data order in each training step (the starting weight matrix
+is always the identity matrix), so the convergence is slightly different every time. Is
 this a problem? At the least, the decomposition features that do not
 remain stable across decompositions of the same data should not be
 interpreted except as irresolvable ICA uncertainty. The [RELICA](https://github.com/sccn/relica) plugin
@@ -225,7 +225,7 @@ artifact component.
 
 To study component properties and label components for rejection (i.e.,
 to identify components to subtract from the data), select
-<span style="color: brown"> Tools → Inspect/label components by maps</span>. 
+<span style="color: brown"> Tools → Inspect/label components by map</span>. 
 
 The difference between the resulting figure(s) and the
 previous 2-D scalp map plots is that one can here plot each component's properties by clicking on the rectangular button above each
@@ -281,7 +281,7 @@ and above), as shown below.
 
 Artifactual components often encountered (but not present in this
 decomposition) are single-channel (channel-pop) artifacts in which a
-single channel goes 'off,' or line-noise artifacts such as 23. 
+single channel goes 'off,' or line-noise artifacts such as 24. 
 The ERP
 image plot below shows that it picked up some line noise at 60 Hz,
 especially in trials 65 and on.
@@ -290,7 +290,7 @@ especially in trials 65 and on.
 
 Many other components appear to be brain-related. A different section of the tutorial deals with using [ICA component for brain source localization](/tutorials/09_source/DIPFIT.html).
 What if a component looks to be "half artifact, half brain-related"?
-In this case, we may ignore component 23, or may try running ICA decomposition again
+In this case, we may ignore component 24, or may try running ICA decomposition again
 on a cleaner data subset or using other ICA training parameters. 
 
 As a rule of thumb, we have learned that removing artifactual data regions
@@ -328,20 +328,20 @@ ICA decompositions are notably higher quality (less ambiguous components) when t
 2.  Filter the data at 1Hz or 2Hz to obtain dataset 2
 3.  Run ICA on dataset 2
 4.  Apply the resulting ICA weights to dataset 1. To copy ICA weights and sphere information from
-    dataset 1 to 2: First, call the <span style="color: brown">Edit → Dataset info</span> menu item for dataset 1. Then enter *ALLEEG(2).icaweights* in the *ICA weight array ...* edit box, *ALLEEG(2).icasphere* in the *ICA sphere array ...* edit box, and press *Ok*.
+    dataset 2 to dataset 1: First, call the <span style="color: brown">Edit → Dataset info</span> menu item for dataset 1. Then enter *ALLEEG(2).icaweights* in the *ICA weight array ...* edit box, *ALLEEG(2).icasphere* in the *ICA sphere array ...* edit box, and press *Ok*.
 
 ICA components can be considered as spatial filters, and it is perfectly valid to use these spatial filters on the original unfiltered data. The only limitation is that since strong artifacts affect low-frequency bands filtered out before using ICA, they may not be removed by ICA. In practice, we have never found this to be a problem because artifactual processes that contaminate the data below 2 Hz also tend to contaminate the data above 2 Hz.
 
 What to do with a low-quality ICA decomposition
 ---------------------------------------
 
-With a low-quality ICA decomposition, you can try filtering the data as indicated in the previous section. Another strategy is to clean the data aggreesively of artifacts before running ICA as explained below:
+With a low-quality ICA decomposition, you can try filtering the data as indicated in the previous section. Another strategy is to clean the data aggressively of artifacts before running ICA as explained below:
 
 1.  Start with an unfiltered (or minimally filtered) dataset (dataset 1)
 2.  Aggressively clean dataset either manually or using the automated tools provided in EEGLAB to obtain dataset 2
 3.  Run ICA on dataset 2
 4.  Apply the resulting ICA weights to dataset 1. To copy ICA weights and sphere information from
-    dataset 1 to 2: First, call the <span style="color: brown">Edit → Dataset info</span> menu item for dataset 1. Then enter *ALLEEG(2).icaweights* in the *ICA weight array ...* edit box, *ALLEEG(2).icasphere* in the *ICA sphere array ...* edit box, and press *Ok*.
+    dataset 2 to dataset 1: First, call the <span style="color: brown">Edit → Dataset info</span> menu item for dataset 1. Then enter *ALLEEG(2).icaweights* in the *ICA weight array ...* edit box, *ALLEEG(2).icasphere* in the *ICA sphere array ...* edit box, and press *Ok*.
 
 As mentioned previously, ICA components can be considered as spatial filters, and it is perfectly valid to use these spatial filters on the original unfiltered data. One limitation of this approach is that the quality of ICA decompositions depends on the quantity of EEG data provided as input. Reducing the amount of data could decrease the overall quality of an ICA decomposition.
 
@@ -425,7 +425,7 @@ different datasets, we recommend using the same ICA decomposition for all condit
 is similar statistically. Longer epochs are preferable because they yield more data for
 ICA (assuming stationarity holds.) 
 
-However, if you are epoching before ICA,you don’t want to give ICA overlapping epochs since it will duplicate some data skewing the statistical model. For example, the pre-stimulus baseline portion of
+However, if you are epoching before ICA, you don’t want to give ICA overlapping epochs since it will duplicate some data skewing the statistical model. For example, the pre-stimulus baseline portion of
 an epoch time-locked to a target stimulus may contain some portion of an
 epoch time-locked to a preceding nontarget stimulus event. Infomax ICA
 performed by [pop_runica.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_runica.m)
@@ -438,13 +438,13 @@ time should not be after the start time of the next epoch.
 
 Re-referencing the data after ICA
 ---------------------------------------
-In general, re-referencing is best performed before running ICA and then left unchanged afterward. ICA learns a spatial unmixing model that is specific to the reference used during training. Changing the reference after decomposition applies a linear transform to the channel data that is inconsistent with the learned unmixing matrix. Althought the transformation is also applied to the ICA decomposition, the ICA activations may no longer strictly represent independent sources. In practice, this can degrade component interpretability and may introduce numerical issues, especially when the new reference reduces data rank, as occurs with average reference. For these reasons, EEGLAB will warn you against re-referencing after ICA. If a different reference is required for downstream analysis, the recommended approach is to apply that reference before ICA and recompute the decomposition so that the weights remain valid for the transformed data.
+In general, re-referencing is best performed before running ICA and then left unchanged afterward. ICA learns a spatial unmixing model that is specific to the reference used during training. Changing the reference after decomposition applies a linear transform to the channel data that is inconsistent with the learned unmixing matrix. Although the transformation is also applied to the ICA decomposition, the ICA activations may no longer strictly represent independent sources. In practice, this can degrade component interpretability and may introduce numerical issues, especially when the new reference reduces data rank, as occurs with average reference. For these reasons, EEGLAB will warn you against re-referencing after ICA. If a different reference is required for downstream analysis, the recommended approach is to apply that reference before ICA and recompute the decomposition so that the weights remain valid for the transformed data.
 
 Automated detection of artifactual ICA components
 ==========================
 
 The <a href="https://github.com/sccn/ICLabel">ICLabel</a>  plugin of Luca Pion-Tonachini is an EEGLAB plugin installed by default with EEGLAB, which provides an estimation of the type of each
-of the independent components (brain, eye, muscle, line noise, etc.). The ICLabel project's goal was to develop an EEG IC classifier that is reliable and accurate enough to use in large-scale studies. The current classifier implementation is trained on thousands of manually labeled ICs and hundreds of thousands of unlabeled ICs. More information may be found in the <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6592775/">ICLabel reference article</a>. The <a href="http://labeling.ucsd.edu/tutorial/about">ICLabel website</a>  also allows you to train to recognize components and compare your performance with experts. Note that ICLabel is one of many such EEGLAB plugins that can automatically find artifactual ICA components. Other plugins or toolboxes worth checking for automatically labeling ICA components are MARA, FASTER, SASICA, ADUST, and IC_MARK. 
+of the independent components (brain, eye, muscle, line noise, etc.). The ICLabel project's goal was to develop an EEG IC classifier that is reliable and accurate enough to use in large-scale studies. The current classifier implementation is trained on thousands of manually labeled ICs and hundreds of thousands of unlabeled ICs. More information may be found in the <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6592775/">ICLabel reference article</a>. The <a href="http://labeling.ucsd.edu/tutorial/about">ICLabel website</a>  also allows you to train to recognize components and compare your performance with experts. Note that ICLabel is one of many such EEGLAB plugins that can automatically find artifactual ICA components. Other plugins or toolboxes worth checking for automatically labeling ICA components are MARA, FASTER, SASICA, ADJUST, and IC_MARK. 
 
 Once you have run ICA, select menu item <span style="color: brown">Tools → Classify components using ICLabel → Label components</span>. Simply select the default and press OK.
 
@@ -459,7 +459,7 @@ window with an expanded set of component property measures, as well as
 the estimated probabilities of each component being of each type.
 IC components will be plotted along with the category they most likely belong to and the likelihood of belonging to that category. Press *Ok* when done.
 
-Note that the probability that a component belongs to a given category is also available on the MATLAB command line. There are six categories of components <i>Brain</i>, <i>Muscle</i>, <i>Eye</i>, <i>Heart</i>, <i>Line Noise</i>, <i>Channel Noise</i>, and <i>Other</i>. By typing the following command on the MATLAB prompt, you can see the probability for each of the first ten components (rows) to belong to one of the component categories (columns):
+Note that the probability that a component belongs to a given category is also available on the MATLAB command line. There are seven categories of components <i>Brain</i>, <i>Muscle</i>, <i>Eye</i>, <i>Heart</i>, <i>Line Noise</i>, <i>Channel Noise</i>, and <i>Other</i>. By typing the following command on the MATLAB prompt, you can see the probability for each of the first ten components (rows) to belong to one of the component categories (columns):
 
 ``` matlab
 >>  round(EEG.etc.ic_classification.ICLabel.classifications(1:10,:)*100)
@@ -480,7 +480,7 @@ ans =
     23     0     0     0    21     0    56
 ```
 
-Then you may select menu item <span style="color: brown">Tools → Classify components using ICLabel → Flag components as artifacts</span>. The default is to label those components which have more than 90% probability of being in the muscle or eye artifacts (eye blinks and eye movements) category. When components are flagged using this function, the button will appear red in the interface for rejecting components manually (<span style="color: brown">Tools → Reject using ICA → Reject components by map</span>), so may edit which components have been flagged as artifacts.
+Then you may select menu item <span style="color: brown">Tools → Classify components using ICLabel → Flag components as artifacts</span>. The default is to label those components which have more than 90% probability of being in the muscle or eye artifacts (eye blinks and eye movements) category. When components are flagged using this function, the button will appear red in the interface for rejecting components manually (<span style="color: brown">Tools → Inspect/label components by map</span>), so you may edit which components have been flagged as artifacts.
 
 ![](/assets/images/iclabel3.png)
 
@@ -489,16 +489,16 @@ Subtracting ICA components from data
 
 Typically we do not subtract whole independent
 component processes from our datasets because we study
-individual component (rather than summed scalp channel) activities. Also, even you are only interested in removing ICA components, at the STUDY level (group analysis level), components you have flagged as artifacts, either manually or using an automated method, may be automatically subtracted from the data. Therefore, there is no need to physically remove/subtract components from the EEG data.
+individual component (rather than summed scalp channel) activities. Also, even if you are only interested in removing ICA components, at the STUDY level (group analysis level), components you have flagged as artifacts, either manually or using an automated method, may be automatically subtracted from the data. Therefore, there is no need to physically remove/subtract components from the EEG data.
 
 However, if we want to remove components, we use the 
-<span style="color: brown">Tools → Remove components</span> menu item, which calls the 
+<span style="color: brown">Tools → Remove components from data</span> menu item, which calls the 
 [pop_subcomp.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_subcomp.m)
  function. 
  
 The component numbers included by
 default in the resulting window (below) are those marked for rejection
-in the previous <span style="color: brown">Tools → Reject using ICA → Reject components by map</span> 
+in the previous <span style="color: brown">Tools → Inspect/label components by map</span> 
 component rejection window (using the *<span style="color: green">Accept</span> or <span style="color: red">Reject</span>*
 buttons). 
 
@@ -512,12 +512,12 @@ Enter the component numbers you wish to reject (in this case, we will leave comp
 
 ![](/assets/images/pop_selectcomp22.png)
 
-Click on *Plot single trial* pushbutton. This shows (below) the data before (in black) and after
+Click on the *Plot single trials* pushbutton. This shows (below) the data before (in black) and after
 (in red) component(s) subtraction. We can clearly see how well ICA has removed the blink artifact.
 
 ![](/assets/images/pop_selectcomp23.png)
 
-In case you are removing ICA component in data epochs, you may click on
+In case you are removing ICA components in data epochs, you may click on
 *Plot ERPs* pushbutton -- it is possible
 to run ICA, extract epochs, and then remove ICA components. We have used continuous data for this tutorial, so
 we cannot plot ERPs. If we had extracted ERPs, we would obtain a plot similar

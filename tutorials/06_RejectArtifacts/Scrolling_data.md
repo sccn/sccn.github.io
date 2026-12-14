@@ -24,7 +24,7 @@ Scrolling data
 To scroll through the channel data of the current dataset, select
 <span style="color: brown">Plot → Channel data (scroll)</span>. This pops up
 the [eegplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eegplot.m)
-the scrolling data display window below.
+scrolling data display window below.
 
 Note that this sample data file contains as-if-continuous EEG data. To
 reduce (your) download time, this "pseudo-continuous" EEG dataset was
@@ -100,7 +100,7 @@ To zoom in on a particular area of a data window, select
 item <span style="color: brown">Settings → Zoom off/on → Zoom on</span>. Using your mouse, drag a rectangle around an area of the data to zoom
 in on it. The scrolling window may now look similar to the one below.
 Click the right button on the mouse to zoom out again. Use menu item
-<span style="color: brown">Setting → Zoom off/on → Zoom off</span> to turn
+<span style="color: brown">Settings → Zoom off/on → Zoom off</span> to turn
 off the zoom option.
 
 
@@ -134,18 +134,15 @@ This allows re-inspection of the data portions marked for rejection in
 two or more passes, e.g., after the user has developed a more consistent
 rejection strategy or threshold. 
 
-![](/assets/images/Iii1eegplot2.jpg)
+![](/assets/images/scroll_marked_2026.png)
 
 After marking some portions of the data for
-rejection, press *REJECT* and a new data set will be created with the
-rejected data omitted. A new dataset will be created with the marked
-regions removed. 
-
+rejection, press *REJECT*. A window pops up to name the new dataset.
 Click *Ok* to create the new dataset with the marked data
 portions removed.
 
-EEGLAB adjust the *EEG.event* structure
-fields and insert *boundary* events where data has been rejected,
+EEGLAB adjusts the *EEG.event* structure
+fields and inserts *boundary* events where data has been rejected,
 with a duration field holding the duration of the data portion that was
 rejected. EEGLAB will also link these events in a backup copy of the experiment
 event record contained in the *EEG.urevent* structure. Rejection
@@ -153,7 +150,7 @@ boundary events ensure that subsequent epoch selections do not cross
 non-contiguous rejection boundaries. Thus, rejection on continuous data
 must be performed 'before' separating it into data epochs. To plot the data with the *boundary* event use menu item <span style="color: brown">Plot → Channel data (scroll)</span> on the new dataset as shown below (the thick red event mark is a boundary event).
 
-![](/assets/images/Iii1eegplot1.jpg)
+![](/assets/images/scroll_boundary_2026.png)
 
 We only performed this rejection for illustrative purposes.
 You may restart EEGLAB or switch back to the original dataset by selecting the main window menu item
@@ -167,16 +164,16 @@ One strategy to reject bad portions of data is to stack the data using the *Stac
 
 ### Rejecting bad portions of data surrounding events
 
-There might be cases where one might want to reject portions of data surrounding events of interest. For example, TMS pulses often saturate EEG amplifiers, and the data needing to be removed around these events. If this is the case, use the <span style="color: brown">Edit → Select data using events</span> menu item. Assuming your data contains events of the "TMS_pulse" *type* the option below will remove 2 seconds of data surrounding these events.
+There might be cases where one might want to reject portions of data surrounding events of interest. For example, TMS pulses often saturate EEG amplifiers, and the data around these events needs to be removed. If this is the case, use the <span style="color: brown">Edit → Select data using events</span> menu item. Assuming your data contains events of the "TMS_pulse" *type* the option below will remove 2 seconds of data surrounding these events.
 
 ![Image:rm_event_tms_pulse.png](/assets/images/rm_event_tms_pulse.png)
 
-### Interpolating a single bad channel
+### Interpolating a bad channel over a short time range
 
-No function or GUI is available for interpolating a single bad channel. However, you can run the simple script below after adjusting the electrode(s) and time range of interest.
+When a channel is bad for a short period only, you may interpolate it over that period instead of removing the data. Use menu item <span style="color: brown">Tools → Interpolate electrodes</span>, select the channel, and enter the period in the *Time range [min max] (s)* edit box. You can also run the simple script below after adjusting the electrode(s) and time range (in seconds) of interest.
 
 ```matlab
-EEGOUT = eeg_interp(EEG, {'Cz'}, 'spherical', [12.3 12.85]);
+EEG = eeg_interp(EEG, {'Cz'}, 'spherical', [12.3 12.85]);
 
 % Then store the dataset
 EEG = eeg_checkset(EEG);
