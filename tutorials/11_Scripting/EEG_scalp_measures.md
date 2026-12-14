@@ -36,7 +36,7 @@ eeglab; close; % add path
 eeglabp = fileparts(which('eeglab.m'));
 EEG = pop_loadset(fullfile(eeglabp, 'sample_data', 'eeglab_data_epochs_ica.set'));
 for elec = 1:EEG.nbchan
-    [ersp,itc,powbase,times,freqs,erspboot,itcboot] = pop_newtimef(EEG, …
+    [ersp,itc,powbase,times,freqs,erspboot,itcboot] = pop_newtimef(EEG, ...
     1, elec, [EEG.xmin EEG.xmax]*1000, [3 0.5], 'maxfreq', 50, 'padratio', 16, ...
     'plotphase', 'off', 'timesout', 60, 'alpha', .05, 'plotersp','off', 'plotitc','off');
     if elec == 1  % create empty arrays if first electrode
@@ -58,7 +58,7 @@ for elec = 1:EEG.nbchan
 end;
 % Plot a tftopo() figure summarizing all the time/frequency transforms
 figure;
-tftopo(allersp,alltimes(:,:,1),allfreqs(:,:,1),'mode','ave','limits', …
+tftopo(allersp,alltimes(:,:,1),allfreqs(:,:,1),'mode','ave','limits', ...
 [nan nan nan 35 -1.5 1.5],'signifs', allerspboot, 'sigthresh', [6], 'timefreqs', ...
 [400 8; 350 14; 500 24; 1050 11], 'chanlocs', EEG.chanlocs);
 ```
@@ -87,7 +87,7 @@ figure; metaplottopo( EEG.data, 'plotfunc', 'newtimef', 'chanlocs', EEG.chanlocs
                    {EEG.pnts, [EEG.xmin EEG.xmax]*1000, EEG.srate, [0], 'plotitc', 'off', 'ntimesout', 50, 'padratio', 1});
 ```
 
-![](/assets/images/Newtimeftopo.png)
+![](/assets/images/NewtimefTopo.png)
 
 ### Plot ERP image
 
@@ -102,7 +102,7 @@ figure; metaplottopo( EEG.data, 'plotfunc', 'erpimage', 'chanlocs', EEG.chanlocs
          { eeg_getepochevent( EEG, {'rt'},[],'latency') linspace(EEG.xmin*1000, EEG.xmax*1000, EEG.pnts) '' 10 0 });
 ```
 
-![](/assets/images/Erpimagetopo.png)
+![](/assets/images/ERPimageTopo.png)
 
 Creating scalp topography animations
 ------------------
@@ -124,7 +124,7 @@ EEG = pop_loadset(fullfile(eeglabp, 'sample_data', 'eeglab_data_epochs_ica.set')
 % Above, convert latencies in ms to data point indices
 pnts1 = round(eeg_lat2point(-100/1000, 1, EEG.srate, [EEG.xmin EEG.xmax]));
 pnts2 = round(eeg_lat2point( 600/1000, 1, EEG.srate, [EEG.xmin EEG.xmax]));
-scalpERP = mean(EEG.data(:,pnts1:pnts2),3);
+scalpERP = mean(EEG.data(:,pnts1:pnts2,:),3);
 
 % Smooth data
 for iChan = 1:size(scalpERP,1)
@@ -191,7 +191,7 @@ example, type:
 vidObj = VideoWriter('erpmovietopoplot.mp4', 'MPEG-4');
 open(vidObj);
 counter = 0;
-for latency = -100:10:600 %-100 ms to 1000 ms with 10 time steps
+for latency = -100:10:600 % -100 ms to 600 ms in steps of 10 ms
     figure; pop_topoplot(EEG,1,latency, 'My movie', [] ,'electrodes', 'off'); % plot'
     currFrame = getframe(gcf);
     writeVideo(vidObj,currFrame);

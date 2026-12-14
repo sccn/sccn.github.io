@@ -1,7 +1,7 @@
 ---
 layout: default
 title: f. BIDS pipeline
-long_title: e. BIDS pipeline
+long_title: f. BIDS pipeline
 parent: 11. Write scripts
 grand_parent: Tutorials 
 ---
@@ -25,7 +25,7 @@ Here we demonstrate how to import EEG-BIDS data into EEGLAB and use the [EEGLAB 
 
 ## EEG-BIDS 
 
-The data in this tutorial are organized according to the [EEG BIDS format](https://github.com/bids-standard/bids-specification/blob/master/src/04-modality-specific-files/03-electroencephalography.md). You can read more on the specificities of the EEG-BIDS format [here](https://www.nature.com/articles/s41597-019-0104-8). EEGLAB has a dedicated plugin called [EEG-BIDS](https://github.com/sccn/EEG-BIDS) to export and import BIDS datasets. This plugin is available  using the EEGLAB plugin manager and must be installed before running the scripts in this tutorial. It is worthwhile spending some time looking at how the files are organized in this BIDS example, as we will follow this convention throughout.
+The data in this tutorial are organized according to the [EEG BIDS format](https://bids-specification.readthedocs.io/en/stable/modality-specific-files/electroencephalography.html). You can read more on the specificities of the EEG-BIDS format [here](https://www.nature.com/articles/s41597-019-0104-8). EEGLAB has a dedicated plugin called [EEG-BIDS](https://github.com/sccn/EEG-BIDS) to export and import BIDS datasets. This plugin is available  using the EEGLAB plugin manager and must be installed before running the scripts in this tutorial. It is worthwhile spending some time looking at how the files are organized in this BIDS example, as we will follow this convention throughout.
 
 To know more about the integration of BIDS into EEGLAB, you can also visit the [bids-matlab-io](https://github.com/sccn/EEG-BIDS/wiki) EEGLAB plugin documentation. 
 
@@ -98,7 +98,7 @@ If 'bidsevent' is 'on' then events will be imported from the BIDS .tsv event fil
     'studyName','Face_detection');
 
 ALLEEG = pop_select( ALLEEG, 'nochannel',{'EEG061','EEG062','EEG063','EEG064'}); % remove EKG and EOG
-EEG=pop_chanedit(EEG, 'eval','chans = pop_chancenter( chans, [],[]);'); % center channels
+ALLEEG = pop_chanedit(ALLEEG, 'eval','chans = pop_chancenter( chans, [],[]);'); % center channels of all datasets
 
 CURRENTSTUDY = 1; EEG = ALLEEG; CURRENTSET = [1:length(EEG)];
 ```
@@ -115,7 +115,7 @@ Often, only steps 1 and 2 are necessary. This will depend on the data.
 ### Remove bad channels and regions of activity with extreme artifacts
 
 Here we are using the *pop_clean_rawdata.m* function to high-pass filter the data at 0.5 Hz, reject channels with abnormal activity, and remove data portions with extreme artifactual activity.
-The *pop_clean_rawdata.m* uses the [Artefact Subspace Reconstruction](https://sccn.github.io/tutorials/ConceptsGuide/ASR_background.html) (ASR) module that is integrated into the EEGLAB [clean_rawdata() plugin](https://sccn.github.io/tutorials/ConceptsGuide/ASR_background.html) (installed by default in EEGLAB). 
+The *pop_clean_rawdata.m* uses the [Artefact Subspace Reconstruction](/tutorials/06_RejectArtifacts/cleanrawdata.html) (ASR) module that is integrated into the EEGLAB [clean_rawdata() plugin](/plugins/clean_rawdata/) (installed by default in EEGLAB). 
 
 ``` matlab
 EEG = pop_clean_rawdata( EEG,'FlatlineCriterion',5,'ChannelCriterion',0.8,...
@@ -136,7 +136,7 @@ EEG = pop_reref( EEG,[],'interpchan',[]);
 Then, we apply ICA to the data. If you have installed the *Picard* plugin for EEGLAB, you may replace 'runica' by 'picard'. As 'runica', *Picard* is an Infomax ICA algorithm but uses the newton optimization method, which is both faster and theoretically more efficient. You can find more details on using ICA to remove artifacts embedded in EEG data by reading the [dedicated section](/tutorials/06_RejectArtifacts/RunICA.html) on the EEGLAB tutorial.
 
 Then we use IClabel to classify components. IClabel is an EEGLAB plugin installed by default with EEGLAB, which calculates a probability for the type of each independent component (brain, eye, muscle, line noise, etc.).
-Note that the second argument of the function *pop_icflag.m* 'thresh' is to specify the minimum and maximum threshold values used for selecting components as artifacts. The thresholds are entered for 6 categories of ICA components that are, in order: *Brain*, *Muscle*, *Eye*, *Heart*, *Line Noise*, *Channel Noise*, *Other*.
+Note that the second argument of the function *pop_icflag.m* 'thresh' is to specify the minimum and maximum threshold values used for selecting components as artifacts. The thresholds are entered for 7 categories of ICA components that are, in order: *Brain*, *Muscle*, *Eye*, *Heart*, *Line Noise*, *Channel Noise*, *Other*.
 So here, you can see that we only remove ICA components if they are classified in the *Eye* or *Muscle* with at least 80% confidence. ICA components that are flagged as artefactual by IClabel are then subtracted (removed) from the data.
 
 ``` matlab
@@ -196,7 +196,7 @@ eeglab redraw
 
 ### Compute channels measures
 Note that this can be done before creating a study design.
-Here, we compute event-related potentials. This is computed over each individual channel. Below, we only per-compute ERPs, with a -200 ms to 0 ms baseline.
+Here, we compute event-related potentials. This is computed over each individual channel. Below, we only precompute ERPs, with a -200 ms to 0 ms baseline.
 
 ``` matlab
 [STUDY, ALLEEG] = std_precomp(STUDY, ALLEEG, {},'savetrials','on','rmicacomps','on','interp','on',...
