@@ -61,7 +61,7 @@ First, select a shorter time range for plotting ERPs. Press the *Params* button 
 In the middle of the two lists of channels, click on the
 large *STATS* pushbutton. The following graphic interface pops up. 
 - Click on the *Compute 1st independent variable statistics* checkbox.
-Note that, since there were no second independent variable selected in this study design, the *Compute 2nd independent variable statistics* is not available. 
+Note that, since there is no second independent variable in this study design, the *Compute 2nd independent variable statistics if any* checkbox has no effect. 
 - Select *Use permutation statistics* in the dropdown list for the type of statistics instead of *Parametric statistics*. While parametric
 statistics might be adequate for exploring your data, it is better to
 use permutation-based statistics to plot final results. 
@@ -183,7 +183,7 @@ Then use the <span style="color: brown">File → Create study → Using all load
 
 ![](/assets/images/singlestat1.png)
 
-Select the <span style="color: brown">Study → Precompute channel measures</span> menu item. The GUI below pops up. Select the checkbox to *Remove artifactual ICA components pre-tagged in each dataset*. Select the *ERPs* checkbox and enter -200 ms to 0 ms for the baseline, as shown below. Press *Ok*.
+Select the <span style="color: brown">Study → Precompute channel measures</span> menu item. The GUI below pops up. Select the checkbox to *Remove ICA artifactual components pre-tagged in each dataset*. Select the *ERPs* checkbox and enter -200 ms to 0 ms for the baseline, as shown below. Press *Ok*.
 
 ![](/assets/images/singlestat2.png)
 
