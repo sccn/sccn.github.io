@@ -349,7 +349,7 @@ measure that wants to be computed. For example, in the following code
 snippet, ERP will be computed for all components:
 
 ``` matlab
-[STUDY ALLEEG] = std_precomp(STUDY, ALLEEG, 'components', 'recompute', 'on', 'erp', 'on', 'filter', 30);
+[STUDY ALLEEG] = std_precomp(STUDY, ALLEEG, 'components', 'recompute', 'on', 'erp', 'on');
 ```
 
 The type of measures computed are in close relationship with the
