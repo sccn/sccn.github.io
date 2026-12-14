@@ -54,7 +54,7 @@ In this section, we use the tutorial dataset after [extracting data epochs](/tut
 
 DIPFIT is a single (or couple) dipole fitting algorithm to attribute the signals at the channel level to one (or two) single source in the brain. EEGLAB historically has implemented DIPFIT as its main source localization algorithm, but support for beamforming and eLoreta are also available within EEGLAB. Here, we use DIPFIT GUI to select head model and align the electrode locations with the head model.
 
-To access DIPFIT head model settings, select the EEGLAB menu item <span style="color: brown"> Tools → Source localization using DIPFIT → Head model and settings</span>. This will pop up the window below:
+To access DIPFIT head model settings, select the EEGLAB menu item <span style="color: brown"> Tools → Source localization using DIPFIT → Head model and settings</span>. DIPFIT uses the *Fieldtrip-lite* extension. If it is not installed, this menu item first asks "Fieldtrip-lite extension is not installed. Do you want to download it now?": press *Yes*. This will pop up the window below:
 
 ![](../../assets/images/dipfit_settings_besa.png)
 
