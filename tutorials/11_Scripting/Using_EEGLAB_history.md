@@ -281,7 +281,7 @@ should perform one of the two commands below:
 eeglab redraw;
 ```
 
-![](/assets/images/Eeglab20191.png)
+![](/assets/images/eeglab_main_empty_2026.png)
 
 -  If there is an open EEGLAB session and you have modified the current dataset type the following to overwrite the current dataset:
 
