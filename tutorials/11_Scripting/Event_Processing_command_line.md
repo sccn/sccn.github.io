@@ -154,7 +154,7 @@ for iDat = 1:length(ALLEEG)
      fileName = fullfile( ALLEEG(iDat).filepath, [ ALLEEG(iDat).setname(1:end-4) '_rtevents.set' ]);
      ALLEEG(iDat).saved = 'no';
      ALLEEG(iDat) = pop_saveset(ALLEEG(iDat), fileName);
-     
+
      % add to list of dataset to build STUDY
      if isempty( ALLEEG(iDat).subject),  ALLEEG(iDat).subject = sprintf('S%2.2d', iDat); end % create subject name
      commands = { commands{:} 'index' iDat 'load' fileName 'subject' ALLEEG(iDat).subject }; 

@@ -17,7 +17,7 @@ relevant dimension (for example, subject reaction times, within-trial
 theta power levels, mean voltage in a given latency window, alpha phase
 at stimulus onset, or etc.), then (optionally) smoothed across
 neighboring trials, and finally color-coded and visualized as a 2-D
-rectangular color (or monochrome) image. For more background information on how to build ERP images, please refer to the [Concept guide](ConceptsGuide/erp_image_background.html). 
+rectangular color (or monochrome) image. For more background information on how to build ERP images, please refer to the [Concept guide](/tutorials/ConceptsGuide/erp_image_background.html). 
 
 <details open markdown="block">
   <summary>
@@ -132,10 +132,9 @@ range* of *-200 800* ms to plot activity immediately following
 stimulus onsets.
 
 In the resulting ERP image, trials will
-be sorted by the *latency* of *rt* events (our sample data has one
-*rt* event per epoch; 
-If this were not the case, [erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=erpimage.m)
-would only have plotted epochs with rt events).
+be sorted by the *latency* of *rt* events. In our sample data, 75 of the 80
+epochs have one *rt* event, and the other 5 have none. [erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=erpimage.m)
+only plots the epochs with an rt event, here 75 trials.
  
  
 
@@ -297,13 +296,13 @@ any finite number of randomly phase-distributed trials.
 Plotting Inter-Trial Coherence ERP images 
 ------------------------------------------
 
-Inter-Trial Coherence (ITC) is defined and described in detail in the [time-frequency decomposition section](/tutorials/08_Plot_data/Time-Frequency_decomposition.html) of the tutorial and in the online tutorial.
+Inter-Trial Coherence (ITC) is defined and described in detail in the [time-frequency decomposition section](/tutorials/08_Plot_data/Time-Frequency_decomposition.html) of the tutorial.
 
 To plot the ITC in our ERP-image figure, we choose to enter the
 following parameters in the [pop_erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_erpimage.m) window:
-- Omit the *Percent low-amp. of Trials to ignore* value (or enter 0)
+- Omit the *Percent low-amp. trials to ignore* value (or enter 0)
 - Under *Sort trials by phase → Frequency* enter *9 11*
-- Also enter *9 11* in the *Inter-TrialCoherence → Frequency* box
+- Also enter *9 11* in the *Inter-trial coherence options → Frequency* box
 - Enter *0.01* under *Signif. level*. This value is
 *NOT* corrected for multiple comparisons.
 

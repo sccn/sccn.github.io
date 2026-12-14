@@ -73,7 +73,7 @@ ALLEEG = pop_runica(ALLEEG, 'icatype','picard','concatcond','on','options',{'pca
 ALLEEG = pop_iclabel(ALLEEG, 'default');
 ALLEEG = pop_icflag( ALLEEG,[NaN NaN;0.9 1;0.9 1;NaN NaN;NaN NaN;NaN NaN;NaN NaN]);
 
-% Optional: remove flagged ICA components (otherwise done at the STUDY level), then recompute the  
+% Optional: remove flagged ICA components (otherwise done at the STUDY level), then recompute the
 % average reference using the Huber method interpolating missing channels (and removing them again 
 % after average reference). See tutorial section 5.b.
 if 0
@@ -149,7 +149,7 @@ ALLEEG = pop_runica(ALLEEG, 'icatype','picard','concatcond','on','options',{'pca
 ALLEEG = pop_iclabel(ALLEEG, 'default');
 ALLEEG = pop_icflag( ALLEEG,[NaN NaN;0.9 1;0.9 1;NaN NaN;NaN NaN;NaN NaN;NaN NaN]);
 
-% Optional: remove flagged ICA components (otherwise done at the STUDY level), then recompute the  
+% Optional: remove flagged ICA components (otherwise done at the STUDY level), then recompute the
 % average reference using the Huber method interpolating missing channels (and removing them again 
 % after average reference). See tutorial section 5.b.
 if 0
@@ -236,7 +236,7 @@ Finding dipoles for ICA component and ICA component clustering may also be done 
 ```matlab
 % find dipoles for all ICA components of all subjects
 dipfitPath = fileparts(which('pop_dipfit_settings.m'));
-EEG = pop_dipfit_settings( EEG,'hdmfile', fullfile(dipfitPath, 'standard_BEM', 'standard_vol.mat'), ...   
+EEG = pop_dipfit_settings( EEG,'hdmfile', fullfile(dipfitPath, 'standard_BEM', 'standard_vol.mat'), ...
 'coordformat','MNI','mrifile',fullfile(dipfitPath, 'standard_BEM', 'standard_mri.mat'), ...
 'chanfile',fullfile(dipfitPath, 'standard_BEM','elec','standard_1005.elc'), ...
 'coord_transform',[-4.8299e-05 1.4553e-05 -0.00010483 2.9747e-06 5.8989e-06 -1.5708 1 1 1] );

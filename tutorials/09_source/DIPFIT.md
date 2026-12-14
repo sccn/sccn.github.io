@@ -235,7 +235,7 @@ following window pops up. Enter a component index (here, 5) in the
 ![400px\|border](/assets/images/dipfitnew7bis.png)
 
 Prior to fitting this component, press the *Plot map* button to show the
-component scalp map. Then press the *Fit dipole(s) position & moment* button to perform fine fitting. Press the *Plot map* button again. The two scalp topographies are shown below (left, before fine fitting; right, after fine fitting). The residual variance decreases from 3.8% to 3%.  
+component scalp map. Then press the *Fit dipole(s) position & moment* button to perform fine fitting. Press the *Plot map* button again. The two scalp topographies are shown below (left, before fine fitting; right, after fine fitting). The residual variance decreases from 3.8% to 3%.
 
 ![400px\|border](/assets/images/dipfitnew8.png)
 
@@ -398,11 +398,11 @@ dataset structure. This structure has several fields:
 > | EEG.dipfit.model.momxyz    | Contains 3-D moment of the dipole(s). If a two-dipole model is used for a given component, each row of this array contains the moment of one dipole.                                                                                                                                                    |
 > | EEG.dipfit.model.rv        | Gives the relative residual variance between the dipole potential distribution and the component potential distribution, ranging from 0 to 1.                                                                                                                                                           |
 > | EEG.dipfit.model.active    | Remembers which dipole was active when the component model was last fitted.                                                                                                                                                                                                                             |
-> | EEG.dipfit.model.select    | Remembers which dipole was selected when the component model was last fitted.                             
+> | EEG.dipfit.model.select    | Remembers which dipole was selected when the component model was last fitted.
 > | EEG.dipfit.current         | Index of the component currently being fitted.                                                                                                                                                                                                                                                          |
 
 The main DIPFIT functions which can be called from the command line in batch mode are:
-- [pop_dipfit_settings.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_dipfit_settings.m): Specify DIPFIT parameters, i.e. head model details.                                                                                                                          
+- [pop_dipfit_settings.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_dipfit_settings.m): Specify DIPFIT parameters, i.e. head model details.
 - [pop_multifit.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_multifit.m): Command the DIPFIT modeling process from a single function. This function allows the user to set parameters, initialize locations on a coarse grid, then perform non-linear optimization. This function can be used to automate batch fitting of components from one or more subjects.
 
 Auxiliary DIPFIT functions used by the functions above:

@@ -27,14 +27,14 @@ The following export formats are supported:
 
 -  EEG Data: ASCII Text, .txt, .csv
 -  EEG Data: European Data Format (16-bit), .edf 
--  EEG Data: Biosemi, .bdf  
--  EEG Data: BIOSIG, .gdf  
+-  EEG Data: Biosemi, .bdf
+-  EEG Data: BIOSIG, .gdf
 -  EEG Data: Brain Vision Analyzer, .dat, .vhdr, .vmrk 
 -  EEG Data: MFF EGI format, .mff
 -  EEG Data: Neuroscan .cnt (beta)
--  ICA Activity:  ASCII Text, .txt               
--  Weight Matrix : ASCII Text,  .txt               
--  Inverse Weight Matrix: ASCII Text, .txt               
+-  ICA Activity:  ASCII Text, .txt
+-  Weight Matrix : ASCII Text,  .txt
+-  Inverse Weight Matrix: ASCII Text, .txt
 -  Find More information regarding possible supported data formats in
     the [BIOSIG documentation](http://biosig.sourceforge.net/).
 

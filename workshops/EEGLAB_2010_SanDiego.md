@@ -20,7 +20,7 @@ Workshop Content
 ----------------
 
 <span style="color:darkred"><b>EEGLAB Overview: Concepts and
-Architecture</b></span>  
+Architecture</b></span>
 
 <span style="color:purple">[Mining cognitive brain dynamics I (Scott Makeig)](http://sccn.ucsd.edu/eeglab/Online_EEGLAB_Workshop/EEGLAB12_Mining_I.html)</span> \- <span style="color:darkred">[Talk](http://sccn.ucsd.edu/eeglab/Online_EEGLAB_Workshop/EEGLAB12_Mining_I.html)</span> <span style="color:blue">[Slides](https://sccn.ucsd.edu/githubwiki/files/eeglab2010_sm_mining_brain_dynamics_i.pdf)</span>
 

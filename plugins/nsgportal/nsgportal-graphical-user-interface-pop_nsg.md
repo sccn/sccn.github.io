@@ -39,10 +39,10 @@ Component list:
  2. Button **Browse**: Browse a zip file or folder for a job to submit to NSG
  3. Edit **Matlab script to execute**: Matlab script for NSG to execute upon job submission
  4. Button **Test job locally**:  Test job locally on this computer. A downscaled version of the job MUST be used.
- 5. Edit **Job ID (default or custom)**: Unique identifier for the NSG job. Modify this field at your convenience.   
+ 5. Edit **Job ID (default or custom)**: Unique identifier for the NSG job. Modify this field at your convenience.
  6. Edit **NSG run options (see Help)**: NSG options for the job to be submitted. See *>> pop_nsg help* for the list of all options.
- 7. Button **Run job on NSG**: Submit the job to run on NSG                
-                                  
+ 7. Button **Run job on NSG**: Submit the job to run on NSG
+
 ### Interacting with your jobs
  From this section of the GUI, you will be able to interact with the jobs submitted to NSG under your credentials.
  This section is comprised of the following components:
@@ -55,6 +55,6 @@ Component list:
  6. Button **Matlab error log**: Download and display the MATLAB error log for the currently selected job. In the figure above, this option appears disabled since there is no current job on the list.
  7. Button **Download job result**: Download result files from the currently selected job
  8. Button **Load/plot results**: Launch a GUI for loading and displaying results of the currently selected job
-    
+
 ### Checking your NSG job status
 In this section are displayed the messages issued by NSG during the submission and processing of the job currently selected from the list box **Select job**.

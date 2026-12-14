@@ -29,7 +29,7 @@ With the software we released a dataset that can now be cited and downloaded her
 
 ## Questions
 
-Best to use the discussion forums like the eeglab mailing list or neurostar (tagging people) for general analysis questions.  
+Best to use the discussion forums like the eeglab mailing list or neurostar (tagging people) for general analysis questions.
 You can also email directly or raise a github issue, in particular for bugs.
 
 ## Contribute

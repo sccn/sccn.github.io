@@ -24,7 +24,7 @@ This toolbox was developed by the EEGLAB Team at the Swartz Center for Computati
 	3. [Graphical user interface](#graphical-user-interface)
 	   1. [Computing PAC with pop_pac](#computing-pac-with-pop_pac)
 	   2. [Visualizing PAC with pop_plotpac](#visualizing-pac-with-pop_plotpac)
-	4. [Structure of outputs](#structure-of-outputs)  
+	4. [Structure of outputs](#structure-of-outputs)
 4. [Demos](#demos)
    1. [Computing Mean Vector Length Modulation Index in a continuous signal](#computing-mean-vector-length-modulation-index-in-a-continuous-signal)
       1. [Computation](#computation)
@@ -85,10 +85,10 @@ An alternative way is by downloading PACTools files to the user's local computer
 In its current version, the toolbox provide basic function to compute and visualize PAC that can be executed either from command line calls or from graphical user interfaces (GUI) created for these ends. Acces to GUI can be done from the EEGLAB GUI through *Tools >  PAC Tools*. Here we will be given the option to *Estimate PAC* or *Visualize PAC*. 
 
 #### Computing PAC with pop_pac 
-To invoke the GUI to compute PAC from the EEGLAB  GUI, click the menu *Tools >  PAC Tools > Estimate PAC*, otherwise, you can launch the GUI from the MATLAB command windows by typing `EEG = pop_pac(EEG)` (see figure below). Here we assume that the user has already loaded the EEG set where the PAC wants to be computed on.  
+To invoke the GUI to compute PAC from the EEGLAB  GUI, click the menu *Tools >  PAC Tools > Estimate PAC*, otherwise, you can launch the GUI from the MATLAB command windows by typing `EEG = pop_pac(EEG)` (see figure below). Here we assume that the user has already loaded the EEG set where the PAC wants to be computed on.
 
 ![image](https://github.com/user-attachments/assets/9f6c95cf-002c-4895-88ec-a4b25c474dd3)
-    
+
 The GUI is divided into five parts designated by the labels: **Data type**, **PAC Method**, **Optional inputs**, **Significance testing** and  **Compute on NSG** .
 In the first section (**Data type**), the type of data used for PAC computation can be chosen between channel data (*Channels*) or ICA decomposed data (*Components*). 
 Right below,  fields to input options associated with **Phase data**  and **Amplitude data**  can be used to define the data stream and the frequency band properties. For example,  In the first column, depending on the selection set in the **Data type** menu, the user can select the channels or components to compute PAC from a list of current channels or components under **Select Comp/chan**. Here, computation of PAC is done by channels/components pairs picked from **Phase data**  and **Amplitude data** menu, thus the same number of channels/components must be selected for in both fields.
@@ -104,10 +104,10 @@ The last section of pop_pac GUI, designated with the label **Compute on NSG** an
 Finally, three buttons lay at the bottom of the GUI designated to launch the help documentation (button: **Help**), cancel the execution of the GUI without further action (button: **Cancel**) and to start the execution of PAC computation with the settings provided (button: **OK**).
 
 #### Visualizing PAC with pop_plotpac
- Once PAC is computed using *pop_pac.m*, the results are stored in the EEG structure (see details in the next section). Visualization of the results can be done by invoking the function *pop_plotpac* from the command line (`pop_plotpac(EEG)`)or from the EEGLAB menu as *Tools >  PAC Tools > Visualize PAC* (see figure below).  
+ Once PAC is computed using *pop_pac.m*, the results are stored in the EEG structure (see details in the next section). Visualization of the results can be done by invoking the function *pop_plotpac* from the command line (`pop_plotpac(EEG)`)or from the EEGLAB menu as *Tools >  PAC Tools > Visualize PAC* (see figure below).
 
 ![image](https://github.com/user-attachments/assets/7d340eed-d694-4dec-a8f2-2abc8a93a3ed)
-  
+
 The GUI of poc_pacplot comprises four major sections(depicted in the figure above).
 Section A : In this section the user can get a quick glimpse of the parameters used for the computation of PAC stored in the current EEG set.
 Section B: Display all the channel/components pairs for which PAC has been computed. The first element of the pair corresponds to the stream used to compute the instantaneous Phase, while the second element corresponds to the one used for the instantaneous Amplitude.
@@ -172,7 +172,7 @@ The set of parameters common to all the methods computed, as phase-frequency (*f
          signif: [1×1 struct]
           srate: 500
 ```
-         
+
 Finally, the field *cache* stores the serialized(encoded) parameters used for the current PAC computation. This field allows for a fast comparison with the parameters provided in a new computation and prevents the user to recompute and already computed PAC measure.
 #### Method-specific fields
 (work in progress..)

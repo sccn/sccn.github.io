@@ -52,7 +52,7 @@ The BrainBeats toolbox, implemented as an EEGLAB plugin, allows joint processing
     - HRV time domain: SDNN, RMSSD, pNN50.
     - HRV frequency domain: VLF-power, ULF-power, LF-power, HF-power, LF:HF ratio, Total power. 
     - HRV nonlinear domain: Poincare, fuzzy entropy, fractal dimension, PRSA. 
-    
+
     - EEG frequency domain: average band power (delta, theta, alpha, beta, gamma), individual alpha frequency (IAF), alpha asymmetry.
     - EEG nonlinear domain: fuzzy entropy, fractal dimension
 
@@ -74,7 +74,7 @@ The BrainBeats toolbox, implemented as an EEGLAB plugin, allows joint processing
 </p>
 
 3) Remove heart components from EEG signals using ICA and ICLabel.
-   
+
 <p align="center">
     Example of extraction of cardiovascular components from EEG signals
 </p>
@@ -84,7 +84,7 @@ The BrainBeats toolbox, implemented as an EEGLAB plugin, allows joint processing
 </p>
 
 4) Compute brain-heart coherence (beta version, please test and give feedback)
-   
+
 <p align="center">
     Example of several brain-heart coherence measures computed with BrainBeats from simultaneous EEG and ECG signals
 </p>
