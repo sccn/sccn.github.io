@@ -77,23 +77,23 @@ press the *Look up locs* button to automatically look it up based on
 the 10-20 channel label (note that this will look up the location of all
 electrodes).
 
-![Image:Pop_reref3.png](/assets/images/Pop_reref3.png)
+![Image:Pop_reref3.png](/assets/images/reref_chanedit_cz_2026.png)
 
 Then press the *Set reference* pushbutton to set the reference to all
 channels to Cz ("Cz" needs to be typed into the *Reference (e.g. Cz)* edit
 box and the channel range into the *Channel indices* edit box).
 
-![Image:Pop_reref5.png](/assets/images/Pop_reref5.png)
+![Image:Pop_reref5.png](/assets/images/reref_setref_2026.png)
 
 Press OK to validate your new reference channel, close the channel editor window.
 
 Now go back to the re-referencing interface using menu item <span style="color: brown">Tools → Re-reference the data</span>. Now press the *...* button next to the *Add old ref. channel back to the data* edit box and select the Cz electrode.
 
-![Image:Pop_reref6.png](/assets/images/Pop_reref6.png)
+![Image:Pop_reref6.png](/assets/images/reref_chansel_2026.png)
 
 Press OK. The re-referencing interface should look like the one below.
 
-![Image:Pop_reref7.png](/assets/images/Pop_reref7.png)
+![Image:Pop_reref7.png](/assets/images/reref_addback_2026.png)
 
 Then press *Ok* to actually re-reference your data. Your data is now average referenced and you have added back Cz (the original reference) to the data. The reason for this overly complex procedure is that the reference
 channel can have a location and that this location needs to be
