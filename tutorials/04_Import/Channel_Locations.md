@@ -11,7 +11,7 @@ Importing channel locations
 
 To plot EEG scalp maps in either 2-D or 3-D format, or to estimate
 source locations of data components, an EEGLAB dataset must contain
-information about the scalp locations of the recording electrodes. You may also refer to the  [EEGLAB coordinate system](../ConceptsGuide/coordinateSystem.md) page for essential definitions and concepts.
+information about the scalp locations of the recording electrodes. You may also refer to the  [EEGLAB coordinate system](/tutorials/ConceptsGuide/coordinateSystem.html) page for essential definitions and concepts.
 
 <details open markdown="block">
   <summary>
@@ -42,13 +42,12 @@ guidelines for automatically finding channel locations when channel
 names are known. For instance, when importing a Neuroscan, or a
 Biosemi channel locations file, channel names are often stored in the
 file header. EEGLAB will automatically read these channel labels. When
-you then call the channel editing window, the function will look up
-10-10 channel locations in a database of 385 defined channel labels, the file
-"Standard-10-5-Cap385.sfp" in the "functions/supportfiles" sub-folder of the
-EEGLAB distribution. You may add additional standard channel locations
-to this file if you wish. As of 2021, the default
-channel location file for electrode position is the MNI file, which is best suited for source localization. Before 2021,
-it was the BESA spherical location file.
+you then call the channel editing window, the function will offer to look up
+standard 10-5 channel locations from the channel labels in a template file. When the DIPFIT plugin is installed (it is by default), the default
+template is the MNI file of the BEM head model, which is best suited for source localization. Before 2021,
+it was the BESA spherical location file. The window also lists the file
+"Standard-10-5-Cap385_witheog.elp" of the "functions/supportfiles" sub-folder of the
+EEGLAB distribution (which includes the eye channels) and other EEGLAB, Magstim/EGI, Neuroscan and FieldTrip template files.
 
 To load or edit channel location information contained in a dataset,
 select <span style="color: brown">Edit → Channel locations</span>.
@@ -57,11 +56,11 @@ to use standard channel locations based on the imported electrode
 position labels (for example, 'Fz') from a channel locations file using
 an extended International 10-20 System.
 
-![Image:Editchannelinfo_auto.png](/assets/images/Editchannelinfo_auto.png)
+![Image:Editchannelinfo_auto.png](/assets/images/chanlocs_lookup_2026.png)
 
 You may choose between several templates. If you intend to perform
-source localization, we strongly suggest that you select the second
-option, "Use MNI coordinates for the BEM Dipfit model" (the first set
+source localization, we strongly suggest that you keep the default
+option, "use MNI coordinate file for BEM dipfit model" (the first set
 of 'BESA' coordinates was designed for a spherical BESA head model,
 now obsolete). Press *Ok*.
 
@@ -92,7 +91,7 @@ distribution).
 ![Image:Loadchannellocation.png](/assets/images/Loadchannellocation.png)
 
 If you do not specify
-the file format, the [pop_chanedit.m]() function will attempt
+the file format, the [pop_chanedit.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_chanedit.m) function will attempt
 to use the filename extension to assess its format. Press the button
 *Read locs help* in the main channel graphic interface window to view
 the supported formats. In the next pop-up window, simply press *Ok*. 
@@ -100,12 +99,12 @@ the supported formats. In the next pop-up window, simply press *Ok*.
 ![](/assets/images/Chanedit_fileformat_gui.jpg)
 
 In the window below, you may scroll through the channel field values
-1-by-1 using the *\<* and *→* buttons, or in steps of 10 using *\<\<*
+1-by-1 using the *\<* and *\>* buttons, or in steps of 10 using *\<\<*
 and *\>\>*.
 
 ![](/assets/images/Gui_pop_chanedit2.jpg)
 
-The *Set channel type* button allows you to enter a *channel type*
+The *Set channel types* button allows you to enter a *channel type*
 associated with the channel (for example, 'EEG', 'MEG', 'EMG', 'ECG',
 'Events', etc.). Other EEGLAB functions may use channel types to restrict plotting and computation to a desired subset of channel types, allowing easier analysis of multi-modal datasets. Therefore, it is well
 worth the effort to add channel types to your data. It is essential to
@@ -121,7 +120,7 @@ Reopen <span style="color: brown">Edit → Channel locations</span> if you close
 
 To visualize the 2-D locations of the channels, press *Plot
 2-D* above the *Read Locations* button. Else, during an EEGLAB session, you may refer to a plot showing the channel locations
-by selecting <span style="color: brown">Plot → Channel location → By
+by selecting <span style="color: brown">Plot → Channel locations → By
 name</span>. 
 Either command pops up a window like that below. We recommend using the default settings.
 
@@ -176,7 +175,6 @@ are bunched on the relatively narrow face surface. The combination of
 top-down and great-circle projections allows the full component
 projection (or raw data scalp map) to be seen clearly while allowing
 the viewer to estimate the actual 3-D locations of plot features.
-Importing continuous and epoched data
 
 ### Plot channel location in 3-D
 
@@ -190,7 +188,7 @@ Now the loaded channel labels and coordinates are displayed in
 the [pop_chanedit.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_chanedit.m) window. Note that the channel editor keeps polar to cartesian to spherical coordinate consistent. If you load a file containing polar coordinates for channel labels, they are automatically converted to cartesian and spherical coordinates. You may change channel locations manually using the edit box provided
 for each channel's coordinates. However, after each change, you must
 update the other coordinate formats. For instance, if you update the
-polar coordinates for one channel, then press the *polar → sph. & xyz*
+polar coordinates for one channel, then press the *polar -> sph. & xyz*
 button on the right of the [pop_chanedit.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_chanedit.m) window (see
 above) to convert these values to other coordinate formats.
 
@@ -203,173 +201,147 @@ Supported data formats are described in the help message of the [readlocs.m](htt
 - '.ced' extension: EEGLAB files containing polar, cartesian, and spherical coordinates
 - '.sph' extension: MATLAB spherical coordinates
 - '.elc' extension: Cartesian 3-D electrode coordinates scanned using the EETrak software. 
-- '.elp' extension: Polhemus-.'elp' Cartesian coordinates
-- '.elp' extension: BESA-'.elp' spherical coordinates
+- '.elp' extension: Polhemus '.elp' Cartesian coordinates
+- '.elp' extension: BESA '.elp' spherical coordinates
 - '.xyz' extension: MATLAB/EEGLAB Cartesian coordinates
-- '.asc' and '.dat' extensions: Neuroscan-.'asc' or '.dat' Cartesian polar coordinates text file.
-- '.mat' extension: Brainstrom channel location file.
+- '.asc' and '.dat' extensions: Neuroscan '.asc' or '.dat' polar coordinates text file.
+- '.mat' extension: Brainstorm or FieldTrip channel location file.
+- '.tsv' extension: BIDS electrodes file.
 - '.sfp' extension: BESA/EGI-xyz Cartesian coordinates
 
 This [readlocs.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=readlocs.m) function (which is called by the channel editor) can also import custom channel location files where coordinate information is contained in different columns. Following are examples of ASCII channel location data in EEGLAB-supported formats. Note that in all the examples below, the first header line must not be present.
 
--   Four channels from a polar coordinates file (with filename extension
-    *.loc*, Do not include the (light blue) header line:
-
-<table>
-<tbody>
-<tr>
-<td><b>#</b>
-</td>
-<td><b>Deg.</b>
-</td>
-<td><b>Radius</b>
-</td>
-<td><b>Label</b>
-</td>
-</tr>
-<tr>
-<td>1
-</td>
-<td>-18
-</td>
-<td>,352
-</td>
-<td>Fp1
-</td>
-</tr>
-<tr>
-<td>2
-</td>
-<td>18
-</td>
-<td>.352
-</td>
-<td>Fp2
-</td>
-</tr>
-<tr>
-<td>3
-</td>
-<td>-90
-</td>
-<td>,181
-</td>
-<td>C3
-</td>
-</tr>
-<tr>
-<td>4
-</td>
-<td>90
-</td>
-<td>,181
-</td>
-<td>C4</td>
-</tr>
-</tbody>
-</table>
-
-
-- The same locations, from a spherical coordinates file (estension, *.sph* ):
+-   Four channels from a polar coordinates file (filename extension *.loc*). Angles are in degrees, and a radius of 0.5 is the head equator. Do not include the header line:
 
 <table>
 <tbody>
 <tr>
 <td><b>#</b></td>
-<td><b>Azimut</b></td>
-<td><b>Horiz.</b></td>
+<td><b>Theta</b></td>
+<td><b>Radius</b></td>
 <td><b>Label</b></td>
 </tr>
 <tr>
 <td>1</td>
-<td>-63.36</td>
-<td>-72</td>
+<td>-18</td>
+<td>.511</td>
 <td>Fp1</td>
 </tr>
 <tr>
 <td>2</td>
-<td>63.36</td>
-<td>72</td>
+<td>18</td>
+<td>.511</td>
 <td>Fp2</td>
 </tr>
 <tr>
 <td>3</td>
-<td>32.58</td>
-<td>0</td>
+<td>-90</td>
+<td>.256</td>
 <td>C3</td>
 </tr>
 <tr>
 <td>4</td>
-<td>32.58</td>
-<td>0</td>
+<td>90</td>
+<td>.256</td>
 <td>C4</td>
 </tr>
 </tbody>
 </table>
 
 
-- The same locations from a Cartesian coordinates file (extension, *.xyz* ):
+- The same locations, from a MATLAB spherical coordinates file (extension *.sph*). Theta is the horizontal (azimuth) angle, 0 toward the nose and 90 toward the left ear, and phi is the elevation from the horizontal plane:
 
 <table>
 <tbody>
 <tr>
-<td><b>#</b>
-</td>
-<td><b>X</b>
-</td>
-<td><b>Y</b>
-</td>
-<td><b>Z</b>
-</td>
-<td><b>Label</b>
-</td>
+<td><b>#</b></td>
+<td><b>Theta</b></td>
+<td><b>Phi</b></td>
+<td><b>Label</b></td>
 </tr>
 <tr>
 <td>1</td>
-<td>-0.8355</td>
-<td>-0.2192</td>
-<td>-0.5039</td>
+<td>18</td>
+<td>-2</td>
 <td>Fp1</td>
 </tr>
 <tr>
 <td>2</td>
-<td>-0.8355</td>
-<td>0.2192</td>
-<td>0.5039</td>
+<td>-18</td>
+<td>-2</td>
 <td>Fp2</td>
 </tr>
 <tr>
 <td>3</td>
-<td>0.3956</td>
-<td>0</td>
-<td>-0.9184</td>
+<td>90</td>
+<td>44</td>
 <td>C3</td>
 </tr>
 <tr>
 <td>4</td>
-<td>0.3956</td>
-<td>0</td>
-<td>0.9184</td>
+<td>-90</td>
+<td>44</td>
 <td>C4</td>
 </tr>
 </tbody>
 </table>
 
-Note using the *Save (other type)* button of the channel editing window also allows converting between channel location file formats.
+
+- The same locations from a Cartesian coordinates file (extension *.xyz*). X points toward the nose, Y toward the left ear and Z toward the vertex:
+
+<table>
+<tbody>
+<tr>
+<td><b>#</b></td>
+<td><b>X</b></td>
+<td><b>Y</b></td>
+<td><b>Z</b></td>
+<td><b>Label</b></td>
+</tr>
+<tr>
+<td>1</td>
+<td>.950</td>
+<td>.308</td>
+<td>-.035</td>
+<td>Fp1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>.950</td>
+<td>-.308</td>
+<td>-.035</td>
+<td>Fp2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>.719</td>
+<td>.695</td>
+<td>C3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>-.719</td>
+<td>.695</td>
+<td>C4</td>
+</tr>
+</tbody>
+</table>
+
+Note using the *Save (other types)* button of the channel editing window also allows converting between channel location file formats.
 
 ### Available channel location files
 
 For other template channel location files, see also the following web sites and FTP repositories (please edit this page to add more):
 
--   [Sample files sent to us](ftp://sccn.ucsd.edu/pub/locfiles/)
+-   [Sample files sent to us](https://sccn.ucsd.edu/download/locfiles/)
 
--   [Neuroscan company web page](http://www.neuro.com/)
+-   [Neuroscan company web page](https://compumedicsneuroscan.com/)
 
--   [EGI channel location files](ftp://sccn.ucsd.edu/pub/philips_neuro)
+-   [EGI channel location files](https://sccn.ucsd.edu/download/philips_neuro/)
 
--   [Easy-cap electrode locations](http://www.easycap.de)
-
--   [Easy-cap electrode locations](http://www.easycap.de)
+-   [Easy-cap electrode locations](https://www.easycap.de)
 
 -   [BIOSEMI channel location files](https://sccn.ucsd.edu/eeglab/download/BIOSEMI_cap_coords_all.xls)
 
@@ -379,7 +351,7 @@ Adjusting scanned 3-D channel locations
 This section does not use the tutorial dataset. It intents to provide
 guidelines for importing channel locations measured in Cartesian
 coordinates using 3-D tracking devices (such as Polhemus). Use the
-EEGLAB menu <span style="color: brown">Edit → Channel location</span> or type
+EEGLAB menu <span style="color: brown">Edit → Channel locations</span> or type
 the following command on the MATLAB command line:
 
 ```matlab

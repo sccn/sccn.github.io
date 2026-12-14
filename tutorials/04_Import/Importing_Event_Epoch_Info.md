@@ -52,9 +52,9 @@ eegdata(33,[100:256:256*100]+round(rand*128)) = 2; % simulating reaction times a
 ```
 
 After copying the code above to MATLAB and importing the array *eegdata*
-into EEGLAB as a test dataset using the <span style="color: brown">File → Import data →
-from ASCII/float file or MATLAB array</span> menu item, select
-<span style="color: brown">File → Import event info → from data
+into EEGLAB as a test dataset using the <span style="color: brown">File → Import data → Using EEGLAB functions and plugins →
+From ASCII/float file or MATLAB array</span> menu item, select
+<span style="color: brown">File → Import event info → From data
 channel</span> menu item to call function [pop_chanevent.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_chanevent.m) .
 
 ![Image:Ii21pop_chanevent.jpg](/assets/images/II21pop_chanevent.jpg)
@@ -120,7 +120,7 @@ the third a parameter describing the event (for example, the stimulus position).
 </tr>
 </table>
 
-Select menu item <span style="color: brown">File → Import event info → Import
+Select menu item <span style="color: brown">File → Import event info → From
 MATLAB array or ASCII file</span>
 
 ![Image:Pop_importevent.jpg](/assets/images/pop_importevent.png)
@@ -174,10 +174,10 @@ Sample files are available for download here:
 .SMA file) and [TEST.LOG](http://sccn.ucsd.edu/eeglab/download/TEST.LOG)
 (a Presentation event log file). If you click on the links and a text file appear, right click on the link and use *Save link as* to save the files.
 
-To test the use of these sample files, first import the .SMA data file
-using menu item <span style="color: brown">File → Import data → From .SMA data
+To test the use of these sample files, first install the *snapmaster* plugin using menu item <span style="color: brown">File → Manage EEGLAB extensions</span>, then import the .SMA data file
+using menu item <span style="color: brown">File → Import data → Using EEGLAB functions and plugins → From Snapmaster .SMA
 file</span>. Then select <span style="color: brown">File → Import event info →
-from Presentation LOG. file</span> to import events from the
+From Presentation .LOG file</span> to import events from the
 Presentation log file as shown below</span>
 
 
@@ -219,9 +219,8 @@ file. Check that the events recorded in the SnapMaster file have the
 same latencies as the ones recorded in the .LOG presentation file. The
 function then computes the best sampling rate ratio: this may account
 for small differences in sampling rate that could lead to big
-differences at the end of the experiment (e.g., 0.01% clock difference
-during half an hour would lead to a 360-ms difference after one hour if
-not corrected). Note that if the events are shifted (with respect to
+differences at the end of the experiment (e.g., a 0.01% clock difference
+would lead to a 360-ms difference after one hour if not corrected). Note that if the events are shifted (with respect to
 events from the binary EEG file), it is always possible to suppress
 events manually or to import the presentation file as a text file, as
 described in the previous section. Note that some Presentation files
@@ -239,7 +238,7 @@ it. Once events are aligned, the function will automatically remove duplicate ev
 
 The E-prime format is highly configurable, so you may use the ASCII
 importer to import data files. Use the <span style="color: brown">File → Import event info →
-from E-Prime ASCII (text) file</span> menu item, which is the same as calling the <span style="color: brown">Import data → From ASCII/float file or MATLAB array</span> menu item. Configure the
+from E-Prime ASCII (text) file</span> menu item, which is the same as calling the <span style="color: brown">File → Import event info → From MATLAB array or ASCII file</span> menu item. Configure the
 interface with the name of the E-Prime columns to import the event file. In some cases, it might be necessary to export the E-Prime to a tab-delimited file first (for
 example, in a spreadsheet application) and edit some of the column
 information that might not be read correctly under MATLAB. Please send us your
@@ -248,7 +247,7 @@ import menu for E-Prime files.
 
 ### Importing Neuroscan .DAT information files
 
-A sample .DAT file [TEST.DAT](http://sccn.ucsd.edu/eeglab/download/TEST.DAT) associated with the sample [TEST.CNT](http://sccn.ucsd.edu/eeglab/download/TEST.CNT) continuous file are available for download for testing purposes. Both the .DAT file and the .CNT files must contain the same number of events (in this case, 100). Neuroscan .DAT files contain data epoch information, so after importing the CNT file into EEGLAB, you must first extract data epochs. To do so, use the menu item <span style="color: brown">Tools → Extract epochs</span>. Select a time window from -0.1 to 0.5, and make sure 100 epochs are generated (if your time window is too large, some epochs at the onset and outset might be removed). Then to import the Neuroscan .DAT file, use the menu item <span style="color: brown">File → Import epoch info → From Neuroscan .DAT info file</span>. After selecting the file to import, a second window appears:
+A sample .DAT file [TEST.DAT](http://sccn.ucsd.edu/eeglab/download/TEST.DAT) associated with the sample [TEST.CNT](http://sccn.ucsd.edu/eeglab/download/TEST.CNT) continuous file are available for download for testing purposes. Reading these files requires the *neuroscanio* plugin, which you may install using menu item <span style="color: brown">File → Manage EEGLAB extensions</span>. Import the CNT file using menu item <span style="color: brown">File → Import data → Using EEGLAB functions and plugins → From Neuroscan .CNT file</span>. Both the .DAT file and the .CNT files must contain the same number of events (in this case, 100). Neuroscan .DAT files contain data epoch information, so after importing the CNT file into EEGLAB, you must first extract data epochs. To do so, use the menu item <span style="color: brown">Tools → Extract epochs</span>. Select a time window from -0.1 to 0.5, and make sure 100 epochs are generated (if your time window is too large, some epochs at the onset and outset might be removed). Then to import the Neuroscan .DAT file, use the menu item <span style="color: brown">File → Import epoch info → From Neuroscan .DAT file</span>. After selecting the file to import, a second window appears:
 
 ![Image:Pop_loaddat.gif](/assets/images/Pop_loaddat.gif)
 
@@ -272,7 +271,7 @@ EEG data.
 eegdata = rand(32, 256, 10); % 32 channels, 256 time points per epoch, 10 epochs
 ```
 
-Select menu item <span style="color: brown">File → Import data → From ascii/float data file or MATLAB array</span>. Refer to the [previous section](http://localhost:4000/tutorials/Import/Importing_Continuous_and_Epoched_Data.html) of the tutorial. 
+Select menu item <span style="color: brown">File → Import data → Using EEGLAB functions and plugins → From ASCII/float file or MATLAB array</span>. Refer to the [previous section](/tutorials/04_Import/Importing_Continuous_and_Epoched_Data.html#importing-a-matlab-array) of the tutorial. 
 
 The MATLAB array, being 3-D, is
 automatically imported as data epochs: the first dimension is
@@ -323,8 +322,8 @@ event file might look something like this:
 
 This file [tutorial_epoch.txt](http://sccn.ucsd.edu/eeglab/download/tutorial_epoch.txt) may
 be downloaded (or copied from the array above in a text file). Then select
-menu item <span style="color: brown">File → Import epoch info → from MATLAB
-array or ascii file</span>, bringing up the following window:
+menu item <span style="color: brown">File → Import epoch info → From MATLAB
+array or ASCII file</span>, bringing up the following window:
 
 ![Image:Ii33pop_inportepoch.jpg](/assets/images/II33pop_inportepoch.jpg)
 
@@ -376,7 +375,7 @@ between concatenated datasets).  The event *type* field can be used to extract d
 
 First, start EEGLAB, and load dataset *eeglab_data.set* in the
 *sample_data* folder using the <span style="color: brown">File → Load
-dataset</span> menu item. Then use the <span style="color: brown">Plot → Channel
+existing dataset</span> menu item. Then use the <span style="color: brown">Plot → Channel
 data (scroll)</span> menu item to visualize the data and associated events.
 
 ![](/assets/images/Scroll_raw_data.png)
@@ -484,9 +483,9 @@ figure below shows the exported file (left) and the edited file (right).
 ![](/assets/images/Spreadsheet_event.png)
 
 Then, using the <span style="color: brown">File → Import event info → From
-MATLAB array of ASCII file</span> menu item, we select the modified file. We enter
+MATLAB array or ASCII file</span> menu item, we select the modified file. We enter
 the column names, indicate that there is 1 line of header, and set the
-unit latency to NaN (which indicates that time information conversion is necessary). We
+time unit to NaN (which indicates that latencies are in samples, the default unit of the exported file, so no conversion is applied). We
 also uncheck the alignment option (although leaving it checked has no
 effect). Now all the events have been renamed (note that the interface
 to select events presented in the following section also allows to rename
@@ -499,7 +498,7 @@ event type values, so this is only presented as a didactic example).
 You may
 import the tutorial data *eeglab_data.set* in the
 *sample_data* under EEGLAB. To select specific events, use the <span style="color: brown">Edit →
-Select epochs or events</span>menu item. This can be used to remove spurious events or rename events. 
+Select epochs or events</span> menu item. This can be used to remove spurious events or rename events. 
 
 For example, to only keep type "square" events, you would enter "square" for event type as shown below.
 
