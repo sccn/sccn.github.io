@@ -473,7 +473,7 @@ std_precomp(STUDY, ALLEEG, 'channels', 'customfunc', @(data)bsxfun(@minus, data,
 The code below low-pass filter the single-trial data below 10 Hz as another example of single trial processing.
 
 ```matlab
-std_precomp(STUDY, ALLEEG, 'channels', 'customfunc', @(data)reshape(eegfilt(data(:,:), EEG(1).srate, 0,10,EEG(1).pnts,60,0,'fir1'), size(data)), 'interp', 'on');
+std_precomp(STUDY, ALLEEG, 'channels', 'customfunc', @(data)reshape(eegfilt(data(:,:), ALLEEG(1).srate, 0,10,ALLEEG(1).pnts,60,0,'fir1'), size(data)), 'interp', 'on');
 ```
 
 Then we use the [std_readdata.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=std_readdata.m) to import the processed data and organize it according to the selected STUDY design, in this case, two conditions *synonyms* versus *non-synonyms*. The data array for each condition is 820 time samples, 61 channels and 5 subjects.
@@ -504,9 +504,9 @@ Then you can use the [std_plotcurve.m](http://sccn.ucsd.edu/eeglab/locatefile.ph
 each channel and plots it (either using the *erpdata* output array or using the *customdata* output array)
 
 ```matlab
-std_plotcurve(EEG(1).times, erpdata, 'chanlocs', ALLEEG(1).chanlocs);
+std_plotcurve(ALLEEG(1).times, erpdata, 'chanlocs', ALLEEG(1).chanlocs);
 customdata = cellfun(@squeeze, customdata, 'uniformoutput', false);
-std_plotcurve(EEG(1).times, customdata, 'chanlocs', ALLEEG(1).chanlocs);
+std_plotcurve(ALLEEG(1).times, customdata, 'chanlocs', ALLEEG(1).chanlocs);
 ```
 
 ![](/assets/images/custom_plot2.png)
@@ -518,7 +518,7 @@ figure;
 nCond = length(STUDY.design.variable(1).value);
 for iCond = 1:nCond
   rms = sqrt(mean(mean(customdata{iCond},3).^2,2));
-  hold on; plot(EEG(1).times, rms);
+  hold on; plot(ALLEEG(1).times, rms);
 end
 legend(STUDY.design.variable(1).value)
 setfont(gcf, 'fontsize', 16); % change font size
