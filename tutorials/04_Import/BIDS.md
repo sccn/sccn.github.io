@@ -44,7 +44,7 @@ Raw EEG data file often has events. However, BIDS also define events in dedicate
 
 The window also allows importing only some of the BIDS tasks, participants, sessions, runs or recordings, which is useful for large datasets. The rows for sessions, runs and recordings only appear when the dataset has them (the dataset used here has none, so the window above only shows tasks and participants).
 
-Finally, users may select an output folder for storing their EEGLAB STUDY. If a folder is not selected, EEGLAB will store STUDY files ''in place'' which means in the BIDS folder structure - resulting in the BIDS folder becoming non-BIDS compliant and failing to pass BIDS validation because of the additional EEGLAB files.
+Finally, users may select an output folder for storing their EEGLAB STUDY. By default, EEGLAB stores the STUDY and its datasets in the *derivatives/eeglab* subfolder of the BIDS folder, the place BIDS reserves for processed data, so the BIDS folder still passes BIDS validation. Avoid choosing the BIDS folder itself: the additional EEGLAB files would make it non-BIDS compliant.
 
 Press *Ok* when done.
 
