@@ -32,7 +32,7 @@ The alternative is either to use command-line programs *openneuro*, *aws*, or *d
 
 Importing the BIDS dataset as an EEGLAB study
 ----
-Start EEGLAB, then install the [EEG-BIDS](https://github.com/sccn/EEG-BIDS) EEGLAB plugin from the EEGLAB plugin manager using the <span style="color: brown">File → Manage EEGLAB extensions</span> menu item.
+Start EEGLAB. The [EEG-BIDS](https://github.com/sccn/EEG-BIDS) EEGLAB plugin comes with EEGLAB. If the <span style="color: brown">File → BIDS tools</span> menu is missing, install the plugin from the EEGLAB plugin manager using the <span style="color: brown">File → Manage EEGLAB extensions</span> menu item.
 
 Then select menu item <span style="color: brown">File → BIDS tools → Import BIDS folder to STUDY</span> and select the BIDS folder you have created. The following window pops up.
 
