@@ -175,13 +175,13 @@ STUDY = std_makedesign(STUDY, ALLEEG, 1, 'name','STUDY.design 1','delfiles','off
 % plot spectra
 STUDY = pop_specparams(STUDY, 'topofreq',10);
 chanlocs = eeg_mergelocs(ALLEEG.chanlocs); % get all channels from all datasets
-STUDY = std_specplot(STUDY,ALLEEG,'channels', {chanlocs.labels}, 'design', 1, 'ylim', [40 55]);
+STUDY = std_specplot(STUDY,ALLEEG,'channels', {chanlocs.labels}, 'design', 1);
 
 % revert default option
 pop_editoptions( 'option_storedisk', 0);
 ```
 
-A plot similar to the following one will appear. It might be slightly different as the options to remove the artifacts above have been changed.
+A plot similar to the following one will appear. It might be slightly different as the options to remove the artifacts above have been changed. The color scale and the map may also differ, as the figure was made with an earlier EEGLAB version.
 
 ![Screen Shot 2023-02-08 at 8 44 04 PM](https://user-images.githubusercontent.com/1872705/217720016-2b5573d5-5a04-46e3-ab42-ac65e37b9f1b.png)
 
@@ -236,15 +236,16 @@ Finding dipoles for ICA component and ICA component clustering may also be done 
 ```matlab
 % find dipoles for all ICA components of all subjects
 dipfitPath = fileparts(which('pop_dipfit_settings.m'));
-EEG = pop_dipfit_settings( EEG,'hdmfile', fullfile(dipfitPath, 'standard_BEM', 'standard_vol.mat'), ...
+ALLEEG = pop_dipfit_settings( ALLEEG,'hdmfile', fullfile(dipfitPath, 'standard_BEM', 'standard_vol.mat'), ...
 'coordformat','MNI','mrifile',fullfile(dipfitPath, 'standard_BEM', 'standard_mri.mat'), ...
 'chanfile',fullfile(dipfitPath, 'standard_BEM','elec','standard_1005.elc'), ...
 'coord_transform',[-4.8299e-05 1.4553e-05 -0.00010483 2.9747e-06 5.8989e-06 -1.5708 1 1 1] );
-EEG = pop_multifit( EEG,[],'threshold',100,'plotopt',{'normlen','on'});
+ALLEEG = pop_multifit( ALLEEG,[],'threshold',100,'plotopt',{'normlen','on'});
 
 % cluster dipoles which are close to each other and plot one cluster
+[STUDY, ALLEEG] = std_checkset(STUDY, ALLEEG); % add the new ICA components to the STUDY
 [STUDY ALLEEG] = std_preclust(STUDY, ALLEEG, 1,{'dipoles','weight',1});
-[STUDY] = pop_clust(STUDY, ALLEEG, 'algorithm','Affinity Propagation');
+[STUDY] = pop_clust(STUDY, ALLEEG, 'algorithm','kmeanscluster', 'clus_num', 10);
 STUDY = std_dipplot(STUDY,ALLEEG,'clusters',2, 'design', 1);
 ```
 

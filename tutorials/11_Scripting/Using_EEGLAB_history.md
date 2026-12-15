@@ -102,18 +102,16 @@ modify function calls. For example, open the script *doitagain.m* in the MATLAB 
 [ALLEEG EEG CURRENTSET ALLCOM] = eeglab;
 EEG = pop_loadset('filename','eeglab_data.set','filepath','/data/matlab/eeglab/sample_data/');
 [ALLEEG, EEG, CURRENTSET] = eeg_store( ALLEEG, EEG, 0 );
-EEG = eeg_checkset( EEG );
 pop_eegplot( EEG, 1, 1, 1);
 eeglab redraw;
 ```
 
-The first two lines are comments. They are followed by 6 commands:
+The first two lines are comments. They are followed by 5 commands:
 - The first command starts EEGLAB
 - The second command loads the tutorial dataset
 - The third command saves the dataset in EEGLAB memory
-- The fourth command check the dataset consistency
-- The fifth command plots the data
-- The sixth command refreshes the EEGLAB graphical interface (in case the current dataset was modified)
+- The fourth command plots the data
+- The fifth command refreshes the EEGLAB graphical interface (in case the current dataset was modified)
 
 Note: When the file was saved, an extra command, *\>\> eeglab redraw*
 was added at the end to ensure that the main graphic interface would be
@@ -182,11 +180,9 @@ EEG.history
 ans =
      EEG.etc.eeglabvers = '2020.0'; % this tracks which version of EEGLAB is being used, you may ignore it
      EEG = pop_loadcnt('/Users/arno/Downloads/TEST.CNT' , 'dataformat', 'auto', 'memmapfile', '');
-     EEG = eeg_checkset( EEG );
      EEG = pop_resample( EEG, 250);
-     EEG = eeg_checkset( EEG );
      EEG = pop_eegfiltnew(EEG, 'locutoff',1,'plotfreqz',1);
-     EEG = eeg_checkset( EEG )
+     pop_eegplot( EEG, 1, 1, 1);
 ```
 
 Alternatively, you can save the current dataset history by selecting the menu
@@ -201,7 +197,7 @@ In this case, we should have three datasets in EEGLAB, and this is the history f
 switch to dataset one (the original continuous dataset), by selecting menu
 item <span style="color: brown">Datasets → Dataset 1</span>, and then type *\>\>
 EEG.history* on the command line (as shown below), you will retrieve the same list of
-commands as above except for the last four. Dataset one is a copy saved in memory just
+commands as above except for the last three. Dataset one is a copy saved in memory just
 after the dataset was loaded. Dataset three
 is derived from dataset one, so it inherits all the history of
 modifications that were applied to it.
@@ -212,7 +208,6 @@ EEG.history
 ans =
      EEG.etc.eeglabvers = '2020.0'; % this tracks which version of EEGLAB is being used, you may ignore it
      EEG = pop_loadcnt('/Users/arno/Downloads/TEST.CNT' , 'dataformat', 'auto', 'memmapfile', '');
-     EEG = eeg_checkset( EEG );
 ```
 
 Repeating the process after selecting <span style="color: brown">Datasets → Dataset 2</span>, we obtain
@@ -223,9 +218,7 @@ EEG.history
 ans =
      EEG.etc.eeglabvers = '2020.0'; % this tracks which version of EEGLAB is being used, you may ignore it
      EEG = pop_loadcnt('/Users/arno/Downloads/TEST.CNT' , 'dataformat', 'auto', 'memmapfile', '');
-     EEG = eeg_checkset( EEG );
      EEG = pop_resample( EEG, 250);
-     EEG = eeg_checkset( EEG );
 ```
 
 Note: EEGLAB loading (and saving) dataset commands are not stored in the dataset history. The reason
@@ -322,8 +315,8 @@ command line should return the following text:
 
 ``` matlab
 [ALLEEG EEG CURRENTSET ALLCOM] = eeglab;
-EEG = pop_loadset( 'eeglab_data.set', '/matlab/eeglab/sample_data');
-[ALLEEG EEG CURRENTSET] = eeg_store(ALLEEG, EEG);
+EEG = pop_loadset('filename','eeglab_data.set','filepath','/matlab/eeglab/sample_data');
+[ALLEEG, EEG, CURRENTSET] = eeg_store( ALLEEG, EEG, 0 );
 ```
 The first command ([eeglab.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eeglab.m)) runs EEGLAB and initializes
 several EEGLAB variables listed in the function output. Except for
@@ -554,7 +547,7 @@ First, we plot ERP scalp maps from 0 ms to 500 ms using the [pop_topoplot.m](htt
 %% Plot ERP maps 
 % Every 100 ms from 0 ms to 500 ms [0:100:500]
 % Plot marks showing the locations of the electrodes on the scalp maps.
-pop_topoplot(EEG,1, [0:100:500] , 'ERP scalp topographies',[2:3] ,0, 'electrodes', 'on');
+pop_topoplot(EEG,1, [0:100:500] , 'Topographic plot',[2:3] ,0, 'electrodes', 'on');
 ```
 
 ![](/assets/images/topoplot_history2.png)
