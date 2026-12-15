@@ -56,7 +56,7 @@ DIPFIT is a single (or couple) dipole fitting algorithm to attribute the signals
 
 To access DIPFIT head model settings, select the EEGLAB menu item <span style="color: brown"> Tools → Source localization using DIPFIT → Head model and settings</span>. This will pop up the window below:
 
-![](../../assets/images/dipfit_settings_besa.png)
+![](../../assets/images/dipfit_settings_spherical_2026.png)
 
 The top list, *Select a head model*, specifies the type of head
 model -- spherical model, template boundary element model (BEM), or custom model. 
@@ -73,7 +73,7 @@ For this example, select *Template Boundary Element Model (MNI)*. Clicking on th
 * The entry *Head model file* contains the head model parameters (surface information, conductances, etc...). These are MATLAB files and may be edited. See the FieldTrip documentation for more information on the head model files. 
 * The edit box *Matrix to align chan. locs. with head model* is automatically updated to align the current electrode coordinates with the current head model. We co-registered the MNI average brain MRI with landmark electrode positions. For the average MRI image, we used a publicly available average brain image (average of 152 T1-weighted stereotactic volumes made available by the ICBM project) from the MNI database (Montreal Neurological Institute (MNI), Quebec). Co-registration of the MNI brain and the standard EEG landmarks was accomplished automatically using fiducials and the Cz (vertex) electrode position, then slightly adjusted manually. Using template channel locations is not ideal, and it is better to use the actual electrode locations compatible with the head model (see next section). The automatic update of the transformation matrix is not always performed, and sometimes you may need to align electrode coordinates and the head model manually, as explained in a later section.
 * The entry *Associated MRI file for plotting* contains the name of the MRI image to use for plotting. You may enter a custom or individual subject MR image file, assuming this file has first been normalized to the MNI brain. The [SPM software](https://www.fil.ion.ucl.ac.uk/spm/) will take a raw subject MRI as input and normalize it to the MNI brain template.
-* The entry *Associated coord. landmarks if any* (named *Associated channel locations if any* in older versions, as in the pictures of this page) contains the name of the template channel location file associated with the head model. This information is critical, as your dataset channel location file may be different from the template. If so, a co-registration transform is required to align your channel locations using the template locations associated with the model.
+* The entry *Associated coord. landmarks if any* (named *Associated channel locations if any* in older versions) contains the name of the template channel location file associated with the head model. This information is critical, as your dataset channel location file may be different from the template. If so, a co-registration transform is required to align your channel locations using the template locations associated with the model.
 * Edit box *Channels to omit from dipole fitting*. By pressing "*...*", a list of channels appears that allows users to exclude eye channels (or other, possibly non-head channels) from the dipole fitting procedure. For example, non-scalp channels should be removed prior to running dipole fitting. We advise excluding peri-ocular channel values from inverse source models because of poor conductance model geometry at the front of the head.
 
 ## Co-registration of head model and electrode locations
@@ -95,7 +95,7 @@ Press the *Look up locs* to look up your channel locations (by matching the chan
 
 ![](../../assets/images/chanlocs_bem.png)
 
-Press *Ok* on the window above and the channel editor window. Then go back to the head model settings using the <span style="color: brown"> Tools → Source localization using DIPFIT → Head model and settings</span> menu item. The window below will pop up. You can see that the matrix to align the electrode coordinate to the head model (edit box *Matrix to align chan. locs. with head model*) mainly contains -pi/2 (-1.5708), which correspond to a 90-degree rotation in the axial plane (also known as the transverse or horizontal plane). This is because EEGLAB assumes that the nose direction is along a specific axis, while the head model uses a different convention. The Talairach transformation matrix, a vector comprised of nine fields *\[shiftx shifty shiftz pitch roll yaw scalex scaley scalez\]*, is organized as follows:
+Press *Ok* on the window above and the channel editor window. Then go back to the head model settings using the <span style="color: brown"> Tools → Source localization using DIPFIT → Head model and settings</span> menu item, and select *Template Boundary Element Model (MNI)* again in the top list (in DIPFIT 5.6, the alignment matrix box stays empty until the model is selected). The window below shows the result. You can see that the matrix to align the electrode coordinate to the head model (edit box *Matrix to align chan. locs. with head model*) mainly contains -pi/2 (-1.5708), which correspond to a 90-degree rotation in the axial plane (also known as the transverse or horizontal plane). This is because EEGLAB assumes that the nose direction is along a specific axis, while the head model uses a different convention. The Talairach transformation matrix, a vector comprised of nine fields *\[shiftx shifty shiftz pitch roll yaw scalex scaley scalez\]*, is organized as follows:
 
 * The first 3 numbers *\[shiftx shifty shiftz\]* are the offset (in millimeters) along the x, y, and z axes. When equal to 0, no shift is applied.
 * The next 3 numbers *\[pitch roll yaw\]* are rotations along different planes in radian. *Yaw* means rotation in the horizontal plane around the z axis. *Pitch* and *Roll* are rotations around the x and y axes, respectively. When equal to 0, no rotation is applied.
@@ -103,7 +103,7 @@ Press *Ok* on the window above and the channel editor window. Then go back to th
 
 In this case, the only alignment required is a 90-degree rotation between the electrode coordinates and the coordinate system of the head model. In case no co-registration/alignment is required, you may also select the *No Co-Reg.* checkbox.
 
-![](../../assets/images/dipfit_settings_bem.png)
+![](../../assets/images/dipfit_settings_bem_2026.png)
 
 *Important note:* If you change your channel locations, make sure to go back to DIPFIT settings to update the coordinate transformation settings.
 
@@ -113,23 +113,23 @@ If you are using channel locations and/or labels *not* in the International 10-2
 
 Again, use the <span style="color: brown"> Tools → Source localization using DIPFIT → Head model and settings</span> menu item. Click on *Co-register* in the DIPFIT settings window. A window appears. Change the *resize* values to 1.5 for all axes to see the electrodes (we are undoing the alignment for illustrative purposes).
 
-![](../../assets/images/coregister_new1.png)
+![](../../assets/images/coregister_resize_2026.png)
 
-Here, the electrode locations are plotted on the head model. Each small red or green sphere indicates an electrode location, with fiducial locations (conventionally, the nasion and pre-auriculars) drawn as slightly bigger and darker spheres.
+Here, the electrode locations are plotted on the head model. Each small brown or green sphere indicates an electrode location, with fiducial locations (conventionally, the nasion and pre-auriculars) drawn as slightly bigger and darker spheres.
 
 Use the *Warp montage* button to align and scale your electrode locations (green) so that it becomes best aligned with the template electrode locations (brown) associated with the head model.
 
 A channel correspondence window will pop up:
 
-![Image:Pop_chancoresp.gif](../../assets/images/Pop_chancoresp.gif)
+![Image:Pop_chancoresp.gif](../../assets/images/pop_chancoresp_2026.png)
 
-The channel labels from your dataset electrode structure are shown in the right column, while the left column shows channel labels from the template channel file associated with the head model. Arrows in both columns indicate electrodes with the same labels in the other column. If your channels' labels do not correspond to the International 10-20 System labels used in the template montage, press the *Pair channels* button and choose the nearest channel to each of your dataset channels in the template montage.
+The channel labels from your dataset electrode structure are shown in the left column, while the right column shows channel labels from the template channel file associated with the head model. Arrows in both columns indicate electrodes with the same labels in the other column. If your channels' labels do not correspond to the International 10-20 System labels used in the template montage, press the *Pair channels* button and choose the nearest channel to each of your dataset channels in the template montage.
 
-When you press *Ok*, the function will perform the optimal linear 3-D warp (translation, rotation, and scaling) to align your channel montage to the template montage associated with the head model. The result will be shown in the channel montage window (see below). You may press the *Labels on* button to toggle the display of your channels' label (green) or the template channels associated with the head model (red). You may also restrict the display to subsets of channels using the *Electrodes* buttons.
+When you press *Ok*, the function will perform the optimal linear 3-D warp (translation, rotation, and scaling) to align your channel montage to the template montage associated with the head model. The result will be shown in the channel montage window (see below). You may press the *Labels on* button to toggle the display of your channels' label (green) or the template channels associated with the head model (brown). You may also restrict the display to subsets of channels using the *Electrodes* buttons.
 
 <u>Manual fine-tuning:</u> To finely tune the alignment manually, repeatedly edit the values in the edit boxes, which correspond to the *\[shiftx shifty shiftz pitch roll yaw scalex scaley scalez\]* transformation mentioned previously. The resulting co-registration window should look something like this:
 
-![Image:coregister_new2.png](../../assets/images/coregister_new2.png)
+![Image:coregister_new2.png](../../assets/images/coregister_aligned_2026.png)
 
 If you want to retain your modifications, press *Ok* to update the DIPFIT settings window. This will display the resulting Talairach transformation matrix in the edit box *Matrix to align chan. locs. with head model*. In this specific case, you may press the *Cancel* button in the co-registration interface since no further alignment was necessary (we performed co-registration for illustrative purposes on a dataset that did not require further alignment). Then press *Ok* in the DIPFIT settings window and proceed to localization in the next section of the tutorial.
 
