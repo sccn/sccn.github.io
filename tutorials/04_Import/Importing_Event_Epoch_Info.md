@@ -79,7 +79,7 @@ the third a parameter describing the event (for example, the stimulus position).
 
 <table>
 <tr>
-<td><strong>Onset</strong></td>
+<td><strong>Latency</strong></td>
 <td><strong>Type</strong></td>
 <td><strong>Position</strong></td>
 </tr>
@@ -128,7 +128,10 @@ MATLAB array or ASCII file</span>
 Browse for the tutorial text file [tutorial_eventtable.txt](http://sccn.ucsd.edu/eeglab/download/tutorial_eventtable.txt), set the number of header lines to 1
 (for the first line of the file, which gives the column field names), and
 set the input fields (i.e., the names associated with the columns in the
-array) to *latency type position*. If these field names are quoted or
+array) to *latency type position*. Also enter *NaN* in the *Align event
+latencies to data events* box (its default is 0): the random dataset
+already holds the events extracted from channel 33, and aligning the new
+events to them would shift their latencies. If these field names are quoted or
 separated by commas, these extra characters are ignored. (NOTE: It is
 necessary to use the names *latency* and *type* for two of the fields.
 EEGLAB uses these two field names to extract, sort, and display events. These fields must be lowercase since MATLAB is case sensitive.) Event latencies may be in seconds, milliseconds, or samples in the text file, although they are always stored in EEGLAB in samples.
@@ -247,7 +250,7 @@ import menu for E-Prime files.
 
 ### Importing Neuroscan .DAT information files
 
-A sample .DAT file [TEST.DAT](http://sccn.ucsd.edu/eeglab/download/TEST.DAT) associated with the sample [TEST.CNT](http://sccn.ucsd.edu/eeglab/download/TEST.CNT) continuous file are available for download for testing purposes. Reading these files requires the *neuroscanio* plugin, which you may install using menu item <span style="color: brown">File → Manage EEGLAB extensions</span>. Import the CNT file using menu item <span style="color: brown">File → Import data → Using EEGLAB functions and plugins → From Neuroscan .CNT file</span>. Both the .DAT file and the .CNT files must contain the same number of events (in this case, 100). Neuroscan .DAT files contain data epoch information, so after importing the CNT file into EEGLAB, you must first extract data epochs. To do so, use the menu item <span style="color: brown">Tools → Extract epochs</span>. Select a time window from -0.1 to 0.5, and make sure 100 epochs are generated (if your time window is too large, some epochs at the onset and outset might be removed). Then to import the Neuroscan .DAT file, use the menu item <span style="color: brown">File → Import epoch info → From Neuroscan .DAT file</span>. After selecting the file to import, a second window appears:
+A sample .DAT file [TEST.DAT](http://sccn.ucsd.edu/eeglab/download/TEST.DAT) associated with the sample [TEST.CNT](http://sccn.ucsd.edu/eeglab/download/TEST.CNT) continuous file are available for download for testing purposes. Reading these files requires the *neuroscanio* plugin, which you may install using menu item <span style="color: brown">File → Manage EEGLAB extensions</span>. Import the CNT file using menu item <span style="color: brown">File → Import data → Using EEGLAB functions and plugins → From Neuroscan .CNT file</span>. Both the .DAT file and the .CNT files must contain the same number of events (in this case, 100). Neuroscan .DAT files contain data epoch information, so after importing the CNT file into EEGLAB, you must first extract data epochs. To do so, use the menu item <span style="color: brown">Tools → Extract epochs</span>. Select a time window from -0.1 to 0.72 s, and make sure 100 epochs are generated (if your time window is too large, some epochs at the onset and outset might be removed: with this file, a window ending at 0.75 s or later gives 99 epochs). The window must end after the longest reaction time of the .DAT file (717 ms): a reaction time after the end of its epoch makes MATLAB print *eeg_lat2point(): Points out of range detected. Points replaced with maximum value*, and the reaction time event is placed at the end of the epoch. Then to import the Neuroscan .DAT file, use the menu item <span style="color: brown">File → Import epoch info → From Neuroscan .DAT file</span>. After selecting the file to import, a second window appears:
 
 ![Image:Pop_loaddat.gif](/assets/images/Pop_loaddat.gif)
 
@@ -258,6 +261,9 @@ time latencies in these epochs. For instance, you might decide that a
 value of *1000* (ms) would indicate that the subject did not respond.
 (If all the epochs of the experiment already have a reaction time, do
 not enter anything here.)
+
+Keep the default *1000* for this file and press *OK*: 46 reaction time
+events are added to the 100 epochs.
 
 ### Importing epoch info (MATLAB array or text file) into EEGLAB
 
@@ -301,7 +307,7 @@ event file might look something like this:
 <tr>
 <td>3</td>
 <td>Correct</td>
-<td>553</td>
+<td>453</td>
 </tr>
 <tr>
 <td>4</td>
@@ -310,8 +316,13 @@ event file might look something like this:
 </tr>
 <tr>
 <td>5</td>
-<td>Wrong</td>
+<td>Correct</td>
 <td>430</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Wrong</td>
+<td>525</td>
 </tr>
 <tr>
 <td>...</td>
@@ -449,9 +460,13 @@ To insert new events manually, select the <span style="color: brown">Edit
 event before the current event. The *Append event* button adds an event
 *after* the current event. After a new event has been inserted or
 appended, its event-field information can immediately be changed in the
-corresponding boxes. For instance, to insert an event of type *new* 500
-ms after the onset of the time-locking stimulus, enter *new* in the
-event *type* edit box, and 500 in the event *latency* edit box.
+corresponding boxes. The latency unit depends on the data. In epoched
+data, latencies are in milliseconds relative to the time-locking event:
+to insert an event of type *new* 500 ms after the onset of the
+time-locking stimulus, enter *new* in the event *type* edit box, and 500
+in the event *latency* edit box. In continuous data, such as the tutorial
+dataset in the window below, the box reads *Latency (sec)* and latencies
+are in seconds from the start of the recording.
 Note: If you click on the *cancel* button, none of the new
 information will be saved.
 

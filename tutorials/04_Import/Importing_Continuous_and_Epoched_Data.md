@@ -146,12 +146,11 @@ analysis).
 For instance typing *>> whos* under MATLAB might return:
 
 ``` matlab
-Name                       Size               Bytes                 Class
-avgcond1                   31x600             148800                double array
-avgcond2                   31x600             148800                double array
-avgcond3                   31x600             148800                double array
+  Name          Size             Bytes  Class     Attributes
 
-Grand total is 55800 elements using 446400 bytes
+  avgcond1      31x600          148800  double
+  avgcond2      31x600          148800  double
+  avgcond3      31x600          148800  double
 ```
 
 Note: If necessary, transpose the arrays (so rows=channels,
@@ -164,7 +163,10 @@ this example). Then concatenate the arrays.
 
 Finally, you will need to import concatenated data averages into EEGLAB as MATLAB arrays.
 Select menu item <span style="color: brown">File → Import data → Using EEGLAB functions and plugins → From
-ASCII/float file or MATLAB array</span> as shown in one of the previous sections.
+ASCII/float file or MATLAB array</span> as shown in one of the previous sections, enter *allcond*
+as the MATLAB variable and *1000* as the sampling rate. Also enter *600* in the *Time points per
+epoch* box and *-0.1* in the *Start time (sec)* box: otherwise, EEGLAB imports the averages as one
+continuous recording of 1800 points instead of three epochs.
 
 ### Other/unsupported data formats
 
