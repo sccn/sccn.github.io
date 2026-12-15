@@ -191,7 +191,7 @@ ERP images are plotted with parameters set when pre-computing measures. In parti
 
 ### Plotting ERSPs and ITCs
 
-Press the *Plot ITC* button. This shows inter-trial coherence for the *animal* and *distractor* conditions. It appears that the ITC values are of lower amplitude for the *distractor* condition, although we would need to run statistics to confirm that observation.
+Press the *Plot ITC* button. This shows inter-trial coherence for the *animal* and *distractor* conditions. The ITC values look similar in the two conditions. We would need to run statistics to test for a difference.
 
 ![](/assets/images/studyplot34.png) 
 
@@ -203,7 +203,7 @@ As for ERPs and spectra, it is possible to plot scalp topographies in specific t
 
 ![](/assets/images/studyplot35.png) 
 
-Now press the *Plot ERSPs* button. The following scalp topographies are shown. It appears that spectral power is lower in the *distractor* than the *animal* condition. Again, we would need to run statistics to confirm this observation.
+Now press the *Plot ERSPs* button. The following scalp topographies are shown. It appears that spectral power is higher in the *distractor* than in the *animal* condition. Again, we would need to run statistics to confirm this observation.
 
 ![](/assets/images/studyplot36.png) 
 

@@ -114,27 +114,24 @@ Creating a new STUDY
 -----------------
 To create a *STUDY*, select the
  <span style="color: brown">File → Create study → Browse for datasets</span> menu item.
+A window with one row per dataset opens (ten rows per page, the *>* button at the bottom shows more rows). On the first row, press the browse button ("...") and select a dataset. Do so for the nine other datasets. The *subject* and *condition* columns are filled automatically. This is because the datasets already contained this
+information. For instance, if you were to load this dataset into
+EEGLAB by selecting the <span style="color: brown">Edit → Dataset info</span> menu item, you would be able to edit the *subject*, *condition*, *group*, *session*, and *run* for this dataset. You may also edit this information within the study itself. Press *Ok* to create the *STUDY*.
+
+Then select the <span style="color: brown">Study → Edit study info</span> menu item. In this window, enter a name for the *STUDY*
+('N400'), and a short description of the study ('Auditory task:
+Synonyms Vs. Non-synonyms, N400'). Here, we do not add notes about the
+study, but we recommend that you do so for your own studies. The
+accumulated notes will always be loaded with the study, easing later
+analyses, and re-analyses.
 
 Another option is to load into
 EEGLAB all the datasets you want to include in the study and select
 the 
 <span style="color: brown">File → Create study → Using all loaded datasets</span> menu item. 
-A blank interface similar to the one described below
-will appear. In this window, enter a name for the *STUDY*
-('N400'), and a short description of the study ('Auditory task:
-Synonyms Vs. Non-synonyms, N400'). 
+The same window opens, with the loaded datasets already listed.
 
-Here, we do not add notes about the
-study, but we recommend that you do so for your own studies. The
-accumulated notes will always be loaded with the study, easing later
-analyses, and re-analyses. Note that here the fields *Subject* and *Condition* (above) have been filled
-automatically. This is because the datasets already contained this
-information. For instance, if you were to load this dataset into
-EEGLAB by selecting the <span style="color: brown">Edit → Dataset info</span> menu item, you would be able to edit the *subject*, *condition*, *group*, *session*, and *run* for this dataset. You may also edit this information within the study itself.
-
-Click on the *Browse* button in the first blank location and select a dataset name. Do so for other datasets as well. 
-
-The interface window should then look like the following:
+The window should then look like the following:
 
 ![](/assets/images/studycreate_2026.png)
 
@@ -154,7 +151,7 @@ was only one subject group.
 
 The checkbox at the bottom of the window removes all current cluster information and will be explained when we perform ICA component clustering.
 
-After you have finished adding datasets to the study, press *Ok* in the [pop_study.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_study.m) GUI to import all the datasets.
+After you have finished editing the study information, press *Ok* in the [pop_study.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_study.m) GUI.
 
 We strongly recommend that you also save the *STUDY* by selecting the EEGLAB
 menu item <span style="color: brown">File → Save study as</span> after closing the [pop_study.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_study.m) window.
@@ -164,7 +161,7 @@ Loading an existing STUDY
 
 Either use the studyset created in the previous section or load
 another studyset. To load a studyset, select the <span style="color: brown">File → Load existing study</span> menu item. Select the file
-*N400.study* in the folder *STUDY5subjects*. After loading or creating a
+*n400.study* in the folder *STUDY5subjects*. After loading or creating a
 study, the main EEGLAB interface should look like this:
 
 ![Study Window](/assets/images/guistudy.png)
