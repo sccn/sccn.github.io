@@ -41,7 +41,7 @@ brings up the [pop_erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=p
 
 Enter the channel number (27 or click on the "..." button to select channel *POz*), a trial-smoothing value of *1*, and press *Ok*.
 
-![](/assets/images/I82pop_erpimage.jpg)
+![](/assets/images/erpimage_window_2026.png)
 
 
 An ERP image is a rectangular colored image in which every horizontal
@@ -57,10 +57,10 @@ The head plot (top left) containing
 a red dot indicates the position of the selected channel in the
 montage. Both of these plotting features (as well as several others) can
 be turned off in the [pop_erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_erpimage.m) pop-up window (above).
-See checkboxes *plot ERP* and *plot scalp map*.
+See checkboxes *Plot ERP* and *Plot scalp map*.
 
 
-![](/assets/images/1ERPimagesmooth.gif)
+![](/assets/images/erpimage_raw_2026.png)
 
 
 Since activity in single trials contains many variations, it may be
@@ -81,7 +81,7 @@ problem with this feature, you may type *\>\>eegh(0)* on the MATLAB
 command line to clear the history.
 
 
-![](/assets/images/1ERPimage27.gif)
+![](/assets/images/erpimage_smooth10_2026.png)
 
 **ERP image with large numbers of trials**. When plotting a large number of trials, it is not necessary to plot
 each (smoothed) trial as a horizontal line. (The screen and/or printer
@@ -126,7 +126,7 @@ Below, we demonstrate sorting the same trials in order of response time event la
 
 Use menu item <span style="color: brown"> Plot → Channel ERP image</span> to call the [pop_erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_erpimage.m) window again:
 - First press the button *Epoch-sorting field*, and select *latency*. 
-- Next, press the button *Event type*, and select *rt*. 
+- Next, press the button *Event type(s)*, and select *rt*. 
 - Enter *Event time
 range* of *-200 800* ms to plot activity immediately following
 stimulus onsets.
@@ -138,7 +138,7 @@ only plots the epochs with an rt event, here 75 trials.
  
  
 
-![](/assets/images/ERPimagelatency.gif)
+![](/assets/images/erpimage_window_rt_2026.png)
 
 *Note*: In this and some other interactive pop-windows, holding the
 mouse cursor over the label above a text-entry box for a few seconds
@@ -147,13 +147,14 @@ pops up an explanatory comment.
 Now, the [erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=erpimage.m) figure below appears. The curved black line corresponds to the latency time of the event (rt) we are sorting
 by.
 
-![](/assets/images/1ERPimagelatency.gif)
+![](/assets/images/erpimage_rt_2026.png)
 
 In general, the user can sort on any event field value.
 
 For example, call back the [pop_erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_erpimage.m) window, press
 the *Epoch-sorting Field* button, and select *position* instead of
-*latency*. Remove *rt* from the *Event type* box. Finally, enter *yes*
+*latency*. Replace *rt* with *square* in the *Event type(s)* box (the stimulus 
+events hold the position; leaving this box empty returns an error in EEGLAB 2026.1.0). Finally, enter *yes*
 under the *Rescale* box. Press *Ok*. 
 
 In the resulting plot, trials are sorted by stimulus position (1
@@ -167,13 +168,13 @@ regions.
 variable explicitly (see [erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=erpimage.m) help).
 
 
-![](/assets/images/1ERPimageposition.gif)
+![](/assets/images/erpimage_position_2026.png)
 
 ### Using the *Align* parameter
 
 Now, reselect the *latency* of the *rt* events as the trial-sorting
 variable (press the *Epoch-sorting field* button to select *latency*
-and press the *Event type* button to select *rt*). Enter *no* under
+and press the *Event type(s)* button to select *rt*). Enter *no* under
 *Rescale* (else, reaction times would be automatically normalized).
 
 Use the *Align* input to re-align the single-trial data based on the
@@ -196,7 +197,7 @@ of the ERP image. The ERP-image function shows these as green (0) and
 returns these values as *NaN*s (MATLAB not-a-number).
 
 
-![](/assets/images/1ERPimageinfedit.gif)
+![](/assets/images/erpimage_window_align_2026.png)
 
 
 The ERP image figure (below) will be created. Here, the straight
@@ -206,7 +207,7 @@ stimulus was presented in each trial. Compare the figure below with
 the previous non-aligned, RT-sorted ERP image.
 
 
-![](/assets/images/1ERPimageinf.gif)
+![](/assets/images/erpimage_align_2026.png)
 
 
 ### Sorting trials by EEG phase value
@@ -231,13 +232,13 @@ then in the *Sort trials by phase* section, complete the following fields as ind
 - *Sort trials by phase → Frequency*: *10* (Hz) 
 - *Sort trials by phase → Window center*: *0*(ms) 
 
-![](/assets/images/I84pop_erpimage.jpg)
+![](/assets/images/erpimage_window_phase_2026.png)
 
 
 We then obtain the ERP-image figure below.
 
 
-![](/assets/images/1ERPimage10.gif)
+![](/assets/images/erpimage_phase10_2026.png)
 
 
 Note that the activity before the stimulus onset the oblique red stripe is
@@ -275,7 +276,7 @@ P400 ERP appears.
 
 
 
-![](/assets/images/1ERPimage1050.gif)
+![](/assets/images/erpimage_phase10_50pct_2026.png)
 
 
 Our interpretation (above) of these trials as representing phase
@@ -315,13 +316,13 @@ frequency range instead of one frequency (e.g., *10* as before) tells
 in the input data (here between 9 and 11 Hz).
 
 
-![](/assets/images/I84pop_erpimage2.jpg)
+![](/assets/images/erpimage_window_itc_2026.png)
 
 
 The following window is created.
 
 
-![](/assets/images/I84Coher_freq.jpg)
+![](/assets/images/erpimage_itc_2026.png)
 
 
 Two additional plot panels appear below the ERP panel (&micro;V). The middle
@@ -368,10 +369,10 @@ vertical mark at 500 ms (here for illustrative purpose only)
 window
 - Enter *-3 3* under *Amplitude limits (dB)*.
 
-![](/assets/images/I85pop_erpimage.jpg)
+![](/assets/images/erpimage_window_amps_2026.png)
 
 The [erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=erpimage.m) figure below appears.
 
-![](/assets/images/I85erpimage.jpg)
+![](/assets/images/erpimage_amps_2026.png)
 
 
