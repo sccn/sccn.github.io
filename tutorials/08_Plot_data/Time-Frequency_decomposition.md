@@ -31,7 +31,7 @@ To detect transient *event-related spectral perturbation,* or ERSP,
 (event-related shifts in the power spectrum) and inter-trial coherence
 (ITC) (event-related phase-locking) events in epoched EEGLAB datasets,
 select <span style="color: brown">Plot → Channel time-frequency</span> calling the [pop_newtimef.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_newtimef.m) function. Below, we
-enter *14* (Cz) for the *Channel number*. We let the other defaults remain. We press *Ok*.
+enter *14* (Cz) for the *Channel number* and *'winsize', 128* in the *Optional newtimef() arguments* edit box (see the note below). We let the other defaults remain. We press *Ok*.
 
 Note the default "Wavelet cycles" entry is *3 0.8*.
 As explained in the help message for the *newtimef.m* function, this means
@@ -48,9 +48,9 @@ panes.
 *Note*: This information does not set the lowest frequency to be
 analyzed. By current default, the lowest frequency window is about 0.5
 seconds long. Using three cycles in 0.5 seconds sets the lowest frequency
-analyzed to about 6 Hz. To make this lowest frequency near 3 Hz, we
-would need to add the optional *newtimef.m* argument " 'winsize',
-xxx " where xxx is the sampling rate of the data (also
+analyzed to about 6 Hz. To make this lowest frequency near 3 Hz, as in
+this example, we add the optional *newtimef.m* argument " 'winsize',
+xxx " where xxx is the sampling rate of the data (128 for the tutorial data, also
 shown on the blue EEGLAB menu window). This would specify that the
 window length ('winsize') at the lowest frequency should be xxx samples
 long (i.e., 1 sec long). If we were using 1 cycle, the lowest frequency
@@ -67,7 +67,7 @@ mean event-related changes in spectral power (from pre-stimulus
 baseline) at each time during the epoch and at each frequency (\< 50
 Hz). To inspect these changes more closely, click on the color image.
 A new window will pop up. Enabling MATLAB zoom allows zooming into
-any desired time/frequency window. The ERSP image shows a brief decrease in power at about 370 ms at 8 Hz (click on the
+any desired time/frequency window. The ERSP image shows a brief decrease in power at about 420 ms at 8 Hz (click on the
 image to zoom in and determine the exact frequency), a power increase
 centered at 13.5 Hz and starting at 300 ms. More spectral changes
 occur at 20-28 Hz. The left panel adjacent to the top image shows the baseline mean power spectrum, and the
@@ -80,8 +80,8 @@ frequencies. We previously encountered the ITC when we explained the
 that the EEG activity at a given time and frequency in single trials
 becomes phase-locked (not phase-random with respect to the
 time-locking experimental event). Here, ITC
-briefly increases at about 10 Hz (at about the same time as the power increase
-in the *upper panel*). 
+briefly increases at the lowest frequencies (3 to 5 Hz, at about 330 ms), at about the same time as the power increase
+in the *upper panel*. 
 
 The help message for the 
 [newtimef.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=newtimef.m)
@@ -93,7 +93,7 @@ and curve plotted, and their meanings.
 ### Masking for significance
 
 Select <span style="color: brown">Plot → Channel time-frequency</span> and 
-enter *14* (Cz) for the *Channel number*. Use *.05* for the *Bootstrap
+enter *14* (Cz) for the *Channel number* and *'winsize', 128* in the *Optional newtimef() arguments* edit box as before. Use *.05* for the *Bootstrap
 significance level*, and check the *FDR correct* checkbox to correct for multiple
 comparisons using the False Discovery Rate method (see statistics [Appendix](/tutorials/ConceptsGuide/statistics_theory.html) for more information). Press *Ok*.
 
