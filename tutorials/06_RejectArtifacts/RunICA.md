@@ -275,11 +275,18 @@ Now press
 Another common type of artifact is the muscle artifact component. Such a component is
 spatially localized and shows high power at high frequencies (20-50 Hz
 and above). No component of the decomposition above shows this pattern clearly, 
-so the example below (component 32) comes from an earlier decomposition 
-of the same data cut into epochs, plotted with an older version of EEGLAB.
+so the example below comes from another dataset, an epoched dataset of a Sternberg 
+memory task recorded with 71 channels. Two features make it a muscle component: 
+its scalp map is focused on a small area at the front edge of the head, and its 
+power spectrum rises from 5 to 20 Hz and stays high above 20 Hz, whereas the 
+spectrum of brain activity decreases as frequency increases.
 
+<!-- Muscle component example, for future reference: study stern3s.study (the study
+that the "eeglab study" command loads), subject S03, dataset S03/S03.set, component 30,
+ICLabel muscle probability 98 % (0.981), Plot > Component properties with
+'freqrange', [2 50], EEGLAB 2026.1.0, MATLAB R2022b, December 15, 2026. -->
 
-![](/assets/images/I94component32_properties.jpg)
+![](/assets/images/ica_muscle_component_2026.png)
 
 
 Other artifactual components often encountered are single-channel (channel-pop) 
