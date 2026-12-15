@@ -43,14 +43,14 @@ default in *Components to include in the analysis*. Press *Ok*.
 
 
 
-![](/assets/images/Channelspectraedit.gif)
+![](/assets/images/ica_spectopo_window_2026.png)
 
 
 
 The [spectopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=spectopo.m) window (below) appears.
 
 
-![](/assets/images/Spectopocomps.gif)
+![](/assets/images/ica_spectopo_fig_2026.png)
 
 
 
@@ -68,7 +68,7 @@ To do so, go back to the previous interactive window:
  - Choose explicitly to plot component's contribution at channel *27* (POz) where
 power appears to be maximum at *10* Hz using the *Electrode number to
 analyze ...:* field, 
-- Uncheck the checkbox *\[checked\] compute component
+- Uncheck the checkbox *\[Checked\] Compute comp
 spectra...*. 
 - Set percent to *100* as before.
 - Display *6*
@@ -80,14 +80,14 @@ will be shown)
 - Press *Ok* when done.
 
 
-![](/assets/images/Channelspectraedit1.gif)
+![](/assets/images/ica_spectopo_window_poz_2026.png)
 
 
 
 The [spectopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=spectopo.m) figure appears (as below).
 
 
-![](/assets/images/I102spectopo.jpg)
+![](/assets/images/ica_spectopo_fig_poz_2026.png)
 
 
 
@@ -95,17 +95,17 @@ The [spectopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=spectopo.m) fig
 The following text is displayed on the MATLAB command line:
 
 ```matlab
-    Component 1 percent variance accounted for: 3.07
-    Component 2 percent variance accounted for: 3.60
-    Component 3 percent variance accounted for: -0.05
-    Component 4 percent variance accounted for: 5.97
-    Component 5 percent variance accounted for: 28.24
-    Component 6 percent variance accounted for: 6.15
-    Component 7 percent variance accounted for: 12.68
-    Component 8 percent variance accounted for: -0.03
-    Component 9 percent variance accounted for: 5.04
-    Component 10 percent variance accounted for: 52.08
-    Component 11 percent variance accounted for: 0.79
+    Component 1 percent variance accounted for:   4.80
+    Component 2 percent variance accounted for:   4.12
+    Component 3 percent variance accounted for:  -0.07
+    Component 4 percent variance accounted for:   9.38
+    Component 5 percent variance accounted for:  21.46
+    Component 6 percent variance accounted for:   3.78
+    Component 7 percent variance accounted for:  13.50
+    Component 8 percent variance accounted for:   1.72
+    Component 9 percent variance accounted for:   6.51
+    Component 10 percent variance accounted for:  50.26
+    Component 11 percent variance accounted for:   0.58
     ....
 ```
 
@@ -116,7 +116,7 @@ component back-projection will be 0, and pvaf will be 100%.
 If the component has zero variance, it accounts for none of the data, and pvaf =
 0%. 
 Pvaf may be negative (meaning: "If you remove this
-component, spectral power actually gets larger, not smaller!"), as for components 3 and 8 above. Pvaf can never be larger than 100%. 
+component, spectral power actually gets larger, not smaller!"), as for component 3 above. Pvaf can never be larger than 100%. 
 According to
 the variance accounted for output above, component 10 accounts for more
 than 50% of power at 10 Hz for channel POz. Note: A channel number has
@@ -132,18 +132,18 @@ The first step is to visualize component ERPs. To Plot component ERPs,
 select <span style="color: brown">Plot → Component ERPs → In rectangular array</span>, which calls the [pop_plotdata.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_plotdata.m) function. Then
 press *Ok*.
 
-![](/assets/images/Rectarrayedit.gif)
+![](/assets/images/ica_plotdata_window_2026.png)
 
 The [pop_plotdata.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_plotdata.m) window below pops up, showing the average ERP
-for all 31 components.
+for all 32 components.
 
-![](/assets/images/I103pop_plotdata.jpg)
+![](/assets/images/ica_plotdata_fig_2026.png)
 
 Click on the component-1 trace (above) to plot this trace in a new window
 (as below).
 
 
-![](/assets/images/I103single_plotdata.jpg)
+![](/assets/images/ica_plotdata_comp1_2026.png)
 
 To plot the contribution of component ERPs to the data ERP, select
 <span style="color: brown">Plot → Component ERPs → with component maps</span>,
@@ -151,11 +151,11 @@ which calls the [pop_envtopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=
 Simply press *Ok* to plot the 7
 components that contribute the most to the dataset's average ERP.
 Note that artifactual components can be subtracted from the data before
-plotting the ERP using the *Indices of components to subtract ...* edit
+plotting the ERP using the *Component numbers to remove from data before plotting* edit
 box. Press *Ok*.
 
 
-![475](/assets/images/Pop_envtopo.gif)
+![475](/assets/images/ica_envtopo_window_2026.png)
 
 
 
@@ -165,16 +165,16 @@ indicates the data envelope (i.e., minimum and maximum of all channels at
 every time point), and the colored lines show the component ERPs.
 
 
-![375](/assets/images/Envtopo.gif)
+![375](/assets/images/ica_envtopo_fig_2026.png)
 
 
 
 The picture above looks messy, so again call the [pop_envtopo.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_envtopo.m) 
-window and zoom in on time range from *200* ms to *500* ms
-post-stimulus, as indicated below.
+window and rank the component contributions in the time range from *200* ms to *500* ms
+post-stimulus (second edit box), as indicated below.
 
 
-![475](/assets/images/Pop_envtopo2.gif)
+![475](/assets/images/ica_envtopo_window_200_500_2026.png)
 
 
 
@@ -182,18 +182,20 @@ We can see (below) that near 400 ms component 1 contributes most
 strongly to the ERP.
 
 
-![375](/assets/images/Envtopo2.gif)
+![375](/assets/images/ica_envtopo_fig_200_500_2026.png)
 
 
 
 
-On the command line, the function also returns the percent variance
-accounted for by each component:
+On the command line, the function also prints the maximum mean power of the
+back-projection of each component in this time range, and the percent of the 
+power accounted for (*ppaf*) by the plotted components together:
 
-    IC4 pvaf: 31.10%
-    IC2 pvaf: 25.02%
-    IC3 pvaf: 16.92%
+    IC1 maximum mean power of back-projection: 138.723
+    IC2 maximum mean power of back-projection: 8.46618
+    IC3 maximum mean power of back-projection: 0.6743
     ...
+    Summed component 'ppaf' in interval [203.125  500] ms: 87.11%
 
 
 
@@ -209,14 +211,14 @@ for plotting channel ERP images, but instead of visualizing activity at
 one electrode, the function here plots the activation of one component.
 
 Copy the parameters in the interactive window to sort trials
-by phase at 10 Hz and 0 ms, to image reaction time, power and
+by phase near 10 Hz (9 to 11 Hz) in a window centered at -150 ms, to image reaction time, power and
 Inter-Trial Coherence (see the channel [ERP image tutorial](/tutorials/08_Plot_data/Plotting_ERP_images.html) for more
 information).
 
-![](/assets/images/Componenterpedit.gif)
+![](/assets/images/ica_erpimage_window_2026.png)
 
 
-For component 6 shown below, we observe in the [pop_erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_erpimage.m) figure
+For component 10 shown below, we observe in the [pop_erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_erpimage.m) figure
 that phase at the analysis frequency (9Hz to 11Hz) is evenly distributed
 in the time window -300 to 0 ms (as indicated by the bottom trace
 showing the inter-trial coherence (ITC) or phase-locking factor). 
@@ -225,10 +227,11 @@ component accounts for much of the EEG power at 10 Hz, but for little if
 any of the average ERP.
  Overall, the mean power at the analysis frequency
 does not change much across time (middle blue trace), and the phase at the
-analysis frequency is not reset by the stimulus (bottom blue trace).
+analysis frequency is only weakly reset by the stimulus (the bottom blue trace rises a little 
+above the non-significant region between about 230 and 400 ms).
 Here again, the blue-shaded regions indicate non-significant regions.
 
-![](/assets/images/I105erpimage.jpg)
+![](/assets/images/ica_erpimage_comp10_2026.png)
 
 
 Note that the scale and polarity information is distributed in the ICA
@@ -247,7 +250,7 @@ component activation(s) at that channel:
 Note that the ERP is reversed in polarity and that the
 power's unit has changed.
 
-![](/assets/images/I105erpimage2.jpg)
+![](/assets/images/ica_erpimage_comp10_poz_2026.png)
 
 In the next section, we show how to use EEGLAB to perform and visualize
 time/frequency decompositions of independent
@@ -292,7 +295,7 @@ automatically use the spline file you have generated when plotting ERP
 3-D scalp maps. Select components *1, 2, 3, 4, 5* (below), set the *headplot options* to " 'view', [0 90] " and press *Ok*.
 
 
-![](/assets/images/3Dcomponentedit.gif)
+![](/assets/images/ica_headplot_window_2026.png)
 
 
 The [pop_headplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_headplot.m) window below appears. You may use the
@@ -300,7 +303,7 @@ MATLAB rotate 3-D option to rotate these headplots. Else,
 enter a different *view* angle in the window above.
 
 
-![](/assets/images/93ICA_3D.jpg)
+![](/assets/images/ica_headplot_fig_2026.png)
 
 For more information on this interface and how to perform
 coregistration between electrodes and head models, see the [Plotting ERP Data in
