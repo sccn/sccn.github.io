@@ -170,8 +170,9 @@ To scroll through component activations (time courses), select
 <span style="color: brown">Plot → Component activations (scroll)</span>.
 Scrolling through the ICA activations, one may easily spot components
 accounting for characteristic artifacts. For example, in the scrolling 
-[eegplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eegplot.m) below, component 3 appears to account primarily for
-blinks (we will learn how to recognize components in this tutorial).
+[eegplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eegplot.m) below (taken from an earlier decomposition), component 3 appears to account primarily for
+blinks. In the decomposition shown in the rest of this page, the blink component is 
+component 6 (we will learn how to recognize components in this tutorial).
 
 ![](/assets/images/Scrollcomponentact2.png)
 
@@ -188,7 +189,7 @@ function several times for smaller groups of channels (e.g., *1:30* ,
 *31:60* , etc.). Below we ask for the first 12 components (*1:12*) only,
 and choosing to set 'electrodes', 'off'.
 
-![](/assets/images/I92pop_topoplot.jpg)
+![](/assets/images/ica_topoplot_window_2026.png)
 
 The following [topoplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=topoplot.m) window appears, showing the scalp
 map projection of the selected components. Note that the scale in the
@@ -197,7 +198,7 @@ activity time course also uses arbitrary units. However, the component's
 scalp map values multiplied by the component activity time course are in
 the same unit as the data. 
 
-![](/assets/images/92ICA_topo.jpg)
+![](/assets/images/ica_topoplot_maps_2026.png)
 
 Studying and flagging artifactual ICA components
 ----------------------------------
@@ -215,12 +216,12 @@ artifacts are
 [erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=erpimage.m).
 
 In the
-window above, click on scalp map number 3 to pop up a window showing it
+window above, click on scalp map number 6 to pop up a window showing it
 alone (as mentioned earlier, your decomposition and component ordering
-might be slightly different). An expert eye would spot component 3 (below) as an eye
+might be slightly different). An expert eye would spot component 6 (below) as an eye
 artifact component. 
 
-![](/assets/images/92ICA_eyecomp.jpg)
+![](/assets/images/ica_eyecomp_2026.png)
 
 
 To study component properties and label components for rejection (i.e.,
@@ -231,22 +232,23 @@ The difference between the resulting figure(s) and the
 previous 2-D scalp map plots is that one can here plot each component's properties by clicking on the rectangular button above each
 component scalp map.
 
-![](/assets/images/94reject_ICAcomp.jpg)
+![](/assets/images/ica_selectcomps_2026.png)
 
-For example, click on the button labeled *3*. This component can be
+For example, click on the button labeled *6*. This component can be
 identified as an eye artifact for three reasons:
 
 1.  The smoothly decreasing EEG spectrum (bottom panel) is typical of an
     eye artifact;
 2.  The scalp map shows a strong far-frontal projection typical of eye
     artifacts; And,
-3.  It is possible to see individual eye movements in the component 
-[erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=erpimage.m) (top-right panel).
+3.  It is possible to see individual eye blinks (short red or blue streaks) in the top-right panel. 
+    For a continuous dataset, this panel shows the component activity cut into consecutive segments, 
+    stacked as in an [erpimage.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=erpimage.m).
 
 Eye artifacts are (nearly) always present in EEG datasets. They are usually in leading positions in the component array (because they tend
-to be big) and their scalp topographies (if accounting for lateral eye
-movements) look like component 3 or perhaps (if accounting for eye
-blinks) like that of component 10 (above). 
+to be big). The scalp topography of a component accounting for eye
+blinks looks like that of component 6 (above). A component accounting for lateral eye
+movements usually has opposite signs over the left and right frontal electrodes. 
 
 You can also access component property figures directly by selecting 
 <span style="color: brown"> Plot → Component properties</span>. (There is an equivalent menu item for
@@ -257,40 +259,51 @@ inspection of component time course
 (menu <span style="color: brown">Plot → Component activations (scroll)</span> --- not shown here).
 
 
-![](/assets/images/I94component3_properties.jpg)
+![](/assets/images/ica_component6_properties_2026.png)
 
 
 
 Since this component accounts for eye activity, we may wish to subtract
 it from the data before further analysis and plotting. If so, click on
-the bottom green <span style="color: green">*Accept* </span> button (above) to
-toggle it into a red <span style="color: red"> *Reject*</span> button (note: at
+the bottom green <span style="color: green">*ACCEPT* </span> button (above) to
+toggle it into a red <span style="color: red"> *REJECT*</span> button (note: at
 this point, components are only marked for rejection; to subtract marked
 components, see the section of this page on *Subtracting ICA components from data*. 
 Now press
-*Ok* to go back to the main component property window.
+*OK* to go back to the main component property window.
 
-Another artifact example in our decomposition is component 32, which
-appears to be a typical muscle artifact component. This component is
+Another common type of artifact is the muscle artifact component. Such a component is
 spatially localized and shows high power at high frequencies (20-50 Hz
-and above), as shown below.
+and above). No component of the decomposition above shows this pattern clearly, 
+so the example below comes from another dataset, an epoched dataset of a Sternberg 
+memory task recorded with 71 channels. Two features make it a muscle component: 
+its scalp map is focused on a small area at the front edge of the head, and its 
+power spectrum rises from 5 to 20 Hz and stays high above 20 Hz, whereas the 
+spectrum of brain activity decreases as frequency increases.
+
+<!-- Muscle component example, for future reference: study stern3s.study (the study
+that the "eeglab study" command loads), subject S03, dataset S03/S03.set, component 30,
+ICLabel muscle probability 98 % (0.981), Plot > Component properties with
+'freqrange', [2 50], EEGLAB 2026.1.0, MATLAB R2022b, December 15, 2026. -->
+
+![](/assets/images/ica_muscle_component_2026.png)
 
 
-![](/assets/images/I94component32_properties.jpg)
+Other artifactual components often encountered are single-channel (channel-pop) 
+artifacts in which a single channel goes 'off' (not present in this
+decomposition), and line-noise artifacts such as component 1. 
+To plot the figure below, select <span style="color: brown"> Plot → Component properties</span>, 
+enter component *1*, and change the spectral options to *'freqrange', [2 64]* to see the 
+spectrum up to the highest frequency of this dataset (64 Hz, half of its sampling rate). 
+The power spectrum has a sharp peak at 60 Hz, the frequency of the power line 
+in the United States, where the data were recorded.
 
-
-Artifactual components often encountered (but not present in this
-decomposition) are single-channel (channel-pop) artifacts in which a
-single channel goes 'off,' or line-noise artifacts such as 24. 
-The ERP
-image plot below shows that it picked up some line noise at 60 Hz,
-especially in trials 65 and on.
-
-![](/assets/images/I94component24_properties.jpg)
+![](/assets/images/ica_component1_properties_2026.png)
 
 Many other components appear to be brain-related. A different section of the tutorial deals with using [ICA component for brain source localization](/tutorials/09_source/DIPFIT.html).
 What if a component looks to be "half artifact, half brain-related"?
-In this case, we may ignore component 24, or may try running ICA decomposition again
+Component 1 above is an example: besides line noise, its spectrum has a peak near 10 Hz, 
+which is typical of brain activity. In this case, we may ignore the component, or may try running ICA decomposition again
 on a cleaner data subset or using other ICA training parameters. 
 
 As a rule of thumb, we have learned that removing artifactual data regions
