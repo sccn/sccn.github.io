@@ -322,7 +322,7 @@ tight view plot with the mouse and/or selecting the three cardinal
 viewing angles (sagittal, coronal, top) using the lower-left control
 buttons.
 
-![Image:Dipole_tight.gif](/assets/images/Dipole_tight.gif)
+![Image:Dipole_tight.gif](/assets/images/dipplot_tight_2026.png)
 
 Note that it is not possible to toggle the dipole "stems" or
 "projection lines" on and off from within the graphic interface. Instead, use the EEGLAB menu item again and unselect the corresponding checkbox.
@@ -330,11 +330,11 @@ Note that it is not possible to toggle the dipole "stems" or
 Finally, again call menu item <span style="color: brown">Tools → Source localization using DIPFIT → Component dipole plot</span>. Select *Plot summary mode* and
 press *Ok*.
 
-![Image:Dipole_summary.gif](/assets/images/Dipole_summary.gif)
+![Image:Dipole_summary.gif](/assets/images/dipplot_summary_bem_2026.png)
 
 For comparison, using the spherical model, the location of the dipoles
 would have been as shown in the following picture (to obtain this picture, select the spherical head model and redo dipole fitting). Notice the similarity
-of the Talairach coordinates for the two models. Notice also that the
+of the Talairach coordinates of component 3 for the two models (the dipole of component 5 is deeper with the spherical model). Notice also that the
 BEM model does not overestimate dipole depth compared to the spherical
 model (which is usually the case when the BEM model mesh is too coarse).
 The MRI used to plot the spherical result is the average MNI brain (over
@@ -342,7 +342,7 @@ about 150 subjects), whereas the MRI used to plot the BEM is the average
 MNI brain of a single subject (which was used to generate the model
 leadfield matrix).
 
-![Image:Dipole_summary2.gif](/assets/images/Dipole_summary2.gif)
+![Image:Dipole_summary2.gif](/assets/images/dipplot_summary_spherical_2026.png)
 
 The entry *Background image* contains the name of the MRI in which to
 plot dipoles. You may enter the subject's MRI assuming you have normalized it to the MNI brain. The [SPM software](https://www.fil.ion.ucl.ac.uk/spm/) will
@@ -357,7 +357,9 @@ If you have not done so already, load the [eeglab_dipole.set](https://sccn.ucsd.
 
 eLoreta source localization takes two steps, and it requires the template boundary element model (MNI), which is the head model selected above.
 
-First, compute the Leadfield matrix using the <span style="color: brown">Tools → Source localization using DIPFIT → Distributed source Leadfield matrix</span> menu item. Keep the default source model (*Volumetric source model: LORETA-KEY*) and press *Ok*. Without this step, the next one stops with an error asking you to compute the Leadfield matrix first.
+First, compute the Leadfield matrix using the <span style="color: brown">Tools → Source localization using DIPFIT → Distributed source Leadfield matrix</span> menu item. Keep the default source model (*Volumetric source model: LORETA-KEY*) in the window below and press *Ok*. Without this step, the next one stops with an error asking you to compute the Leadfield matrix first.
+
+![](/assets/images/dipfit_leadfield_2026.png)
 
 Then select the <span style="color: brown">Tools → Source localization using DIPFIT → Distributed source component modelling</span> menu item. Enter component *5* and press *Ok*.
 
