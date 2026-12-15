@@ -83,7 +83,7 @@ example, click on the ERP trace marked *POz* (above) to call up a
 full-sized view of this trace (as below).
 
 
-![Image:Zoom1.png](/assets/images/Zoom1.png)
+![Image:Zoom1.png](/assets/images/erp_zoom_poz_2026.png)
 
 
 Many EEGLAB plotting routines use the toolbox function [axcopy.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=axcopy.m) to pop up a sub-axis plotting window whenever
@@ -143,7 +143,7 @@ window (below) will pop up, asking you to create and save a new 3-D
 head map *3-D spline file*. This process must be done only once for
 every montage. Click *Ok* to begin this process.
 
-![Image:3dscalpmessage.png](/assets/images/3Dscalpmessage.png)
+![Image:3dscalpmessage.png](/assets/images/erp_headplot_message_2026.png)
 
 The window below will pop up. Because we use template electrode locations, the 
 conversion between channel location and 3-D headplot coordinate (*Talairach-model transformation matrix* entry) is automatically filled in. If this is not the case, refer to the following section on aligning the 3-D head plot to your electrode coordinate system.
@@ -215,24 +215,24 @@ need to be scaled or warped in 3-D to match the template head mesh.
 
 The co-registration window begins this operation. Set the checkbox labeled *Or
 (re)compute a new spline file named:*, and then click the *Manual
-coreg.* push button. A window appears explaining how to perform the
-co-registration.
+coreg.* push button. The co-registration window below opens.
 
 
-![](/assets/images/Coregister.gif)
+![](/assets/images/erp_coregister_2026.png)
 
 
-Pressing *Ok* will cause the co-registration window below to open.
+Press the *Help me* button of this window to read how to perform the
+co-registration (below).
 
 
-![](/assets/images/Coregister2.gif)
+![](/assets/images/erp_coregister_help_2026.png)
 
 
-In the window above, the red electrodes are those natively associated
+In the co-registration window above, the brown electrodes are those natively associated
 with the template head mesh. Rather than directly aligning your
 electrode locations (shown in green) to the head mesh, your montage
 will be aligned to template electrode locations associated with the
-head mesh by scanning on the same subject's head (here shown in red).
+head mesh by scanning on the same subject's head (here shown in brown).
 For the sample dataset, this alignment has already been performed.
 (Click the *Labels on* push button to display the electrode labels).
 
