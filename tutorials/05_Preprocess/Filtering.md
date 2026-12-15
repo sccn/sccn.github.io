@@ -45,7 +45,7 @@ Note that the EEGLAB legacy filter is no longer recommended but maintained for b
 
 A window will pop up to ask for the name of
 the new dataset. We choose to modify the dataset name and to overwrite
-the parent dataset by checking the *Overwrite parent* checkbox, then
+the parent dataset by checking the *Overwrite it in memory* checkbox, then
 pressing the *Ok* button.
 
 Note that if high-pass and low-pass cutoff frequencies are BOTH
