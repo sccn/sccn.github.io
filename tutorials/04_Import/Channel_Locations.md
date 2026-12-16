@@ -64,6 +64,11 @@ option, "use MNI coordinate file for BEM dipfit model" (the first set
 of 'BESA' coordinates was designed for a spherical BESA head model,
 now obsolete). Press *Ok*.
 
+The nose points along the +Y axis in this MNI template channel file, while EEGLAB stores channel
+locations with the nose along the +X axis. The coordinates looked up in the template file are
+therefore turned by 90 degrees in the dataset, and DIPFIT turns them back to align them with the
+head model (see [Head model settings](/tutorials/09_source/Model_Settings.html#co-registration-by-choosing-appropriate-template-channel-locations)).
+
 ![](/assets/images/Gui_pop_chanedit2.jpg)
 
 ### Command-line channel location look up example
