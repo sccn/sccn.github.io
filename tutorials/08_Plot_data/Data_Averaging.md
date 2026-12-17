@@ -167,12 +167,10 @@ window in which it can be rotated using the mouse. Note that to select
 the [axcopy.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=axcopy.m) pop-up feature activated, click on it, then
 delete the resulting pop-up window.
 
-To plot the heads at a specified angle, select again the <span style="color: brown"> Plot → ERP map series → In 3-D</span> menu item. By
-default, the function uses the 3-D spline file you have generated
-above. Enter latencies to be displayed and the [headplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=headplot.m)
+To plot the heads at a specified angle, select again the <span style="color: brown"> Plot → ERP map series → In 3-D</span> menu item. The warning about the spline file appears again: press *Ok*, then check *Use the following spline file or structure*, which holds the 3-D spline file you have generated above, so that it is not computed again (in EEGLAB 2026.1.0, the window proposes to recompute it, see [EEGLAB issue 1038](https://github.com/sccn/eeglab/issues/1038)). Enter latencies to be displayed and the [headplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=headplot.m)
 'view' option (as in the example below), and press *Ok*.
 
-![](/assets/images/pop_headplot_view.png)
+![](/assets/images/erp_headplot_view_reuse_2026.png)
 
 
 The [headplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=headplot.m) window (below) will then appear. You may

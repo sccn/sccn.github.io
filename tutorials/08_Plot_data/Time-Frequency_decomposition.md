@@ -56,7 +56,7 @@ window length ('winsize') at the lowest frequency should be xxx samples
 long (i.e., 1 sec long). If we were using 1 cycle, the lowest frequency
 would be 1 Hz. With 3 cycles, the lowest frequency is 3 Hz.
 
-![](/assets/images/newtimef1.png)
+![](/assets/images/tf_newtimef_cz_2026.png)
 
 The window below appears:
  
@@ -97,7 +97,7 @@ enter *14* (Cz) for the *Channel number* and *'winsize', 128* in the *Optional n
 significance level*, and check the *FDR correct* checkbox to correct for multiple
 comparisons using the False Discovery Rate method (see statistics [Appendix](/tutorials/ConceptsGuide/statistics_theory.html) for more information). Press *Ok*.
 
-![](/assets/images/newtimef2.png)
+![](/assets/images/tf_newtimef_cz_fdr_2026.png)
 
 The window below appears:
  
@@ -118,7 +118,7 @@ enter
 
 Press *Ok*.
 
-![](/assets/images/newtimef3.png)
+![](/assets/images/tf_newtimef_fpz_curves_2026.png)
 
 The window below appears:
  
