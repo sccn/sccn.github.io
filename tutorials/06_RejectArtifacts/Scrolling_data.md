@@ -178,7 +178,7 @@ EEG = eeg_interp(EEG, {'Cz'}, 'spherical', [12.3 12.85]);
 
 % Then store the dataset
 EEG = eeg_checkset(EEG);
-ALLEEG = eeg_store(ALLEEG, EEG, CURRENTSET);
+[ALLEEG, EEG, CURRENTSET] = eeg_store(ALLEEG, EEG, CURRENTSET);
 eeglab redraw
 ```
 
