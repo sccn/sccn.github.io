@@ -273,7 +273,7 @@ low as one cycle per window, whereas the wavelet method uses a fixed
 number of cycles (default 3) for each frequency.
 
 
-![](/assets/images/newtimef_comp1.png)
+![](/assets/images/ica_newtimef_comp1_2026.png)
 
 The following [pop_newtimef.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_newtimef.m) window appears. 
 
