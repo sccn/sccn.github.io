@@ -83,7 +83,7 @@ files to the same subject directories.
 We also advise modifying the default EEGLAB memory options. Call menu item <span style="color: brown">File → Preferences</span>. 
 The first option determines if more than one dataset may be stored in memory. We will be selecting this option when performing group analysis, as it is often not possible to hold all datasets in memory.
 
-![Image:preferences.png](/assets/images/preferences.png)
+![Image:study_preferences_2026.png](/assets/images/study_preferences_2026.png)
 
 When in use, *STUDY* datasets are
 partially or totally loaded into EEGLAB. They thus may also be
@@ -102,7 +102,7 @@ After uncompressing the [5-subject tutorial data](http://sccn.ucsd.edu/eeglab/do
 
 Then enter the following information in the interface below. There are two columns of data files, one for the condition *synonym* (files *synXX-s253-clean.set*) and one for the condition *non-synonym* (files *synXX-s254-clean.set*) with one row per subject. You may use the browse ("...") button to select the files. Name the *STUDY* "N400" and press *Ok*.
 
-![](/assets/images/simplestudy3.png)
+![](/assets/images/study_simple_erp_files_2026.png)
 
 The following interfaces pop up. One is the grand average ERP across conditions for all electrodes. You may click on a trace to pop up a new figure. The other interface is the *STUDY* plotting graphic GUI. This interface is described in detail in the [STUDY visualization tutorial](/tutorials/10_Group_analysis/study_data_visualization_tools.html).
 
@@ -154,7 +154,7 @@ The checkbox at the bottom of the window removes all current cluster information
 After you have finished editing the study information, press *Ok* in the [pop_study.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_study.m) GUI.
 
 We strongly recommend that you also save the *STUDY* by selecting the EEGLAB
-menu item <span style="color: brown">File → Save study as</span> after closing the [pop_study.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_study.m) window.
+menu item <span style="color: brown">File → Save current study as</span> after closing the [pop_study.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_study.m) window.
 
 Loading an existing STUDY
 -------------------------------
