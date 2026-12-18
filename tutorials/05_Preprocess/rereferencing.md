@@ -27,7 +27,7 @@ Select <span style="color: brown">Tools → Re-reference the data</span> to
 convert the dataset to average reference by calling the [pop_reref.m](https://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_reref.m) function. When you call this menu item for the
 first time for a given dataset, the following window pops up.
 
-![pop_reref window with Compute average reference checked](/assets/images/pop_reref_2025.png)
+![pop_reref window with Compute average reference checked](/assets/images/reref_pop_reref_2026.png)
 
 The (sample) data above were recorded using a mastoid reference. Since
 we do not wish to include this reference channel (neither in the data

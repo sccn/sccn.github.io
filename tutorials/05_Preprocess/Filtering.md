@@ -41,7 +41,7 @@ and press *Ok*.
 
 Note that the EEGLAB legacy filter is no longer recommended but maintained for backward compatibility purposes only ([Widmann & Schröger, 2012](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3391960/)).
 
-![](/assets/images/Pop_eegfiltnew_1hz.jpg)
+![](/assets/images/filter_pop_eegfiltnew_1hz_2026.png)
 
 A window will pop up to ask for the name of
 the new dataset. We choose to modify the dataset name and to overwrite
