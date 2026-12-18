@@ -39,7 +39,7 @@ Once you have identified bad channel indices or labels, you may use instructions
 Another way to identify bad channels is to plot the channels' spectra. To plot the channel spectra, select
 <span style="color: brown">Plot → Channel spectra and maps</span>. The interface below pops up. Simply press *Ok*.
 
-![Image:plot_spectrum_bad_chan.png](/assets/images/plot_spectrum_bad_chan.png)
+![Image:plot_spectrum_bad_chan.png](/assets/images/channel_rejection_spectopo_2026.png)
 
 The following window pops up.
 
@@ -51,7 +51,9 @@ Reject channels by index or label
 --------------------------
 If you know which channels are bad, you may reject them using the function [pop_select.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_select.m) called by selecting the <span style="color: brown">Edit → Select data</span> menu item. In the example below, we remove channel 3, 45, 55, 73, 74, and 75 identified in the previous sections: enter them in the *Channel(s)* edit box and check the *on->remove these* checkbox on the same row. Without this checkbox, EEGLAB keeps the listed channels and removes all the others.
 
-![Image:pop_select_new.png](/assets/images/pop_select_new.png)
+![Image:channel_rejection_select_2026.png](/assets/images/channel_rejection_select_2026.png)
+
+*Note*: in EEGLAB 2026.1.0, this window stops with the error "Channel index out of range" for this dataset, because the dataset has no channel locations ([EEGLAB issue 1037](https://github.com/sccn/eeglab/issues/1037)). Until this is fixed, remove the channels from the MATLAB command line instead, with *EEG = pop_select(EEG, 'rmchannel', [3 45 55 73 74 75]);*, then type *eeglab redraw*.
 
 Press *Ok* to remove the channels. Now a [pop_newset.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_newset.m) window for saving the new dataset pops up. We name this new dataset "Dataset cleaned of bad channels" and press *Ok*.
 

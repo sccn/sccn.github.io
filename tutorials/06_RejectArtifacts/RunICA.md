@@ -465,14 +465,14 @@ Once you have run ICA, select menu item <span style="color: brown">Tools → Cla
 
 A second window will pop up and ask to plot components. Simply press *Ok*.
 
-![](/assets/images/iclabel2.png)
+![](/assets/images/iclabel_components_2026.png)
 
 Clicking on a component will pop up a
 window with an expanded set of component property measures, as well as
 the estimated probabilities of each component being of each type.
 IC components will be plotted along with the category they most likely belong to and the likelihood of belonging to that category. Press *Ok* when done.
 
-Note that the probability that a component belongs to a given category is also available on the MATLAB command line. There are seven categories of components <i>Brain</i>, <i>Muscle</i>, <i>Eye</i>, <i>Heart</i>, <i>Line Noise</i>, <i>Channel Noise</i>, and <i>Other</i>. By typing the following command on the MATLAB prompt, you can see the probability for each of the first ten components (rows) to belong to one of the component categories (columns):
+Note that the probability that a component belongs to a given category is also available on the MATLAB command line. There are seven categories of components <i>Brain</i>, <i>Muscle</i>, <i>Eye</i>, <i>Heart</i>, <i>Line Noise</i>, <i>Channel Noise</i>, and <i>Other</i>. By typing the following command on the MATLAB prompt, you can see the probability for each of the first ten components (rows) to belong to one of the component categories (columns). Component 6, the eye component of this decomposition, is in row 6 (86% *Eye*):
 
 ``` matlab
 >>  round(EEG.etc.ic_classification.ICLabel.classifications(1:10,:)*100)
@@ -481,19 +481,19 @@ ans =
 
   10×7 single matrix
 
-    12     0     1     0    26     1    60
-     4     0     0     0    95     0     0
-    10     0     4     0    14     1    71
-    20     0     0     1    28     1    50
-     9     0    53     2     9     2    26
-     5     0     0     1    80     0    14
-    74     0     0     0    12     0    14
-     1     0    85     0     8     2     4
-     7     0     0     0    41     4    48
-    23     0     0     0    21     0    56
+    20     0     0     0    79     0     0
+     5     0    26     4     6     2    57
+    22     0     0     1    11     1    65
+    30     0     3     0    17     1    48
+   100     0     0     0     0     0     0
+     1     0    86     1     5     2     5
+    17     0     0     0    81     0     2
+    18     0    31     2    23     1    24
+     8     1    16     1    30     3    42
+    69     0     0     1     4     0    25
 ```
 
-Then you may select menu item <span style="color: brown">Tools → Classify components using ICLabel → Flag components as artifacts</span>. The default is to label those components which have more than 90% probability of being in the muscle or eye artifacts (eye blinks and eye movements) category. When components are flagged using this function, the button will appear red in the interface for rejecting components manually (<span style="color: brown">Tools → Inspect/label components by map</span>), so you may edit which components have been flagged as artifacts.
+Then you may select menu item <span style="color: brown">Tools → Classify components using ICLabel → Flag components as artifacts</span>. The default is to label those components which have more than 90% probability of being in the muscle or eye artifacts (eye blinks and eye movements) category. When components are flagged using this function, the button will appear red in the interface for rejecting components manually (<span style="color: brown">Tools → Inspect/label components by map</span>), so you may edit which components have been flagged as artifacts. With the decomposition of this page, no component reaches 90% (the eye component 6 is at 86%), so no component is flagged with the default thresholds: flag component 6 yourself in that window (press its button and set it to *Reject*) before removing components below.
 
 ![](/assets/images/iclabel3.png)
 
@@ -515,20 +515,20 @@ in the previous <span style="color: brown">Tools → Inspect/label components by
 component rejection window (using the *<span style="color: green">Accept</span> or <span style="color: red">Reject</span>*
 buttons). 
 
-![](/assets/images/pop_selectcomp25.png)
+![](/assets/images/ica_remove_flagged_2026.png)
 
 You may press *Yes* or select the *Manual rej* button to manually edit the list of components, as shown below.
 
-![](/assets/images/pop_subcomp.png)
+![](/assets/images/ica_subcomp_2026.png)
 
-Enter the component numbers you wish to reject (in this case, we will leave component 3) and press *Ok*. Note that component 3 might not be an eye blink artifact in your case. Since your ICA decomposition might be slightly different, you will need to select manually (or using the automated detection of artifactual ICA components) the corresponding component. A window will pop up, asking if you want to compare the data before and after rejecting components, as shown below.
+Enter the component numbers you wish to reject (in this case, we will leave component 6) and press *Ok*. Note that component 6 might not be an eye blink artifact in your case. Since your ICA decomposition might be slightly different, you will need to select manually (or using the automated detection of artifactual ICA components) the corresponding component. A window will pop up, asking if you want to compare the data before and after rejecting components, as shown below.
 
 ![](/assets/images/pop_selectcomp22.png)
 
 Click on the *Plot single trials* pushbutton. This shows (below) the data before (in black) and after
 (in red) component(s) subtraction. We can clearly see how well ICA has removed the blink artifact.
 
-![](/assets/images/pop_selectcomp23.png)
+![](/assets/images/ica_subcomp_trials_2026.png)
 
 In case you are removing ICA components in data epochs, you may click on
 *Plot ERPs* pushbutton -- it is possible
