@@ -57,7 +57,7 @@ From ASCII/float file or MATLAB array</span> menu item, select
 <span style="color: brown">File → Import event info → From data
 channel</span> menu item to call function [pop_chanevent.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_chanevent.m) .
 
-![Image:Ii21pop_chanevent.jpg](/assets/images/II21pop_chanevent.jpg)
+![Image:events_pop_chanevent_2026.png](/assets/images/events_pop_chanevent_2026.png)
 
 Enter *33* as the event channel and set the edge-extract type to *up
 (leading)* (Note: place the mouse over the text *Transitions to extract*
@@ -353,7 +353,7 @@ the <span style="color: brown">Edit → Event values</span> menu item to inspect
 happened to the reaction time information (use the arrow to move to the
 second event):
 
-![Image:Ii33pop_editeventvals.jpg](/assets/images/II33pop_editeventvals.jpg)
+![Image:events_editeventvals_epoch_2026.png](/assets/images/events_editeventvals_epoch_2026.png)
 
 As shown above, when epoch information was imported, events with the type
 named *rt* were created and assigned a latency. If we had had several
