@@ -369,7 +369,7 @@ Result for this component is shown
 below. Like other DIPFIT functions, eLoreta relies on FieldTrip functions.
 Refer to the FieldTrip *ft_sourceanalysis.m* function help message for more information on eLoreta source localization.
 
-![](/assets/images/loreta2.png)
+![](/assets/images/dipfit_loreta_comp5_2026.png)
 
 Using DIPFIT to fit independent MEG components
 ----
