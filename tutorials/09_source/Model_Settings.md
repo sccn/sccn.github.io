@@ -93,7 +93,7 @@ It is ideal if the channel locations are the same as the ones associated with th
 
 Press the *Look up locs* to look up your channel locations (by matching the channel labels) in the template channel location file. Select *Use MNI coordinate file for the BEM DIPFIT model*.
 
-![](../../assets/images/chanlocs_bem.png)
+![](../../assets/images/chanlocs_lookup_bem_2026.png)
 
 Press *Ok* on the window above and the channel editor window. Then go back to the head model settings using the <span style="color: brown"> Tools → Source localization using DIPFIT → Head model and settings</span> menu item. The window opens on *Template Boundary Element Model (MNI)*, but in DIPFIT 5.6 the alignment matrix box is empty until you choose a model in the top list: select the spherical model, then *Template Boundary Element Model (MNI)* again. The window below shows the result. You can see that the matrix to align the electrode coordinate to the head model (edit box *Matrix to align chan. locs. with head model*) mainly contains -pi/2 (-1.5708), which correspond to a 90-degree rotation in the axial plane (also known as the transverse or horizontal plane). The nose points along the +Y axis in the BEM head model and its MNI template channel file, while EEGLAB stores channel locations with the nose along the +X axis. The coordinates looked up in the template file are therefore turned by 90 degrees in the dataset, and the value -1.5708 (-pi/2) turns them back to align them with the head model. The Talairach transformation matrix, a vector comprised of nine fields *\[shiftx shifty shiftz pitch roll yaw scalex scaley scalez\]*, is organized as follows:
 

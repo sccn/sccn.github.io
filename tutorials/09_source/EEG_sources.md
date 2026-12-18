@@ -61,7 +61,7 @@ The script above is also distributed with EEGLAB as the live script *source_reco
 
 <button onclick="showModal(this)" data-command="eeglabp = fileparts(which('eeglab.m')); open(fullfile(eeglabp, 'tutorial_scripts', 'source_reconstruction_eeg.mlx'));">Show MATLAB command</button>
 
-![Image:scalp_topo_dipole.png](/assets/images/scalp_topo_dipole.png)
+![Image:sources_dipole_fit_100ms_2026.png](/assets/images/sources_dipole_fit_100ms_2026.png)
 
 It is also possible to locate EEG/ERP sources using eLoreta.
 We have written a simple [plugin](https://github.com/sccn/erpsource) for that purpose.
