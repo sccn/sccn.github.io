@@ -37,16 +37,16 @@ and independent component (or other) source activity clusters.
 
 For this tutorial we will use the [STERN STUDY](http://sccn.ucsd.edu/eeglab/download/STUDYstern_125hz.zip) (0.9 Gb). Please download the data on your computer. See the [STUDY design](/tutorials/10_Group_analysis/working_with_study_designs.html) section of the tutorial for more information about this dataset.
 
-Use menu item <span style="color: brown">File → Load existing study</span> and select the *stern_3designs.study* file. After loading the data, to review the *STUDY* design, use the <span style="color: brown">Study → Select/Edit study design</span> menu item. See the [STUDY design tutorial](/tutorials/10_Group_analysis/working_with_study_designs.html) for details on how to create these designs.
+Use menu item <span style="color: brown">File → Load existing study</span> and select the *stern_3designs.study* file. After loading the data, to review the *STUDY* design, use the <span style="color: brown">Study → Select/Edit study design(s)</span> menu item. See the [STUDY design tutorial](/tutorials/10_Group_analysis/working_with_study_designs.html) for details on how to create these designs.
 
 Before plotting the channel measures, you must precompute
 them using the <span style="color: brown">Study → Precompute channel measures</span> menu item, as shown below.
 - Select the checkbox *Remove ICA artifactual components pre-tagged in each dataset*
 - Select the *ERPs* checkbox
-- Change the baseline to -200 to 0 as shown below
+- Press the *...* button next to the *ERPs* parameter box, enter -200 0 as the baseline in the window that opens and press *Ok*. The box then shows `'rmbase',[-200 0]`, as below
 - Press *Ok* 
 
-![](/assets/images/studystats1.png)
+![](/assets/images/study_stats_precompute_2026.png)
 
 ### 1-way ANOVA on ERP plots
 
@@ -98,9 +98,9 @@ Press the *STATS* button and select permutation statistics with FDR correction f
 
 ![](/assets/images/studystats11.png)
 
-Now press the *Sel. all* button in the left column to select all channels. Then press the *Plot ERPs* button. The following plot pops up. This plot shows scalp topographies from 150 ms to 300 ms for the different conditions, and the associated p-value map (extreme right). The difference, in this case, seems driven by the probe condition. In the following section, we will look at the difference between the *ignore* and *memorize* letters.
+Now press the *Sel. all* button in the left column to select all channels. Then press the *Plot ERPs* button. The following plot pops up. This plot shows scalp topographies from 150 ms to 300 ms for the different conditions, and the channels where the conditions differ significantly (red dots, extreme right). The difference, in this case, seems driven by the probe condition. In the following section, we will look at the difference between the *ignore* and *memorize* letters.
 
-![](/assets/images/studystats12.png)
+![](/assets/images/study_stats_1way_topo_2026.png)
 
 ### 2-way ANOVA
 
@@ -108,11 +108,11 @@ Let's select the third design in the *STUDY* plotting interface as shown below (
 
 ![](/assets/images/studystats15.png)
 
-Now press the *Params* button and change the plotting time range to -200 ms to 600 ms as shown below. Check the checkbox to *Plot second variable on the same panel*. Make also sure to select the option to *Plot channels individually*. Press *Ok*.
+Now press the *Params* button and change the plotting time range to -200 ms to 600 ms as shown below. Uncheck the checkbox to *Plot first variable on the same panel* and check the checkbox to *Plot second variable on the same panel*. Make also sure to select the option to *Plot channels individually*. Press *Ok*.
 
 ![](/assets/images/studystats16.png)
 
-Press *Plot ERPs* button. The plot below pops up.
+Variables are plotted on the same panel only when no statistics are computed. Press the *STATS* button, uncheck *Compute 1st independent variable statistics if any* and press *Ok*. Then press the *Plot ERPs* button. The plot below pops up.
 
 ![](/assets/images/studystats17.png)
 
@@ -124,31 +124,31 @@ Press the *STATS* button and select both independent variables as shown below. S
 
 ![](/assets/images/studystats19.png)
 
-Press the *Plot ERPs* button again. The following plot pops up and shows an array of 2 x 6 scalp topographies for the 2 x 6 design (2 conditions *ignore* and *memorize* times 6 memory loads, from 0 to 5). The scalp topography on the bottom shows the p-value map across conditions (*ignore* vs. *memorize*). The scalp topography on the right shows the p-value map across memory loads. The scalp topography in the bottom right corner shows the p-value for the ANOVA interaction term between conditions and memory loads. We observe a statistical trend for the memory load, meaning that memory load may lead to different scalp topographies in the time range of interest. Note that we added the green and orange lines with photoshop to help illustrate how the main effect for each variable is calculated. The load variable statistics is an ANOVA across 6 different loads. By contrast, the condition variable compares two conditions.
+Press the *Plot ERPs* button again. The following plot pops up and shows an array of 2 x 6 scalp topographies for the 2 x 6 design (2 conditions *ignore* and *memorize* times 6 memory loads, from 0 to 5). The scalp map on the bottom shows the channels where conditions (*ignore* vs. *memorize*) differ significantly (red dots). The scalp map on the right shows the same for memory loads. The scalp map in the bottom right corner shows it for the ANOVA interaction term between conditions and memory loads. We observe a statistical trend for the memory load, meaning that memory load may lead to different scalp topographies in the time range of interest. The main effect of each variable is computed across the rows (conditions) and across the columns (memory loads) of the figure. The load variable statistics is an ANOVA across 6 different loads. By contrast, the condition variable compares two conditions.
 
-![](/assets/images/studystats20.png)
+![](/assets/images/study_stats_2way_topo_2026.png)
 
-We now select the *STATS* button again and check the *FDR* correction for multiple comparisons checkbox (not shown). Press the *Plot ERPs* button again. As shown below, the p-value statistical maps are all green indicating no significant effect.
+We now select the *STATS* button again and check the *FDR* correction for multiple comparisons checkbox (not shown). Press the *Plot ERPs* button again. As shown below, no channel is significant anymore (no red dots).
 
-![](/assets/images/studystats22.png)
+![](/assets/images/study_stats_2way_topo_fdr_2026.png)
 
 Let's try the cluster method to correct for multiple comparisons. Press the *STATS* button again. Check the checkbox to compute statistics only on the first variable (FieldTrip cannot perform 2-way ANOVAs, only 1-way ANOVAs) and check the checkbox *Use FieldTrip statistics*. Select *Montecarlo/permutation* as the type of statistics and *Use cluster correction (CC)* method to correct for multiple comparisons. Press *Ok*.
 
 ![](/assets/images/studystats23.png)
 
-Press the *Plot ERPs* button, and the following plot appears, showing a statistically significant difference between the *ignore* and *memorize* conditions.
+Press the *Plot ERPs* button. The following plot appears. The difference between the *ignore* and *memorize* conditions is not significant (no red dots).
 
-![](/assets/images/studystats24.png)
+![](/assets/images/study_stats_2way_topo_cluster_2026.png)
 
 To look at the marginal statistics, select the *STATS* button and check the checkbox to compute marginal statistics (only the upper panel of the GUI is shown below).
 
 ![](/assets/images/studystats25.png)
 
-Then press the *Plot ERPs* button again. We see that the statistical difference observed previously is mostly due to memory loads 0, 1, and 2.
+Then press the *Plot ERPs* button again. We see that the *ignore* and *memorize* conditions differ at memory loads 0, 1, and 2 (at load 2, the result may change from one run to the next, since the cluster method uses random permutations).
 
-![](/assets/images/studystats26.png)
+![](/assets/images/study_stats_2way_topo_marginal_2026.png)
 
-Note that the analysis above is preliminary at best. The fact that uncorrected significance was low for the comparison between conditions, then showed up as significant with the cluster analysis, indicates weakly significant regions. Based on the scalp topography for the cluster analysis, it is unclear if significance is below 0.05. You may retrieve the p-values from the command line, as explained in the [group analysis scripting tutorial](/tutorials/11_Scripting/command_line_study_functions.html).
+Note that the analysis above is preliminary at best. The difference between conditions is not significant overall, and it only shows up at low memory loads when looking at marginal statistics, which indicates a weak effect. You may retrieve the p-values from the command line, as explained in the [group analysis scripting tutorial](/tutorials/11_Scripting/command_line_study_functions.html).
 
 In general, we advise focusing on reporting unambiguous results (significance below 0.005 after correction for multiple comparisons).
 
@@ -183,9 +183,9 @@ Then use the <span style="color: brown">File → Create study → Using all load
 
 ![](/assets/images/singlestat1.png)
 
-Select the <span style="color: brown">Study → Precompute channel measures</span> menu item. The GUI below pops up. Select the checkbox to *Remove ICA artifactual components pre-tagged in each dataset*. Select the *ERPs* checkbox and enter -200 ms to 0 ms for the baseline, as shown below. Press *Ok*.
+Select the <span style="color: brown">Study → Precompute channel measures</span> menu item. The GUI below pops up. Select the checkbox to *Remove ICA artifactual components pre-tagged in each dataset*. Select the *ERPs* checkbox, press the *...* button next to it and enter -200 0 for the baseline, as shown below. Press *Ok*.
 
-![](/assets/images/singlestat2.png)
+![](/assets/images/study_single_subject_precompute_2026.png)
 
 Next, select the <span style="color: brown">Study → Plot channel measures</span> menu item. The GUI below appears. Select channel *Oz* in the left column.
 

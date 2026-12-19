@@ -123,7 +123,7 @@ components, those that may represent the activation in one (or two
 coupled) brain area(s). For instance, in the interface above, the
 default residual variance threshold is set to 15%. This means that
 only components that have equivalent dipole models with less than 15%
-of residual variance will be selected for clustering (see [this article](https://pubmed.ncbi.nlm.nih.gov/25234117/) for a justification of the 15% threshold). Pressing *Ok* will
+of residual variance will be selected for clustering (see [this article](https://pubmed.ncbi.nlm.nih.gov/25234117/) for a justification of the 15% threshold). The checkbox *Keep only in-brain dipoles*, checked by default, also removes components whose dipole lies outside the brain (this requires the Fieldtrip extension). Pressing *Ok* will
 cause the component column to be updated in the main study-editing
 window.
 
@@ -275,8 +275,8 @@ Second, we have the location-based measures.
     advantage being that they do not depend on (arbitrary) component map    polarity. We do not recommend to use dipole *and* scalp map information as the information is redundant.
 
 In the [pop_preclust.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_preclust.m) interface shown above, select only the dipole checkboxes and leave all
-default parameters (including the dipole residual variance filter at the top of the window). The total number of dimension is the sum of the dimension for all selected measures (in our case, 3+3 = 6). Clustering
-    algorithms may not work well with more than 10 dimensions, especially if the number of components is limited. In our case, the number of dimensions (6) compared to the number of components (151, selected based on the residual variance threshold) is acceptable.
+default parameters. The total number of dimension is the sum of the dimension for all selected measures (in our case, 3+3 = 6). Clustering
+    algorithms may not work well with more than 10 dimensions, especially if the number of components is limited. In our case, the number of dimensions (6) compared to the number of components (87, selected based on the residual variance threshold and on dipole location inside the brain) is acceptable.
 
  Press *Ok*.
 
@@ -338,10 +338,10 @@ menu item <span style="color: brown">Study → Edit/plot component clusters</spa
 
 Note that the clustering menu item <span style="color: brown">Study → PCA clustering (original) → Cluster components</span> we used in a previous section will also call automatically this window after clustering has finished.
 
-![](/assets/images/studyclust6.png)
+![](/assets/images/study_cluster_edit_2026.png)
 
 Of the 305 components in the sample *N400* *STUDY*, dipole model
-residual variances for 151 components were below 15%. Other components
+residual variances for 151 components were below 15%, and 87 of these had their dipole inside the brain. Other components
 were omitted from clustering. The selected components were
 clustered on the basis of their dipole locations into 11 component clusters, and one outlier cluster.
 
@@ -420,7 +420,7 @@ clusters, new clusters can be created, and
 cancel these changes, pressing the *Cancel* button will cause the
 *STUDY* changes to be forgotten.
 
-![](/assets/images/studyclust6.png)
+![](/assets/images/study_cluster_edit_2026.png)
 
 We describe below the four buttons to edit clusters.
 

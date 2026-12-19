@@ -66,7 +66,7 @@ datasets will be automatically overwritten *on disk* (a warning window will appe
 - However, suppose you allow all datasets to be present in memory simultaneously. In that case, only the
 datasets in memory will be overwritten, and their copies in disk files
 will not be affected (you may then select menu item
-<span style="color: brown">File → Save current dataset(s)</span> to save all the
+<span style="color: brown">File → Resave current dataset(s)</span> to save all the
 currently selected datasets).
 
 You may now select any available menu item to process the selected datasets. A standard sequence to process raw datasets could be:

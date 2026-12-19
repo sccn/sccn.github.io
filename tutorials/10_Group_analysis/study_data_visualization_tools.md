@@ -35,7 +35,7 @@ some MATLAB files to process it are all available on
 
 Select menu item <span style="color: brown">File</span> and press sub-menu item <span style="color: brown">Load existing study</span>. Select the tutorial file "animal.study" then press *Open*.
 
-After loading the data, to review the *STUDY* design, use the <span style="color: brown">Study → Select/Edit study design</span> menu item. The default design is to compare images containing *animals* with images containing *distractors*. Press *Ok* to close the window. 
+After loading the data, to review the *STUDY* design, use the <span style="color: brown">Study → Select/Edit study design(s)</span> menu item. The default design is to compare images containing *animals* with images containing *distractors*. Press *Ok* to close the window. 
 
 ![](/assets/images/studyprecomp2.png)
 
@@ -58,7 +58,16 @@ on data channels, you first interpolate missing channels. Automated interpolatio
 different channel locations (for instance, if the locations of the
 channels were scanned), you must interpolate missing channels for each dataset from the command line using [eeg_interp.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=eeg_interp.m). Please select this option.
 
-- *Subtracting artifactual ICA components.* This can either be done by removing components tagged for rejection as explained in the tutorial section on using [Independent Component Analysis for artifact removal](/tutorials/06_RejectArtifacts/RunICA.html). This requires that you tag components in each dataset (you may also tag components at the *STUDY* level using the ICLabel plugin as explained [here](/tutorials/10_Group_analysis/multiple_subject_proccessing_overview.html#perform-batch-processing)). We recommend selecting this option.
+- *Subtracting artifactual ICA components.* This can either be done by removing components tagged for rejection as explained in the tutorial section on using [Independent Component Analysis for artifact removal](/tutorials/06_RejectArtifacts/RunICA.html). This requires that you tag components in each dataset (you may also tag components at the *STUDY* level using the ICLabel plugin as explained [here](/tutorials/10_Group_analysis/multiple_subject_proccessing_overview.html#perform-batch-processing)). We recommend selecting this option. Note that the datasets of this tutorial *STUDY* contain ICA decompositions, but no component is tagged for rejection, so this option does not change them on its own. Your measures at frontal channels like *FP1* would then show eye artifacts that the figures of this page do not have, such as a large positive wave from about 500 to 1500 ms in the ERP. The figures of this page were made after flagging eye and muscle components with ICLabel. To do the same, type the following on the MATLAB command line after loading the *STUDY* and before precomputing. It flags the components in memory without saving the datasets.
+
+```matlab
+for iDat = 1:length(ALLEEG)
+    ALLEEG(iDat) = pop_iclabel(ALLEEG(iDat), 'default');
+    ALLEEG(iDat) = pop_icflag(ALLEEG(iDat), [NaN NaN; 0.9 1; 0.9 1; NaN NaN; NaN NaN; NaN NaN; NaN NaN]);
+end
+```
+
+ICLabel finds an eye component with a probability above 90% in 23 of the 28 datasets. Do not flag components from the menu on this *STUDY* with EEGLAB 2026.1.0: the menu saves the datasets, and saving these older datasets scrambles their data (see [EEGLAB issue 1041](https://github.com/sccn/eeglab/issues/1041)).
 
 - *Subtracting ICA component clusters.* Alternatively to using the option above, you may select ICA component clusters to subtract from the data using the third checkbox. Refer to the [clustering tutorial](/tutorials/10_Group_analysis/component_clustering_tools.html) for more information.
 
@@ -175,7 +184,7 @@ Note that the spectra, ERPimage, and ERSP/ITCs plotting options are similar to t
 
 Spectra are plotted in the same way as ERPs are. Let's first click on the *Params* button adjacent to the *Plot spectra* buttons and enter "1 40" for the frequency range. Press *Ok*.
 
-![](/assets/images/studyplot30.png) 
+![](/assets/images/study_spectrum_params_2026.png) 
 
 Select the first channel *FP1* and press *Plot spectra* in the left column of the [pop_chanplot.m](http://sccn.ucsd.edu/eeglab/locatefile.php?file=pop_chanplot.m) GUI. The following plot pops up.
 
@@ -199,7 +208,7 @@ Select channel *Oz* and press the *Plot ERSPs* button. The following plot pops u
 
 ![](/assets/images/studyplot33.png) 
 
-As for ERPs and spectra, it is possible to plot scalp topographies in specific time  and frequency ranges. Let's select the *Params* button adjacent to the *Plot ERSP* buttons and enter "500 800" for the time range and 4 for the frequency range. Press *Ok*.
+As for ERPs and spectra, it is possible to plot scalp topographies in specific time  and frequency ranges. Press the *Sel. all* button to select all channels. Then select the *Params* button adjacent to the *Plot ERSP* buttons, enter "500 800" for the time range and 4 for the frequency range, and select *Plot averaged topography over time/freq range* in the bottom section. Press *Ok*.
 
 ![](/assets/images/studyplot35.png) 
 

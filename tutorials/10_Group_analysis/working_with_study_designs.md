@@ -91,7 +91,7 @@ may take the values *ignore* and *memorize* only to compare between the two type
 
 Press *Ok* to go back to the *STUDY* design interface. Now press the *List factors* button. These are the list of independent variable values (or beta parameters) if you use a general linear model in the LIMO plugin hierarchical analysis. Refer to the [LIMO plugin documentation](https://github.com/LIMO-EEG-Toolbox/limo_meeg/wiki) for more information.
 
-![](/assets/images/studydesign30.png)
+![](/assets/images/study_design_list_factors_2026.png)
 
 ### Creating a new STUDY design
 
