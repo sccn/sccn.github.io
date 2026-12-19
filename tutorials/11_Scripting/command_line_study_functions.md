@@ -274,13 +274,14 @@ writematrix(array, 'matlabarray4.csv');
 writetable(table(array), 'matlabarray5.csv')
 ```
 
-Imagine you have three conditions for ERP data of size 750 points x 13 subjects (<i>erpdata</i> obtained in the previous section). Imagine you have three conditions in the <i>erpdata</i> array. The short script below will save them in the file 'erpfile.txt' and append the condition in the last column. You may import this file into any statistical software and use the last column as the categorical predictor.
+Imagine you have three conditions for ERP data of size 750 points x 13 subjects (<i>erpdata</i> obtained in the previous section). The short script below will save all the conditions of the <i>erpdata</i> array in the file 'erpfile.txt' and append the condition in the last column. You may import this file into any statistical software and use the last column as the categorical predictor.
 
 ``` matlab
 [STUDY erpdata erptimes] = std_erpplot(STUDY,ALLEEG,'channels',{ 'FP1'}, 'noplot', 'on');
-dlmwrite('erpfile.txt',squeeze([ erptimes' erpdata{1} ones(size(erpdata{1},1),1)*1 ]),'delimiter', '\t', 'precision', 2);
-dlmwrite('erpfile.txt',squeeze([ erptimes' erpdata{2} ones(size(erpdata{2},1),1)*2 ]),'-append', 'delimiter', '\t', 'precision', 2);
-dlmwrite('erpfile.txt',squeeze([ erptimes' erpdata{3} ones(size(erpdata{3},1),1)*3 ]),'-append', 'delimiter', '\t', 'precision', 2);
+if exist('erpfile.txt', 'file'), delete('erpfile.txt'); end
+for iCond = 1:length(erpdata)
+    dlmwrite('erpfile.txt',squeeze([ erptimes' erpdata{iCond} ones(size(erpdata{iCond},1),1)*iCond ]),'-append', 'delimiter', '\t', 'precision', 2);
+end
 ```
 
 The same goes if you have a set of n x m conditions. You can then add 2 columns representing 2 categorical variables.
@@ -301,7 +302,7 @@ for iSubject = 2:size(erpdata{1},2)
 end
 ```
 
-Let's look at a more general case of ERSP data. The script below can save ERSP data (ignore vs. memorize condition). The example below shows 12-time steps, 10 frequencies, 71 channels, and 13 subjects. More elegant and faster ways to do this exist.
+Let's look at a more general case of ERSP data. The script below can save ERSP data (ignore vs. memorize condition). The example output below shows 12 time steps, 10 frequencies, 71 channels, and 13 subjects. The script takes these sizes from *erspdata*, builds one row per value with the frequency, time, channel, subject and condition indices, and writes the file once at the end.
 
 ```matlab
 chanlocs = eeg_mergelocs(ALLEEG.chanlocs);
@@ -311,17 +312,23 @@ chanlocs = eeg_mergelocs(ALLEEG.chanlocs);
 %     {10×12×71×13 single}
 %     {10×12×71×13 single}
 
-if exist('erspfile.txt', 'file'), delete('erspfile.txt'); end
-for iFreq = 1:10
-  for iTime = 1:12
-    for iChan = 1:71
-      for iSubject = 1:13
-          dlmwrite('erspfile.txt',squeeze([ erspdata{1}(iFreq,iTime,iChan,iSubject) iFreq iTime iChan iSubject 1]),'-append', 'delimiter', '\t', 'precision', 2);
-          dlmwrite('erspfile.txt',squeeze([ erspdata{2}(iFreq,iTime,iChan,iSubject) iFreq iTime iChan iSubject 2]),'-append', 'delimiter', '\t', 'precision', 2);
+[nFreqs, nTimes, nChans, nSubjects] = size(erspdata{1});
+nConds = length(erspdata);
+erspTable = zeros(nFreqs*nTimes*nChans*nSubjects*nConds, 6);
+iRow = 0;
+for iFreq = 1:nFreqs
+  for iTime = 1:nTimes
+    for iChan = 1:nChans
+      for iSubject = 1:nSubjects
+        for iCond = 1:nConds
+          iRow = iRow + 1;
+          erspTable(iRow,:) = [ erspdata{iCond}(iFreq,iTime,iChan,iSubject) iFreq iTime iChan iSubject iCond ];
+        end
       end
-      end
+    end
   end
 end
+dlmwrite('erspfile.txt', erspTable, 'delimiter', '\t', 'precision', 2);
 ```
 
 Below is the beginning of the saved file with the column names added. You may modify the script to add them as well automatically. This is just an example. Actual frequencies and time may be saved as well, replacing <i>iFreq</i> and <i>iTime</i> with <i>erspfreqs(iFreq)</i> and <i>ersptimes(iTime)</i> in the script above. 
