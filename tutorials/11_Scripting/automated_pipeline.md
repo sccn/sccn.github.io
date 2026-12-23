@@ -181,9 +181,9 @@ STUDY = std_specplot(STUDY,ALLEEG,'channels', {chanlocs.labels}, 'design', 1);
 pop_editoptions( 'option_storedisk', 0);
 ```
 
-A plot similar to the following one will appear. It might be slightly different as the options to remove the artifacts above have been changed. The color scale and the map may also differ, as the figure was made with an earlier EEGLAB version.
+A plot similar to the following one will appear. It might be slightly different, as some of the artifact rejection steps above involve choosing data randomly.
 
-![Screen Shot 2023-02-08 at 8 44 04 PM](https://user-images.githubusercontent.com/1872705/217720016-2b5573d5-5a04-46e3-ab42-ac65e37b9f1b.png)
+![Scalp maps of the 10 Hz spectrum for the oddball and standard conditions](/assets/images/spectral_simple_study.png)
 
 
 Optimizing the pipeline for your data
