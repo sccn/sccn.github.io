@@ -9,9 +9,9 @@ Future EEGLAB workshops
 ===
 Below are EEGLAB workshops currently planned
 
-In 2025:
-- The workshop in San Diego, USA (UCSD campus) in November was canceled.
-- There is a workshop in Marseille, France, at the end of October 2025 as part of the [PracticalMEEG conference](https://cuttingeeg.org/practicalmeeg2025/).
+In 2027:
+- The [35th EEGLAB workshop](/workshops/EEGLAB_2027_Aspet.html) will take place in Aspet, France, from Monday, June 28 to Friday, July 2, 2027. EEGLAB will be taught in both MATLAB and Python, with half a day on deep learning. Registration will open soon.
+- A [free symposium on BIDS, open source software, and agentic work](/workshops/Symposium_OpenSource_2027.html) will precede the workshop at the CerCo laboratory in Toulouse, France, on Monday, June 28, 2027, from 12:30 PM to 3:45 PM.
 
 Do not forget to subscribe to the EEGLAB News list to be notified of new
 workshop and registration information (you may register by clicking a
