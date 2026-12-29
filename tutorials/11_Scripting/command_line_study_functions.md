@@ -280,25 +280,25 @@ Imagine you have three conditions for ERP data of size 750 points x 13 subjects 
 [STUDY erpdata erptimes] = std_erpplot(STUDY,ALLEEG,'channels',{ 'FP1'}, 'noplot', 'on');
 if exist('erpfile.txt', 'file'), delete('erpfile.txt'); end
 for iCond = 1:length(erpdata)
-    dlmwrite('erpfile.txt',squeeze([ erptimes' erpdata{iCond} ones(size(erpdata{iCond},1),1)*iCond ]),'-append', 'delimiter', '\t', 'precision', 2);
+    dlmwrite('erpfile.txt',squeeze([ erptimes' erpdata{iCond} ones(size(erpdata{iCond},1),1)*iCond ]),'-append', 'delimiter', '\t', 'precision', 6);
 end
 ```
 
 The same goes if you have a set of n x m conditions. You can then add 2 columns representing 2 categorical variables.
 
 ``` matlab
-dlmwrite('erpfile.txt',squeeze([ erpdata{1,1} ones(size(erpdata{1,1},1),1)*[1 1] ]),'delimiter', '\t', 'precision', 2);
-dlmwrite('erpfile.txt',squeeze([ erpdata{1,2} ones(size(erpdata{1,2},1),1)*[1 2] ]),'-append', 'delimiter', '\t', 'precision', 2);
-dlmwrite('erpfile.txt',squeeze([ erpdata{2,1} ones(size(erpdata{2,1},1),1)*[2 1] ]),'-append', 'delimiter', '\t', 'precision', 2);
-dlmwrite('erpfile.txt',squeeze([ erpdata{2,2} ones(size(erpdata{2,2},1),1)*[2 2] ]),'-append', 'delimiter', '\t', 'precision', 2);
+dlmwrite('erpfile.txt',squeeze([ erpdata{1,1} ones(size(erpdata{1,1},1),1)*[1 1] ]),'delimiter', '\t', 'precision', 6);
+dlmwrite('erpfile.txt',squeeze([ erpdata{1,2} ones(size(erpdata{1,2},1),1)*[1 2] ]),'-append', 'delimiter', '\t', 'precision', 6);
+dlmwrite('erpfile.txt',squeeze([ erpdata{2,1} ones(size(erpdata{2,1},1),1)*[2 1] ]),'-append', 'delimiter', '\t', 'precision', 6);
+dlmwrite('erpfile.txt',squeeze([ erpdata{2,2} ones(size(erpdata{2,2},1),1)*[2 2] ]),'-append', 'delimiter', '\t', 'precision', 6);
 ```
 
 Imagine that you want to be able to use subjects as cases. in that case they cannot be defined as columns. Most statitical software will allow you convert between the two formats (they are usually called long and wide forms). In the case above, you would want to convert from wide to long form. Alternatlively, you may also use a MATLAB script. For example, for the <i>erpdata</i> condition 1 containing 750 points and 13 subjects, saving the data in long form would look like this. This file will only contain 2 columns, one for the data and one for the subject index.
 
 ``` matlab
-dlmwrite('erpfile.txt',[ erpdata{1}(:,1) ones(size(erpdata{1},1),1)*1],'delimiter', '\t', 'precision', 2);
+dlmwrite('erpfile.txt',[ erpdata{1}(:,1) ones(size(erpdata{1},1),1)*1],'delimiter', '\t', 'precision', 6);
 for iSubject = 2:size(erpdata{1},2)
-    dlmwrite('erpfile.txt',squeeze([ erpdata{1}(:,iSubject) ones(size(erpdata{1},1),1)*iSubject]),'-append', 'delimiter', '\t', 'precision', 2);
+    dlmwrite('erpfile.txt',squeeze([ erpdata{1}(:,iSubject) ones(size(erpdata{1},1),1)*iSubject]),'-append', 'delimiter', '\t', 'precision', 6);
 end
 ```
 
@@ -328,10 +328,10 @@ for iFreq = 1:nFreqs
     end
   end
 end
-dlmwrite('erspfile.txt', erspTable, 'delimiter', '\t', 'precision', 2);
+dlmwrite('erspfile.txt', erspTable, 'delimiter', '\t', 'precision', 6);
 ```
 
-Below is the beginning of the saved file with the column names added. You may modify the script to add them as well automatically. This is just an example. Actual frequencies and time may be saved as well, replacing <i>iFreq</i> and <i>iTime</i> with <i>erspfreqs(iFreq)</i> and <i>ersptimes(iTime)</i> in the script above. 
+Below is the beginning of a saved file with the column names added (its values were written with two significant digits, while the script above keeps six). You may modify the script to add them as well automatically. This is just an example. Actual frequencies and time may be saved as well, replacing <i>iFreq</i> and <i>iTime</i> with <i>erspfreqs(iFreq)</i> and <i>ersptimes(iTime)</i> in the script above.
 
 ![Screen Shot 2022-11-04 at 3 47 27 PM](https://user-images.githubusercontent.com/1872705/200086058-98a10d7a-27f8-4f60-8bd4-e70d6170f6a6.png)
 
