@@ -3,6 +3,7 @@ layout: default
 title: EEGLAB 2021 UCSD Asia
 long_title: EEGLAB 2021 UCSD Asia workshop
 parent: Past workshops
+grand_parent: Workshops
 ---
 <!-- 
 layout: redirect
