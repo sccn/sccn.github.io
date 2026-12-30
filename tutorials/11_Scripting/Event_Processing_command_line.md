@@ -162,7 +162,8 @@ end
 
 % create study
 [STUDY, ALLEEG] = std_editset( [], [], 'commands', commands,'updatedat','off' );
-CURRENTSTUDY = true;
+CURRENTSTUDY = 1;
+EEG = ALLEEG; CURRENTSET = 1:length(EEG);
 eeglab redraw
 
 % Use menu item STUDY -> Select/Edit study design(s) then 
