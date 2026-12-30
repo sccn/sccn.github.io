@@ -31,14 +31,16 @@ This program is provisional. Topics, speakers, and times may change.
 
 12:40 -- **Robert Oostenveld** -- BIDS for brain imaging data
 
-1:15 -- Open source tools for BIDS data (speaker to be confirmed)
+1:15 -- **Scott Makeig** -- [NEMAR](https://nemar.org/), an open archive of EEG, MEG, and iEEG data
 
-1:45 -- Break
+1:35 -- Open source tools for BIDS data (speaker to be confirmed)
 
-2:00 -- **Cyril Pernet** -- Open source software for reproducible analysis
+2:05 -- Break
 
-2:35 -- **Arnaud Delorme** -- Agentic work in brain imaging data analysis
+2:20 -- **Cyril Pernet** -- Open source software for reproducible analysis
 
-3:10 -- Round table and general discussion
+2:55 -- **Arnaud Delorme** -- Agentic work in brain imaging data analysis
+
+3:30 -- Round table and general discussion
 
 3:45 -- Close
