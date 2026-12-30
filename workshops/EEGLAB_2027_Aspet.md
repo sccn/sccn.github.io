@@ -168,7 +168,7 @@ Shuttle bus pick up at Toulouse airport
 
 <span style="color: purple">8:30 – 9:00 -- Finding and reusing public EEG data with NEMAR (Seyed Yahya Shirazi, to be confirmed)</span>
 
-<span style="color: purple">9:00 – 9:30 -- Agentic work for EEG data analysis</span>
+<span style="color: purple">9:00 – 9:30 -- Agentic work for EEG data analysis (Arnaud Delorme and Bruno Aristimunha)</span>
 
 **Deep learning**
 
