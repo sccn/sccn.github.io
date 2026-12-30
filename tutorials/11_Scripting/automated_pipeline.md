@@ -181,7 +181,7 @@ STUDY = std_specplot(STUDY,ALLEEG,'channels', {chanlocs.labels}, 'design', 1);
 pop_editoptions( 'option_storedisk', 0);
 ```
 
-A plot similar to the following one will appear. It might be slightly different, as some of the artifact rejection steps above involve choosing data randomly.
+A plot similar to the following one will appear. It might be slightly different, as some of the artifact rejection steps above involve choosing data randomly. The figure was made with the development version of EEGLAB, which plots the spectrum in decibels. EEGLAB 2026.1.0 plots it as linear power, so its color scale is different (about 1.6 to 23.4) and its title reads "10Hzpsd".
 
 ![Scalp maps of the 10 Hz spectrum for the oddball and standard conditions](/assets/images/spectral_simple_study.png)
 
