@@ -6,7 +6,7 @@ parent: Workshops
 nav_order: 4.2
 ---
 
-![Participants of the 2025 EEGLAB workshop in Aspet](https://github.com/user-attachments/assets/52627702-1bc6-4b4b-a04d-3e9a70269055)
+![The village of Aspet](/assets/images/Aspet_village.jpg)
 
 
 EEGLAB Workshop
