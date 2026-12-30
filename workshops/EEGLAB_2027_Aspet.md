@@ -17,7 +17,8 @@ EEGLAB Workshop
 
 The 35th EEGLAB Workshop will take place at the Bois Perche, about two hours by
 chartered bus from Toulouse. EEGLAB will be taught in both MATLAB and Python
-(EEGLAB Python), and half a day will be dedicated to deep learning.
+(EEGLAB Python), and half a day will be dedicated to reusing
+public data, agentic work, and deep learning.
 Participants will be expected to bring laptops with
 MATLAB and Python installed so as to be able to participate in the practical
 sessions. The tutorial workshop will introduce and demonstrate the use
@@ -115,13 +116,13 @@ Shuttle bus pick up at Toulouse airport
 
 <span style="color: purple">10:30 – 11:30 -- ICA theory (Scott Makeig)</span>
 
-<span style="color: orange">11:30 – 13:00 -- Data import, Artifact rejection (Claire Braboszcz)</span>
+<span style="color: orange">11:30 – 13:00 -- Data import, Artifact rejection (TBD)</span>
 
 <span style="color: green">13:00 – 14:00 -- Lunch</span>
 
 **ICA and source analysis**
 
-<span style="color: orange">14:00 – 15:00 -- ICA decomposition practicum (Claire Braboszcz)</span> [ICLabel Practice](https://labeling.ucsd.edu/tutorial/practice)
+<span style="color: orange">14:00 – 15:00 -- ICA decomposition practicum (TBD)</span> [ICLabel Practice](https://labeling.ucsd.edu/tutorial/practice)
 
 <span style="color: purple">15:00 – 16:15 -- Forward and inverse models - the Dipfit tools (Robert Oostenveld)</span>
 
@@ -163,15 +164,21 @@ Shuttle bus pick up at Toulouse airport
 
 <span style="color: green">7:30 – 8:30 -- Breakfast</span>
 
+**Reusing public data and agentic work**
+
+<span style="color: purple">8:30 – 9:00 -- Finding and reusing public EEG data with NEMAR (Seyed Yahya Shirazi, to be confirmed)</span>
+
+<span style="color: purple">9:00 – 9:30 -- Agentic work for EEG data analysis (Arnaud Delorme and Bruno Aristimunha)</span>
+
 **Deep learning**
 
-<span style="color: purple">8:30 – 9:30 -- Deep learning and EEG, introduction (Arnaud Delorme)</span>
-
-<span style="color: purple">9:30 – 10:30 -- Preparing EEG data for deep learning in Python, with EEGLAB Python and BIDS data</span>
+<span style="color: purple">9:30 – 10:15 -- Deep learning and EEG, introduction (Arnaud Delorme)</span>
 
 <span style="color: green">-- Break --</span>
 
-<span style="color: orange">10:50 – 12:30 -- Hands-on in Python, training and evaluating a model on EEG data</span>
+<span style="color: purple">10:35 – 11:20 -- Preparing EEG data for deep learning in Python, with EEGLAB Python and BIDS data (Bruno Aristimunha)</span>
+
+<span style="color: orange">11:20 – 12:30 -- Hands-on in Python, training and evaluating a model on EEG data</span>
 
 <span style="color: green">12:30 – 14:00 -- Lunch</span>
 
