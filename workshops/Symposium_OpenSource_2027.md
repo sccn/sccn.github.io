@@ -29,13 +29,13 @@ This program is provisional. Topics, speakers, and times may change.
 
 12:30 -- Opening statements (speaker to be confirmed)
 
-12:40 -- **Robert Oostenveld** (to be confirmed) -- BIDS for brain imaging data
+12:40 -- **Robert Oostenveld** -- BIDS for brain imaging data
 
 1:15 -- Open source tools for BIDS data (speaker to be confirmed)
 
 1:45 -- Break
 
-2:00 -- **Cyril Pernet** (to be confirmed) -- Open source software for reproducible analysis
+2:00 -- **Cyril Pernet** -- Open source software for reproducible analysis
 
 2:35 -- **Arnaud Delorme** -- Agentic work in brain imaging data analysis
 
